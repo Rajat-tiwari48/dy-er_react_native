@@ -1,0 +1,5 @@
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <solid android:color="@color/colorPrimary" />
+    <!-- Optional: Rounded corners for a pill-like effect -->
+    <corners android:radius="10dp" /> <!-- Adjust radius as needed -->
+</shape>

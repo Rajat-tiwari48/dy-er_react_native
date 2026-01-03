@@ -1,0 +1,56 @@
+npm warn ERESOLVE overriding peer dependency
+npm warn While resolving: eslint-config-airbnb-base@13.2.0
+npm warn Found: eslint@8.55.0
+npm warn node_modules/eslint
+npm warn   peer eslint@"^7.5.0 || ^8.0.0" from @babel/eslint-parser@7.23.3
+npm warn   node_modules/@babel/eslint-parser
+npm warn     @babel/eslint-parser@"^7.20.0" from @react-native/eslint-config@0.72.2
+npm warn     node_modules/@react-native/eslint-config
+npm warn     1 more (eslint-plugin-ft-flow)
+npm warn   15 more (@eslint-community/eslint-utils, ...)
+npm warn
+npm warn Could not resolve dependency:
+npm warn peer eslint@"^4.19.1 || ^5.3.0" from eslint-config-airbnb-base@13.2.0
+npm warn node_modules/eslint-config-airbnb-base
+npm warn   eslint-config-airbnb-base@"^13.1.0" from vasern@0.3.68
+npm warn   node_modules/vasern
+npm warn
+npm warn Conflicting peer dependency: eslint@5.16.0
+npm warn node_modules/eslint
+npm warn   peer eslint@"^4.19.1 || ^5.3.0" from eslint-config-airbnb-base@13.2.0
+npm warn   node_modules/eslint-config-airbnb-base
+npm warn     eslint-config-airbnb-base@"^13.1.0" from vasern@0.3.68
+npm warn     node_modules/vasern
+npm error code ERESOLVE
+npm error ERESOLVE could not resolve
+npm error
+npm error While resolving: react-native-stories-view@1.0.9
+npm error Found: react@18.2.0
+npm error node_modules/react
+npm error   peer react@"*" from @ptomasroos/react-native-multi-slider@2.2.2
+npm error   node_modules/@ptomasroos/react-native-multi-slider
+npm error     @ptomasroos/react-native-multi-slider@"^2.2.2" from the root project
+npm error   peer react@">=16.0" from @react-native-clipboard/clipboard@1.13.2
+npm error   node_modules/@react-native-clipboard/clipboard
+npm error     @react-native-clipboard/clipboard@"^1.13.2" from the root project
+npm error   48 more (@react-native-community/push-notification-ios, ...)
+npm error
+npm error Could not resolve dependency:
+npm error peer react@"16.11.0" from react-native-stories-view@1.0.9
+npm error node_modules/react-native-stories-view
+npm error   react-native-stories-view@"^1.0.9" from the root project
+npm error
+npm error Conflicting peer dependency: react@16.11.0
+npm error node_modules/react
+npm error   peer react@"16.11.0" from react-native-stories-view@1.0.9
+npm error   node_modules/react-native-stories-view
+npm error     react-native-stories-view@"^1.0.9" from the root project
+npm error
+npm error Fix the upstream dependency conflict, or retry
+npm error this command with --force or --legacy-peer-deps
+npm error to accept an incorrect (and potentially broken) dependency resolution.
+npm error
+npm error
+npm error For a full report see:
+npm error /Users/apple/.npm/_logs/2025-05-12T12_12_09_022Z-eresolve-report.txt
+npm error A complete log of this run can be found in: /Users/apple/.npm/_logs/2025-05-12T12_12_09_022Z-debug-0.log

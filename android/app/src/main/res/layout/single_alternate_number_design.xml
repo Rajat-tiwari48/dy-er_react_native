@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_marginTop="@dimen/_10sdp"
+    android:paddingStart="@dimen/_10sdp"
+    android:background="@drawable/number_background"
+    android:padding="@dimen/_4sdp"
+    android:layout_marginLeft="@dimen/_20sdp"
+    android:paddingEnd="0dp"
+    android:gravity="start"
+    android:orientation="horizontal"
+    xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <ImageView
+        android:id="@+id/alternateNumberIV"
+        android:layout_width="@dimen/_16sdp"
+        android:layout_height="@dimen/_16sdp"
+        android:src="@drawable/selected_radio" />
+
+    <TextView
+        android:id="@+id/mobileTV"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_10sdp"
+        android:fontFamily="@font/nunito_regular"
+        android:textAlignment="center"
+        android:layout_gravity="center"
+        android:gravity="center"
+        android:paddingRight="@dimen/_15sdp"
+        android:textColor="#555761"
+        android:textSize="@dimen/_12ssp"
+        android:textFontWeight="800"
+        tools:text="+919043423232" />
+
+</LinearLayout>

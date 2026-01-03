@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="colorPrimary">#a4a3a3</color>
+    <color name="colorPrimaryDark">#19519C</color>
+    <color name="colorAccent">#ebedec</color>
+    <color name="white">#FFFFFF</color>
+    <color name="card">#2E2D2C</color>
+    <color name="black">#000000</color>
+    <color name="green">#467e75</color>
+    <color name="gray">#ebedec</color>
+    <color name="red">#f04c4b</color>
+    <color name="light_green">#4abc96</color>
+
+    <color name="newCardBackgroundColor">#FFFFFF</color>
+    <color name="newTextColor">#FF0000</color>
+</resources>

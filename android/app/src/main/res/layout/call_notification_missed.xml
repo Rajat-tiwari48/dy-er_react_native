@@ -1,0 +1,202 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/colorAccent"
+    android:orientation="vertical">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:padding="@dimen/_10sdp"
+        android:layout_height="wrap_content">
+
+        <ImageView
+            android:src="@drawable/phone_black"
+            android:layout_width="@dimen/_25sdp"
+            android:id="@+id/phnButton"
+            android:layout_height="@dimen/_25sdp"
+            android:layout_alignParentTop="true"
+            />
+
+        <ImageView
+            android:src="@drawable/missed"
+            android:layout_alignParentRight="true"
+            android:layout_width="@dimen/_15sdp"
+            android:id="@+id/missed"
+            android:layout_height="@dimen/_15sdp"
+            android:layout_alignParentTop="true"
+            />
+        <LinearLayout
+            android:orientation="vertical"
+            android:layout_toEndOf="@id/phnButton"
+            android:layout_width="match_parent"
+            android:layout_marginStart="@dimen/_10sdp"
+            android:layout_height="wrap_content">
+
+            <TextView
+                android:id="@+id/callerName"
+                style="@style/TextAppearance.Compat.Notification.Title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="@dimen/_8sdp"
+                android:fontFamily="@font/nunito_medium"
+                android:text="ddddd" />
+
+            <TextView
+                android:id="@+id/callerNum"
+                style="@style/TextAppearance.Compat.Notification.Title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="@dimen/_8sdp"
+                android:fontFamily="@font/nunito_medium"
+                android:text="11111111111111" />
+
+        </LinearLayout>
+
+
+        <TextView
+            android:id="@+id/callertime"
+            android:layout_alignParentEnd="true"
+            style="@style/TextAppearance.Compat.Notification.Title"
+            android:layout_width="wrap_content"
+            android:layout_below="@id/missed"
+            android:layout_height="wrap_content"
+            android:textSize="@dimen/_8sdp"
+            android:fontFamily="@font/nunito_regular"
+            android:layout_marginStart="@dimen/_15sdp"
+            android:textStyle="bold"
+            android:text="• At 8:35 AM" />
+
+
+        <LinearLayout
+            android:layout_below="@id/phnButton"
+            android:layout_centerVertical="true"
+            android:gravity="center"
+            android:layout_marginTop="@dimen/_10sdp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <LinearLayout
+                android:background="@drawable/rounded_ignore"
+                android:layout_width="wrap_content"
+                android:layout_gravity="center"
+                android:layout_height="wrap_content">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:maxLines="1"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_5sdp"
+                    android:layout_marginBottom="@dimen/_5sdp"
+                    android:layout_marginLeft="@dimen/_12sdp"
+                    android:layout_marginRight="@dimen/_12sdp"
+                    android:textSize="@dimen/_8sdp"
+                    android:textColor="@color/black"
+                    android:textFontWeight="700"
+                    android:fontFamily="@font/nunito_medium"
+                    android:text="Ignore" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:background="@drawable/rounded_later"
+                android:layout_width="wrap_content"
+                android:layout_marginStart="@dimen/_20sdp"
+                android:layout_height="wrap_content">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:maxLines="1"
+                    android:layout_height="wrap_content"
+                    android:textFontWeight="700"
+                    android:layout_marginTop="@dimen/_5sdp"
+                    android:layout_marginBottom="@dimen/_5sdp"
+                    android:layout_marginLeft="@dimen/_12sdp"
+                    android:layout_marginRight="@dimen/_12sdp"
+                    android:textSize="@dimen/_8sdp"
+                    android:textColor="@color/black"
+                    android:fontFamily="@font/nunito_medium"
+                    android:text="Later" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:background="@drawable/rounded_call"
+                android:layout_width="wrap_content"
+                android:layout_marginStart="@dimen/_20sdp"
+                android:layout_height="wrap_content">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:maxLines="1"
+
+                    android:layout_height="wrap_content"
+                    android:textFontWeight="700"
+                    android:layout_marginTop="@dimen/_5sdp"
+                    android:layout_marginBottom="@dimen/_5sdp"
+                    android:layout_marginLeft="@dimen/_12sdp"
+                    android:layout_marginRight="@dimen/_12sdp"
+                    android:textSize="@dimen/_8sdp"
+                    android:textColor="#10613c"
+                    android:fontFamily="@font/nunito_medium"
+                    android:text="Call" />
+
+            </LinearLayout>
+        </LinearLayout>
+
+    </RelativeLayout>
+
+
+
+
+    <!--    <TextView-->
+    <!--        android:id="@+id/notification_caller_name"-->
+    <!--        style="@style/TextAppearance.Compat.Notification.Title"-->
+    <!--        android:layout_width="wrap_content"-->
+    <!--        android:layout_height="wrap_content"-->
+    <!--        android:textSize="25sp"-->
+    <!--        android:textStyle="bold"-->
+    <!--        android:text="Caller name" />-->
+
+    <!--    <TextView-->
+    <!--        android:id="@+id/notification_call_status"-->
+    <!--        style="@style/TextAppearance.Compat.Notification.Title"-->
+    <!--        android:layout_width="wrap_content"-->
+    <!--        android:layout_height="wrap_content"-->
+    <!--        android:layout_below="@+id/notification_caller_name"-->
+    <!--        android:alpha="0.8"-->
+    <!--        android:text="123 456 789" />-->
+
+    <!--    <ImageView-->
+    <!--        android:id="@+id/notification_thumbnail"-->
+    <!--        android:layout_width="50dp"-->
+    <!--        android:layout_height="50dp"-->
+    <!--        android:layout_alignParentTop="true"-->
+    <!--        android:layout_alignParentEnd="true" />-->
+
+    <!--    <LinearLayout-->
+    <!--        android:id="@+id/notification_actions_holder"-->
+    <!--        android:layout_width="match_parent"-->
+    <!--        android:layout_height="wrap_content"-->
+    <!--        android:layout_below="@+id/notification_call_status"-->
+    <!--        android:layout_marginTop="10dp"-->
+    <!--        android:orientation="horizontal">-->
+
+    <!--        <ImageView-->
+    <!--            android:id="@+id/notification_decline_call"-->
+    <!--            android:layout_width="wrap_content"-->
+    <!--            android:layout_height="40dp"-->
+    <!--            android:layout_weight="1"-->
+    <!--            android:padding="10dp"-->
+    <!--            android:src="@drawable/end" />-->
+
+    <!--        <ImageView-->
+    <!--            android:id="@+id/notification_accept_call"-->
+    <!--            android:layout_width="wrap_content"-->
+    <!--            android:layout_height="40dp"-->
+    <!--            android:layout_weight="1"-->
+    <!--            android:padding="10dp"-->
+    <!--            android:src="@drawable/call" />-->
+
+    <!--    </LinearLayout>-->
+</LinearLayout>

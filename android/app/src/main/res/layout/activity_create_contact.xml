@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#e3e5e4"
+    tools:context=".MainActivity">
+
+    <!-- User Profile Section -->
+
+    <androidx.cardview.widget.CardView
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:id="@+id/userProfileSection"
+        app:layout_constraintTop_toTopOf="parent"
+        android:layout_width="match_parent"
+        android:layout_marginTop="@dimen/_10sdp"
+        app:cardCornerRadius="@dimen/_15sdp"
+        app:cardBackgroundColor="#f2f2f2"
+        android:layout_marginHorizontal="@dimen/_10sdp"
+        android:layout_height="wrap_content">
+      <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="@dimen/_20sdp"
+       >
+
+        <!-- Avatar Icon -->
+        <ImageView
+            android:layout_width="@dimen/_40sdp"
+            android:layout_height="@dimen/_40sdp"
+            android:layout_marginEnd="8dp"
+            android:src="@drawable/user"
+            android:contentDescription="User Profile Image"/>
+
+        <!-- Name Edit Text -->
+        <EditText
+            android:id="@+id/editName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:fontFamily="@font/nunito_regular"
+            android:background="@android:color/transparent"
+            android:hint="Enter Name"
+            android:textSize="16sp"
+            android:padding="12dp"/>
+
+        <!-- Save Button -->
+<!--        <Button-->
+<!--            android:layout_width="wrap_content"-->
+<!--            android:layout_height="wrap_content"-->
+<!--            android:text="+ Save"-->
+<!--            android:textSize="14sp"-->
+<!--            android:layout_marginStart="8dp"-->
+<!--            />-->
+
+          <TextView
+              android:id="@+id/saveTv"
+              android:layout_width="wrap_content"
+              android:layout_height="wrap_content"
+              android:text="+ Save"
+              android:fontFamily="@font/nunito_regular"
+              android:singleLine="true"
+              android:textColor="#fff"
+              android:layout_marginLeft="@dimen/_10sdp"
+              android:textFontWeight="600"
+              android:background="@drawable/save_background"
+              android:paddingHorizontal="@dimen/_13sdp"
+              android:paddingVertical="@dimen/_7sdp"
+              android:textSize="@dimen/_10ssp"/>
+    </LinearLayout>
+
+
+    </androidx.cardview.widget.CardView>
+
+
+    <!-- Mobile Numbers Section -->
+
+    <androidx.cardview.widget.CardView
+        app:layout_constraintTop_toBottomOf="@id/userProfileSection"
+        android:layout_width="match_parent"
+        android:id="@+id/mobileNumbersSection"
+        app:cardBackgroundColor="#e3e5e4"
+        android:layout_marginTop="@dimen/_10sdp"
+        app:cardCornerRadius="@dimen/_15sdp"
+        android:layout_marginHorizontal="@dimen/_10sdp"
+        android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" >
+
+        <!-- Mobile Number Sub View (Container) -->
+        <LinearLayout
+
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:paddingTop="@dimen/_3sdp"
+            android:paddingBottom="@dimen/_3sdp"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent">
+
+            <!-- Call Icon Image -->
+            <ImageView
+                android:id="@+id/callIcon"
+                android:layout_width="@dimen/_18sdp"
+                android:layout_height="@dimen/_18sdp"
+                android:src="@drawable/call_s"
+                android:layout_gravity="center_vertical"/>
+
+            <!-- Mobile Number Input Field -->
+            <EditText
+                android:id="@+id/mobileNumber1"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/_10sdp"
+                android:hint="Enter Mobile Number"
+                android:inputType="phone"
+                android:textSize="18sp"
+                android:background="@android:color/transparent"
+                android:textColor="@color/black"
+                android:fontFamily="@font/nunito_regular"
+                android:padding="0dp"
+                android:layout_marginVertical="@dimen/_5sdp"
+                android:layout_weight="1"
+                android:contentDescription="Mobile Number Input"
+                android:textAlignment="viewStart"
+                android:maxLines="1"/>
+
+        </LinearLayout>
+        <!-- Second Mobile Number -->
+
+        <LinearLayout
+
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="@dimen/_10sdp"
+            android:paddingBottom="@dimen/_3sdp"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent">
+
+            <!-- Call Icon Image -->
+            <ImageView
+                android:layout_width="@dimen/_18sdp"
+                android:layout_height="@dimen/_18sdp"
+                android:src="@drawable/call_s"
+                android:layout_gravity="center_vertical"/>
+        <EditText
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_10sdp"
+            android:hint="Enter Mobile Number"
+            android:id="@+id/mobileNumber2"
+            android:inputType="phone"
+            android:textSize="18sp"
+            android:background="@android:color/transparent"
+            android:textColor="@color/black"
+            android:fontFamily="@font/nunito_regular"
+            android:padding="0dp"
+            android:layout_weight="1"
+            android:contentDescription="Mobile Number Input"
+            android:textAlignment="viewStart"
+            android:maxLines="1"/>
+        </LinearLayout>
+
+    </LinearLayout>
+    </androidx.cardview.widget.CardView>
+
+    <!-- Groups Section -->
+
+    <androidx.cardview.widget.CardView
+        app:layout_constraintTop_toBottomOf="@id/mobileNumbersSection"
+        android:layout_width="match_parent"
+        app:cardBackgroundColor="#e6e6e6"
+        android:layout_marginTop="@dimen/_10sdp"
+        app:cardCornerRadius="@dimen/_15sdp"
+        android:layout_marginHorizontal="@dimen/_10sdp"
+        android:layout_height="wrap_content">
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/groupsRecyclerView"
+        android:layout_margin="@dimen/_15sdp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/mobileNumbersSection"
+        android:layout_marginTop="16dp"
+        android:scrollbars="horizontal"/>
+    </androidx.cardview.widget.CardView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

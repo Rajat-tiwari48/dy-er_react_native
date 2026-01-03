@@ -1,0 +1,205 @@
+#
+# There is insufficient memory for the Java Runtime Environment to continue.
+# Native memory allocation (mmap) failed to map 132120576 bytes for Failed to commit area from 0x0000000083600000 to 0x000000008b400000 of length 132120576.
+# Possible reasons:
+#   The system is out of physical RAM or swap space
+#   The process is running with CompressedOops enabled, and the Java Heap may be blocking the growth of the native heap
+# Possible solutions:
+#   Reduce memory load on the system
+#   Increase physical memory or swap space
+#   Check if swap backing store is full
+#   Decrease Java heap size (-Xmx/-Xms)
+#   Decrease number of Java threads
+#   Decrease Java thread stack sizes (-Xss)
+#   Set larger code cache with -XX:ReservedCodeCacheSize=
+#   JVM is running with Unscaled Compressed Oops mode in which the Java heap is
+#     placed in the first 4GB address space. The Java Heap base address is the
+#     maximum limit for the native heap growth. Please use -XX:HeapBaseMinAddress
+#     to set the Java Heap base and to place the Java Heap above 4GB virtual address.
+# This output file may be truncated or incomplete.
+#
+#  Out of Memory Error (t:/workspace/open/src/hotspot/os/windows/os_windows.cpp:3315), pid=11272, tid=15712
+#
+# JRE version:  (14.0+36) (build )
+# Java VM: OpenJDK 64-Bit Server VM (14+36-1461, mixed mode, sharing, tiered, compressed oops, g1 gc, windows-amd64)
+# No core dump will be written. Minidumps are not enabled by default on client versions of Windows
+#
+
+---------------  S U M M A R Y ------------
+
+Command Line: org.jetbrains.kotlin.cli.jvm.K2JVMCompiler @F:\telephone_frontend\telephone_frontend\node_modules\react-native-screens\android\build\20251218_13078659994384796196.compiler.options
+
+Host: 11th Gen Intel(R) Core(TM) i5-1135G7 @ 2.40GHz, 8 cores, 7G,  Windows 10 , 64 bit Build 26100 (10.0.26100.7309)
+Time: Thu Dec 18 00:56:27 2025 India Standard Time elapsed time: 1 seconds (0d 0h 0m 1s)
+
+---------------  T H R E A D  ---------------
+
+Current thread (0x0000015250681800):  JavaThread "Unknown thread" [_thread_in_vm, id=15712, stack(0x00000020fde00000,0x00000020fdf00000)]
+
+Stack: [0x00000020fde00000,0x00000020fdf00000]
+Native frames: (J=compiled Java code, j=interpreted, Vv=VM code, C=native code)
+V  [jvm.dll+0x5f83ea]
+V  [jvm.dll+0x741e2a]
+V  [jvm.dll+0x7435df]
+V  [jvm.dll+0x743c23]
+V  [jvm.dll+0x20d268]
+V  [jvm.dll+0x5f579a]
+V  [jvm.dll+0x5ea5f5]
+V  [jvm.dll+0x2c7e7c]
+V  [jvm.dll+0x2c7cb2]
+V  [jvm.dll+0x2cdb9c]
+V  [jvm.dll+0x313fd8]
+V  [jvm.dll+0x313700]
+V  [jvm.dll+0x2a090a]
+V  [jvm.dll+0x2a1a59]
+V  [jvm.dll+0x71f6f8]
+V  [jvm.dll+0x321c24]
+V  [jvm.dll+0x700aec]
+V  [jvm.dll+0x392ddf]
+V  [jvm.dll+0x394e51]
+C  [jli.dll+0x523b]
+C  [ucrtbase.dll+0x37b0]
+C  [KERNEL32.DLL+0x2e8d7]
+C  [ntdll.dll+0x8c53c]
+
+
+---------------  P R O C E S S  ---------------
+
+Threads class SMR info:
+_java_thread_list=0x00007ff87bac4078, length=0, elements={
+}
+
+Java Threads: ( => current thread )
+
+Other Threads:
+  0x00000152506c3800 GCTaskThread "GC Thread#0" [stack: 0x00000020fdf00000,0x00000020fe000000] [id=9616]
+  0x00000152506d5000 ConcurrentGCThread "G1 Main Marker" [stack: 0x00000020fe000000,0x00000020fe100000] [id=18244]
+  0x00000152506d7000 ConcurrentGCThread "G1 Conc#0" [stack: 0x00000020fe100000,0x00000020fe200000] [id=11968]
+
+[error occurred during error reporting (printing all threads), id 0xc0000005, EXCEPTION_ACCESS_VIOLATION (0xc0000005) at pc=0x00007ff87b2f1237]
+
+VM state:not at safepoint (not fully initialized)
+
+VM Mutex/Monitor currently owned by a thread:  ([mutex/lock_event])
+[0x000001525067cea0] Heap_lock - owner thread: 0x0000015250681800
+
+Heap address: 0x0000000083600000, size: 1994 MB, Compressed Oops mode: 32-bit
+Narrow klass base: 0x0000000000000000, Narrow klass shift: 0
+
+GC Heap History (0 events):
+No events
+
+Deoptimization events (0 events):
+No events
+
+Classes unloaded (0 events):
+No events
+
+Classes redefined (0 events):
+No events
+
+Internal exceptions (0 events):
+No events
+
+Events (2 events):
+Event: 0.012 Loaded shared library C:\ProgramData\java\jdk-14\bin\java.dll
+Event: 0.014 Loaded shared library C:\ProgramData\java\jdk-14\bin\zip.dll
+
+
+Dynamic libraries:
+0x00007ff726600000 - 0x00007ff72660d000 	C:\ProgramData\java\jdk-14\bin\java.exe
+0x00007ff8fbd80000 - 0x00007ff8fbfe7000 	C:\WINDOWS\SYSTEM32\ntdll.dll
+0x00007ff8fb7d0000 - 0x00007ff8fb899000 	C:\WINDOWS\System32\KERNEL32.DLL
+0x00007ff8f9050000 - 0x00007ff8f943f000 	C:\WINDOWS\System32\KERNELBASE.dll
+0x00007ff8f9590000 - 0x00007ff8f96db000 	C:\WINDOWS\System32\ucrtbase.dll
+0x00007ff8b3240000 - 0x00007ff8b3258000 	C:\ProgramData\java\jdk-14\bin\jli.dll
+0x00007ff8fa970000 - 0x00007ff8fab35000 	C:\WINDOWS\System32\USER32.dll
+0x00007ff8f9910000 - 0x00007ff8f9937000 	C:\WINDOWS\System32\win32u.dll
+0x00007ff8f9c20000 - 0x00007ff8f9c4b000 	C:\WINDOWS\System32\GDI32.dll
+0x00007ff8f99f0000 - 0x00007ff8f9b1c000 	C:\WINDOWS\System32\gdi32full.dll
+0x00007ff8f9940000 - 0x00007ff8f99e3000 	C:\WINDOWS\System32\msvcp_win.dll
+0x00007ff8b8c80000 - 0x00007ff8b8c95000 	C:\ProgramData\java\jdk-14\bin\VCRUNTIME140.dll
+0x00007ff8e2a30000 - 0x00007ff8e2cc3000 	C:\WINDOWS\WinSxS\amd64_microsoft.windows.common-controls_6595b64144ccf1df_6.0.26100.7309_none_3e05feeae336a044\COMCTL32.dll
+0x00007ff8fa750000 - 0x00007ff8fa7f9000 	C:\WINDOWS\System32\msvcrt.dll
+0x00007ff8fb050000 - 0x00007ff8fb081000 	C:\WINDOWS\System32\IMM32.DLL
+0x00007ff888fa0000 - 0x00007ff88903b000 	C:\ProgramData\java\jdk-14\bin\msvcp140.dll
+0x00007ff87b040000 - 0x00007ff87bb5f000 	C:\ProgramData\java\jdk-14\bin\server\jvm.dll
+0x00007ff8fbaf0000 - 0x00007ff8fbba4000 	C:\WINDOWS\System32\ADVAPI32.dll
+0x00007ff8f9ef0000 - 0x00007ff8f9f96000 	C:\WINDOWS\System32\sechost.dll
+0x00007ff8fb950000 - 0x00007ff8fba68000 	C:\WINDOWS\System32\RPCRT4.dll
+0x00007ff8fab40000 - 0x00007ff8fab48000 	C:\WINDOWS\System32\PSAPI.DLL
+0x00007ff8c8330000 - 0x00007ff8c833a000 	C:\WINDOWS\SYSTEM32\WSOCK32.dll
+0x00007ff8e5470000 - 0x00007ff8e54a5000 	C:\WINDOWS\SYSTEM32\WINMM.dll
+0x00007ff8fbcc0000 - 0x00007ff8fbd34000 	C:\WINDOWS\System32\WS2_32.dll
+0x00007ff8f1080000 - 0x00007ff8f108b000 	C:\WINDOWS\SYSTEM32\VERSION.dll
+0x00007ff8f7c80000 - 0x00007ff8f7c9b000 	C:\WINDOWS\SYSTEM32\kernel.appcore.dll
+0x00007ff8ea990000 - 0x00007ff8ea99a000 	C:\ProgramData\java\jdk-14\bin\jimage.dll
+0x00007ff8f63e0000 - 0x00007ff8f6622000 	C:\WINDOWS\SYSTEM32\DBGHELP.DLL
+0x00007ff8fab80000 - 0x00007ff8faf05000 	C:\WINDOWS\System32\combase.dll
+0x00007ff8faf70000 - 0x00007ff8fb046000 	C:\WINDOWS\System32\OLEAUT32.dll
+0x00007ff8dff80000 - 0x00007ff8dffbc000 	C:\WINDOWS\SYSTEM32\dbgcore.DLL
+0x00007ff8f94e0000 - 0x00007ff8f9585000 	C:\WINDOWS\System32\bcryptPrimitives.dll
+0x00007ff8a4ec0000 - 0x00007ff8a4ee5000 	C:\ProgramData\java\jdk-14\bin\java.dll
+0x00007ff8b0cb0000 - 0x00007ff8b0cc7000 	C:\ProgramData\java\jdk-14\bin\zip.dll
+
+dbghelp: loaded successfully - version: 4.0.5 - missing functions: none
+symbol engine: initialized successfully - sym options: 0x614 - pdb path: .;C:\ProgramData\java\jdk-14\bin;C:\WINDOWS\SYSTEM32;C:\WINDOWS\WinSxS\amd64_microsoft.windows.common-controls_6595b64144ccf1df_6.0.26100.7309_none_3e05feeae336a044;C:\ProgramData\java\jdk-14\bin\server
+
+VM Arguments:
+java_command: org.jetbrains.kotlin.cli.jvm.K2JVMCompiler @F:\telephone_frontend\telephone_frontend\node_modules\react-native-screens\android\build\20251218_13078659994384796196.compiler.options
+java_class_path (initial): C:\GradleCache\caches\modules-2\files-2.1\org.jetbrains.kotlin\kotlin-compiler-embeddable\1.9.0\2c8c3a7402becca891f12739b3e9fd2dc2adbd7a\kotlin-compiler-embeddable-1.9.0.jar;C:\GradleCache\caches\modules-2\files-2.1\org.jetbrains.kotlin\kotlin-stdlib\1.9.0\8ee15ef0c67dc83d874f412d84378d7f0eb50b63\kotlin-stdlib-1.9.0.jar;C:\GradleCache\caches\modules-2\files-2.1\org.jetbrains.kotlin\kotlin-script-runtime\1.9.0\4b3102cbbb7e1b58d9d1adf89563f00069ffa7d1\kotlin-script-runtime-1.9.0.jar;C:\GradleCache\caches\modules-2\files-2.1\org.jetbrains.kotlin\kotlin-reflect\1.6.10\1cbe9c92c12a94eea200d23c2bbaedaf3daf5132\kotlin-reflect-1.6.10.jar;C:\GradleCache\caches\modules-2\files-2.1\org.jetbrains.kotlin\kotlin-daemon-embeddable\1.9.0\186543f5e28cf8d9a0290fecc2cf34301c40a65c\kotlin-daemon-embeddable-1.9.0.jar;C:\GradleCache\caches\modules-2\files-2.1\org.jetbrains.intellij.deps\trove4j\1.0.20200330\3afb14d5f9ceb459d724e907a21145e8ff394f02\trove4j-1.0.20200330.jar;C:\GradleCache\caches\modules-2\files-2.1\org.jetbrains.kotlin\kotlin-stdlib-common\1.9.0\cd65c21cfd1eec4d44ef09f9f52b6d9f8a720636\kotlin-stdlib-common-1.9.0.jar;C:\GradleCache\caches\modules-2\files-2.1\org.jetbrains\annotations\13.0\919f0dfe192fb4e063e7dacadee7f8bb9a2672a9\annotations-13.0.jar
+Launcher Type: SUN_STANDARD
+
+[Global flags]
+     intx CICompilerCount                          = 4                                         {product} {ergonomic}
+     uint ConcGCThreads                            = 2                                         {product} {ergonomic}
+     uint G1ConcRefinementThreads                  = 8                                         {product} {ergonomic}
+   size_t G1HeapRegionSize                         = 1048576                                   {product} {ergonomic}
+    uintx GCDrainStackTargetSize                   = 64                                        {product} {ergonomic}
+   size_t InitialHeapSize                          = 132120576                                 {product} {ergonomic}
+   size_t MarkStackSize                            = 4194304                                   {product} {ergonomic}
+   size_t MaxHeapSize                              = 2090860544                                {product} {ergonomic}
+   size_t MinHeapDeltaBytes                        = 1048576                                   {product} {ergonomic}
+   size_t MinHeapSize                              = 8388608                                   {product} {ergonomic}
+    uintx NonNMethodCodeHeapSize                   = 5839372                                {pd product} {ergonomic}
+    uintx NonProfiledCodeHeapSize                  = 122909434                              {pd product} {ergonomic}
+    uintx ProfiledCodeHeapSize                     = 122909434                              {pd product} {ergonomic}
+    uintx ReservedCodeCacheSize                    = 251658240                              {pd product} {ergonomic}
+     bool SegmentedCodeCache                       = true                                      {product} {ergonomic}
+   size_t SoftMaxHeapSize                          = 2090860544                             {manageable} {ergonomic}
+     bool UseCompressedClassPointers               = true                                 {lp64_product} {ergonomic}
+     bool UseCompressedOops                        = true                                 {lp64_product} {ergonomic}
+     bool UseG1GC                                  = true                                      {product} {ergonomic}
+     bool UseLargePagesIndividualAllocation        = false                                  {pd product} {ergonomic}
+
+Logging:
+Log output configuration:
+ #0: stdout all=warning uptime,level,tags
+ #1: stderr all=off uptime,level,tags
+
+Environment Variables:
+JAVA_HOME=C:\ProgramData\java\jdk-14
+CLASSPATH=F:\telephone_frontend\telephone_frontend\android\\gradle\wrapper\gradle-wrapper.jar
+PATH=c:\Users\RAJAT TIWARI\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\debugCommand;c:\Users\RAJAT TIWARI\AppData\Roaming\Code\User\globalStorage\github.copilot-chat\copilotCli;C:\watcom-1.3\binnt;C:\watcom-1.3\binw;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\ProgramData\chocolatey\bin;C:\Program Files\MySQL\MySQL Server 8.0\bin;C:\Program Files\nodejs\;C:\Program Files\TortoiseGit\bin;C:\Program Files\Git\cmd;C:\Program Files (x86)\Microsoft SQL Server\110\Tools\Binn\;C:\Program Files\Microsoft SQL Server\110\Tools\Binn\;C:\Program Files\Microsoft SQL Server\110\DTS\Binn\;C:\Android\Sdk\platform-tools;C:\Android\Sdk\emulator;C:\Android\Sdk\tools;C:\Android\Sdk\tools\bin;C:\Users\RAJAT TIWARI\AppData\Local\Android\Sdk\platform-tools;C:\ProgramData\java\jdk-14\bin;C:\Users\RAJAT TIWARI\AppData\Local\Android\Sdk\platform-tools;C:\Program Files\Java\jdk-14.0.1\bin;C:\Program Files\cursor\resources\app\bin;C:\ProgramData\java\jdk-14\bin;C:\Program Files\MySQL\MySQL Shell 8.0\bin\;C:\Users\RAJAT TIWARI\AppData\Local\Programs\Python\Python312\Scripts\;C:\Users\RAJAT TIWARI\AppData\Local\Programs\Python\Python312\;C:\Users\RAJAT TIWARI\AppData\Local\Microsoft\WindowsApps;C:\Users\RAJAT TIWARI\AppData\Local\Programs\Microsoft VS Code\bin;C:\MinGW\bin;C:\Users\RAJAT TIWARI\AppData\Local\GitHubDesktop\bin;C:\Users\RAJAT TIWARI\AppData\Roaming\npm;C:\Android\Sdk\platform-tools;C:\Android\Sdk\emulator;C:\Android\Sdk\tools;C:\Android\Sdk\tools\bin;C:\Program Files\Java\jdk-14.0.1\bin;C:\Users\RAJAT TIWARI\composer;C:\Users\RAJAT TIWARI\AppData\Roaming\Composer\vendor\bin;C:\php82\php;c:\Users\RAJAT TIWARI\.vscode\extensions\vscjava.vscode-java-debug-0.58.4\bundled\scripts\noConfigScripts
+USERNAME=RAJAT TIWARI
+OS=Windows_NT
+PROCESSOR_IDENTIFIER=Intel64 Family 6 Model 140 Stepping 1, GenuineIntel
+
+
+
+---------------  S Y S T E M  ---------------
+
+OS: Windows 10 , 64 bit Build 26100 (10.0.26100.7309)
+OS uptime: 3 days 9:27 hours
+HyperV virtualization detected
+
+CPU:total 8 (initial active 8) (4 cores per cpu, 2 threads per core) family 6 model 140 stepping 1, cmov, cx8, fxsr, mmx, sse, sse2, sse3, ssse3, sse4.1, sse4.2, popcnt, avx, avx2, aes, clmul, erms, 3dnowpref, lzcnt, ht, tsc, tscinvbit, bmi1, bmi2, adx, evex, sha, fma
+
+Memory: 4k page, system-wide physical 7971M (524M free)
+TotalPageFile size 20259M (AvailPageFile size 49M)
+current process WorkingSet (physical memory assigned to process): 12M, peak: 12M
+current process commit charge ("private bytes"): 60M, peak: 186M
+
+vm_info: OpenJDK 64-Bit Server VM (14+36-1461) for windows-amd64 JRE (14+36-1461), built on Feb  6 2020 19:03:18 by "mach5one" with MS VC++ 15.9 (VS2017)
+
+END.

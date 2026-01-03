@@ -1,0 +1,28 @@
+<!-- res/layout/bottom_sheet_layout.xml -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="16dp"
+    android:background="@drawable/rounded_bottom_sheet">
+
+    <TextView
+        android:id="@+id/item_text"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/nunito_semibold"
+        android:layout_marginStart="@dimen/_10sdp"
+        android:layout_marginEnd="@dimen/_10sdp"
+        android:layout_marginTop="@dimen/_5sdp"
+        android:layout_marginBottom="@dimen/_10sdp"
+        android:layout_centerVertical="true"
+        android:text="Reject Call with Message"
+        android:textColor="@android:color/black"
+        android:textSize="@dimen/_15ssp" />
+
+    <ListView
+        android:id="@+id/bottom_sheet_list"
+        android:layout_width="match_parent"
+        android:divider="@android:color/darker_gray"
+        android:layout_height="wrap_content" />
+</LinearLayout>

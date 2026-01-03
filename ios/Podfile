@@ -1,0 +1,24 @@
+platform :ios, '13'
+
+require_relative '../node_modules/react-native/scripts/react_native_pods'
+
+target 'Telephone' do
+  # Enable Flipper only if the FLIPPER_ENABLE environment variable is set to '1'
+  use_flipper!({ 'Flipper' => (ENV['FLIPPER_VERSION'] || '~> 0.125.0') }) if ENV['FLIPPER_ENABLE'] == '1'
+
+  # React Native Configurations
+  use_react_native!(
+    :path => "../node_modules/react-native",
+    :hermes_enabled => true  # Enable Hermes by default
+  )
+ 
+  target 'TelephoneTests' do
+    inherit! :complete
+    # Pods for testing
+  end
+
+  post_install do |installer|
+    react_native_post_install(installer)
+    __apply_Xcode_12_5_M1_post_install_workaround(installer)
+  end
+end

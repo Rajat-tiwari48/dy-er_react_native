@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <solid android:color="#100F0D"/> <!-- Change the color to match your layout's background -->
+
+    <!-- Specify the corner radius for the rounded corners -->
+    <corners android:radius="20dp"/>
+
+    <!-- Optional: If you want a border around the LinearLayout -->
+    <stroke android:width="2dp" android:color="#fff"/> <!-- Border color and width -->
+
+    <!-- Optional: Add padding inside the LinearLayout, if needed -->
+<!--    <padding android:left="10dp" android:top="10dp" android:right="10dp" android:bottom="10dp"/>-->
+</shape>

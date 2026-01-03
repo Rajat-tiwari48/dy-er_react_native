@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout 
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFFFFF">
+
+    <TextView
+        android:id="@+id/headerTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Contacts"
+        android:textSize="26sp"
+        android:textStyle="bold"
+        android:textColor="#000000"
+        android:fontFamily="@font/nunito_semibold"
+        android:layout_marginTop="20dp"
+        android:layout_marginStart="20dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <androidx.cardview.widget.CardView
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_marginEnd="20dp"
+        app:cardCornerRadius="12dp"
+        app:cardElevation="0dp"
+        app:cardBackgroundColor="#F5F5F5"
+        app:layout_constraintBottom_toBottomOf="@id/headerTitle"
+        app:layout_constraintTop_toTopOf="@id/headerTitle"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <ImageView
+            android:id="@+id/Imadd"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:src="@drawable/plus"
+            android:scaleType="centerInside"
+            android:padding="10dp"
+            app:tint="#000000"/>
+    </androidx.cardview.widget.CardView>
+
+    <HorizontalScrollView
+        android:id="@+id/grplayout_scroll_wrapper"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:scrollbars="none"
+        android:layout_marginTop="24dp"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        android:clipToPadding="false"
+        app:layout_constraintTop_toBottomOf="@id/headerTitle">
+
+        <LinearLayout
+            android:id="@+id/grplayout"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/savedContactTV"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Saved"
+                android:textColor="#FFFFFF"
+                android:background="@drawable/circular_corner_item"
+                android:backgroundTint="#000000"
+                android:paddingHorizontal="20dp"
+                android:paddingVertical="8dp"
+                android:layout_marginEnd="10dp"
+                android:fontFamily="@font/nunito_regular"
+                android:textSize="12sp"/>
+
+            <TextView
+                android:id="@+id/GroupTV"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Groups"
+                android:textColor="#777777"
+                android:background="@drawable/circular_corner_item"
+                android:backgroundTint="#F0F0F0"
+                android:paddingHorizontal="20dp"
+                android:paddingVertical="8dp"
+                android:layout_marginEnd="10dp"
+                android:fontFamily="@font/nunito_regular"
+                android:textSize="12sp"/>
+
+            <TextView
+                android:id="@+id/bloodGroupTV"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Blood Group"
+                android:textColor="#777777"
+                android:background="@drawable/circular_corner_item"
+                android:backgroundTint="#F0F0F0"
+                android:paddingHorizontal="20dp"
+                android:paddingVertical="8dp"
+                android:layout_marginEnd="10dp"
+                android:fontFamily="@font/nunito_regular"
+                android:textSize="12sp"/>
+
+            <TextView
+                android:id="@+id/oldFriendTV"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Old Friend"
+                android:textColor="#777777"
+                android:background="@drawable/circular_corner_item"
+                android:backgroundTint="#F0F0F0"
+                android:paddingHorizontal="20dp"
+                android:paddingVertical="8dp"
+                android:fontFamily="@font/nunito_regular"
+                android:textSize="12sp"/>
+
+        </LinearLayout>
+    </HorizontalScrollView>
+
+    <LinearLayout
+        android:id="@+id/searchContainer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:background="@drawable/circular_corner_border"
+        android:backgroundTint="#F9F9F9"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginTop="24dp"
+        android:padding="12dp"
+        android:gravity="center_vertical"
+        app:layout_constraintTop_toBottomOf="@id/grplayout_scroll_wrapper">
+
+        <ImageView
+             android:layout_width="20dp"
+             android:layout_height="20dp"
+             android:src="@drawable/baseline_search_24"
+             app:tint="#888888"
+             android:layout_marginEnd="10dp"/>
+
+        <EditText
+            android:id="@+id/searchET"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:background="@null"
+            android:hint="Search in 'Saved'"
+            android:textSize="14sp"
+            android:maxLines="1"
+            android:fontFamily="@font/nunito_regular"
+            android:textColor="#000000"
+            android:textColorHint="#999999"/>
+            
+        <ImageView
+             android:id="@+id/micIcon"
+             android:layout_width="20dp"
+             android:layout_height="20dp"
+             android:src="@drawable/baseline_mic_24" 
+             app:tint="#888888"
+             android:padding="0dp"/>
+    </LinearLayout>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerview_countries"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="20dp"
+        android:clipToPadding="false"
+        app:layout_constraintTop_toBottomOf="@id/searchContainer"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/sectionpicker_countries"/>
+
+    <com.dylr.app.customlist.sectionpicker.SectionPicker
+        android:id="@+id/sectionpicker_countries"
+        android:layout_width="26dp"
+        android:layout_height="0dp"
+        android:layout_marginVertical="20dp"
+        android:layout_marginEnd="10dp"
+        app:chosenColor="@android:color/black"
+        app:chosenStyle="bold"
+        app:textColor="@android:color/darker_gray"
+        app:textSize="10sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/searchContainer"
+        app:layout_constraintBottom_toBottomOf="parent"/>
+
+    <TextView
+        android:id="@+id/textview_section"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@drawable/shape_indicator_background"
+        android:gravity="center"
+        android:text="A"
+        android:visibility="gone"
+        android:textColor="@android:color/white"
+        android:textSize="30sp"
+        android:padding="20dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"/>
+
+    <ImageView android:id="@+id/Imclose" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone"/>
+
+    <LinearLayout android:id="@+id/l3" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" android:orientation="vertical"/>
+    <LinearLayout android:id="@+id/l1" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" android:orientation="horizontal"/>
+    <LinearLayout android:id="@+id/l2" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" android:orientation="horizontal"/>
+    <LinearLayout android:id="@+id/l4" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" android:orientation="vertical"/>
+    <RelativeLayout android:id="@+id/rl1" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+    <TextView android:id="@+id/createContactTV" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone"/>
+    
+    <com.dylr.app.customlist.sectionpicker.BloodGroupSectionPicker
+        android:id="@+id/sectionpicker_bloodGroup"
+        android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintStart_toStartOf="parent"/>
+        
+     <com.dylr.app.customlist.sectionpicker.GroupSectionPicker
+        android:id="@+id/sectionpicker_Group"
+        android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintStart_toStartOf="parent"/>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

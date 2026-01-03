@@ -1,0 +1,20 @@
+<resources>
+    <string name="app_name" translatable="false">Dylr</string>
+    <string name="unknown_caller" translatable="false">Unknown Caller</string>
+    <string name="is_calling" translatable="false">Is Calling…</string>
+    <string name="dialing" translatable="false">Dialing…</string>
+    <string name="call_ended" translatable="false">Call Ended</string>
+    <string name="call_ending" translatable="false">Call Ending</string>
+    <string name="ongoing_call" translatable="false">Ongoing Call</string>
+    <string name="reject" translatable="false">Reject</string>
+    <string name="hold">hold\n</string>
+    <string name="add_call">add call\n</string>
+    <string name="mute">mute\n</string>
+    <color name="colorIndicatorBackground">#80A50404</color>
+
+    <string-array name="spinner_items">
+        <item>Item 1</item>
+        <item>Item 2</item>
+        <item>Item 3</item>
+    </string-array>
+</resources>

@@ -1,0 +1,1577 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:paddingTop="@dimen/_10sdp"
+    android:layout_gravity="center"
+    android:orientation="vertical"
+    android:layout_height="match_parent"
+    android:background="@color/colorAccent">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:id="@+id/holdLayout"
+        android:visibility="gone"
+        android:layout_height="wrap_content"
+        android:padding="@dimen/_5sdp"
+        tools:ignore="MissingConstraints">
+
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_2sdp"
+            android:layout_marginTop="@dimen/_2sdp"
+            android:layout_marginEnd="@dimen/_2sdp"
+            android:layout_marginBottom="@dimen/_2sdp"
+            android:elevation="@dimen/_10sdp"
+            app:cardCornerRadius="@dimen/_15sdp">
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_gravity="center"
+                android:layout_marginHorizontal="@dimen/_20sdp"
+                android:layout_marginVertical="@dimen/_10sdp"
+                android:backgroundTint="#ffffff"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:paddingVertical="@dimen/_5sdp">
+
+                <de.hdodenhof.circleimageview.CircleImageView
+                    android:id="@+id/hold_profile_image"
+                    android:layout_width="@dimen/_30sdp"
+                    android:layout_height="@dimen/_30sdp"
+                    android:layout_alignParentStart="true"
+                    android:layout_centerVertical="true"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/dummy1"
+                    app:civ_border_color="#6f9690"
+                    app:civ_border_width="@dimen/_2sdp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="0.5"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+
+                <!-- Name and Status -->
+                <LinearLayout
+                    android:id="@+id/name_status_container"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:layout_toEndOf="@id/hold_profile_image"
+                    android:orientation="vertical">
+
+                    <!-- Name -->
+                    <TextView
+                        android:id="@+id/hold_user_name"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/nunito_semibold"
+                        android:singleLine="true"
+                        android:text="Rahul Sharma Sarswat"
+                        android:textColor="@color/black"
+                        android:textSize="@dimen/_11sdp"
+                        android:textStyle="bold" />
+
+                    <!-- Status and Subtitle -->
+                    <TextView
+                        android:id="@+id/top_to_return_call"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:fontFamily="@font/nunito_regular"
+                        android:text="Touch to Return to Call"
+                        android:textColor="@color/black"
+                        android:textSize="@dimen/_8sdp"
+                        tools:ignore="HardcodedText" />
+
+                    <TextView
+                        android:id="@+id/call_status"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/_5sdp"
+                        android:fontFamily="@font/nunito_regular"
+                        android:text="On Hold"
+                        android:textColor="@color/green"
+                        android:textSize="@dimen/_10sdp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <!-- Call Status -->
+
+
+                <!-- End Button -->
+                <Button
+                    android:id="@+id/end_hold_call_button"
+                    android:layout_width="@dimen/_50sdp"
+                    android:layout_height="@dimen/_25sdp"
+                    android:layout_alignParentEnd="true"
+                    android:layout_centerVertical="true"
+                    android:background="@drawable/circle_corner_black"
+                    android:elevation="4dp"
+                    android:fontFamily="@font/nunito_semibold"
+                    android:text="End"
+                    android:textAllCaps="false"
+                    android:textColor="@color/white"
+                    android:textStyle="bold" />
+
+            </RelativeLayout>
+
+        </androidx.cardview.widget.CardView>
+
+    </RelativeLayout>
+
+
+
+
+    <LinearLayout
+        android:id="@+id/CallLayout"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+
+        android:layout_marginTop="@dimen/_25sdp"
+        android:gravity="center_horizontal"
+        android:orientation="vertical">
+<!--        <com.zhpan.bannerview.BannerViewPager-->
+<!--            android:id="@+id/banner_view_pager"-->
+<!--            android:layout_width="wrap_content"-->
+<!--            android:visibility="gone"-->
+<!--            android:layout_marginHorizontal="@dimen/_20sdp"-->
+<!--            android:layout_height="@dimen/_250sdp"-->
+<!--            android:layout_marginTop="@dimen/_26sdp"-->
+<!--            app:bvp_indicator_slide_mode="worm"-->
+<!--            app:bvp_page_style="multi_page"-->
+<!--            tools:ignore="MissingConstraints" />-->
+
+
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:orientation="vertical"
+            android:layout_gravity="center"
+            android:gravity="center"
+            android:id="@+id/profileLayout"
+            android:layout_height="wrap_content">
+
+
+
+            <de.hdodenhof.circleimageview.CircleImageView
+                android:id="@+id/contactImage"
+                android:layout_width="@dimen/_70sdp"
+                android:layout_height="@dimen/_70sdp"
+                android:layout_marginTop="@dimen/_90sdp"
+                android:src="@drawable/dummy1"
+                app:civ_border_color="#FF000000"
+                app:civ_border_width="@dimen/_1sdp" />
+
+
+            <TextView
+                android:id="@+id/callerName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_5sdp"
+                android:textAlignment="center"
+                android:fontFamily="@font/nunito_semibold"
+                android:layout_marginHorizontal="@dimen/_20sdp"
+                android:text=""
+                android:textColor="#000"
+                android:textSize="@dimen/_17ssp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/contactImage" />
+
+            <TextView
+                android:id="@+id/callerNumb"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/nunito_regular"
+                android:text=""
+                android:textColor="#000"
+                android:textSize="@dimen/_14ssp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/callerName" />
+
+            <TextView
+                android:id="@+id/callerSim"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+
+                android:fontFamily="@font/nunito_light"
+                android:text="Sim "
+                android:textColor="#000"
+                android:textSize="@dimen/_12ssp"
+
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/callerNumb" />
+
+
+            <TextView
+                android:id="@+id/callerstatus"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:fontFamily="@font/nunito_light"
+                android:text="On the Way to Ahemdabad for Business Trip"
+                android:textColor="#000"
+                android:textSize="@dimen/_12sdp"
+                android:visibility="gone"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/callerlocation" />
+
+            <TextView
+                android:id="@+id/callDurationTextView"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_10sdp"
+                android:layout_marginBottom="@dimen/_10sdp"
+                android:fontFamily="@font/nunito_semibold"
+                android:text="Calling..."
+                android:textColor="#000"
+                android:textSize="@dimen/_12ssp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/callerlocation" />
+
+
+            <RelativeLayout
+                android:id="@+id/mergeCall"
+                android:layout_width="@dimen/_100sdp"
+                android:layout_height="wrap_content"
+                android:background="@drawable/rounded_spinner_background"
+                android:padding="@dimen/_8sdp">
+
+                <ImageView
+                    android:id="@+id/mergeIcon"
+                    android:layout_width="@dimen/_12sdp"
+                    android:layout_height="@dimen/_12sdp"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="@dimen/_10sdp"
+                    android:src="@drawable/merge" />
+
+                <TextView
+                    android:id="@+id/mergeText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="@dimen/_5sdp"
+                    android:layout_toRightOf="@id/mergeIcon"
+                    android:fontFamily="@font/nunito_regular"
+                    android:text="Merge Call"
+                    android:textColor="@android:color/black"
+                    android:textSize="@dimen/_10ssp" />
+
+
+            </RelativeLayout>
+
+
+        </LinearLayout>
+
+
+
+
+
+        <RelativeLayout
+            android:id="@+id/call_layout"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+
+            <LinearLayout
+                android:id="@+id/middle_panel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_above="@id/bottom_buttons"
+                android:layout_marginHorizontal="@dimen/_10sdp"
+                android:layout_marginBottom="@dimen/_30sdp"
+                android:background="@drawable/rounded_background"
+                android:orientation="vertical"
+                android:padding="@dimen/_10sdp">
+
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_15sdp"
+                    android:layout_marginBottom="@dimen/_5sdp">
+
+
+                    <RelativeLayout
+                        android:id="@+id/spinner"
+                        android:layout_width="@dimen/_200sdp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/_15sdp"
+                        android:background="@drawable/rounded_spinner_background"
+                        android:padding="@dimen/_8sdp">
+
+                        <TextView
+                            android:id="@+id/spinnerText"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_centerVertical="true"
+                            android:layout_marginStart="@dimen/_10sdp"
+                            android:layout_marginEnd="@dimen/_10sdp"
+                            android:fontFamily="@font/nunito_regular"
+                            android:text="I am Driving. Will Call You Later"
+                            android:textColor="@android:color/black"
+                            android:textSize="@dimen/_10ssp" />
+
+                        <ImageView
+                            android:id="@+id/spinnerArrowdpwn"
+                            android:layout_width="@dimen/_8sdp"
+                            android:layout_height="@dimen/_8sdp"
+                            android:layout_alignParentEnd="true"
+                            android:layout_centerInParent="true"
+                            android:layout_marginEnd="16dp"
+                            android:src="@drawable/updown" />
+                    </RelativeLayout>
+
+                    <ImageView
+                        android:id="@+id/send_icon_1"
+                        android:layout_width="@dimen/_24sdp"
+                        android:layout_height="@dimen/_24sdp"
+                        android:layout_alignParentRight="true"
+                        android:layout_centerVertical="true"
+                        android:layout_marginEnd="@dimen/_10sdp"
+                        android:src="@drawable/send" />
+                </RelativeLayout>
+
+
+                <!-- Second Message Option -->
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_22sdp"
+                    android:layout_marginBottom="@dimen/_12sdp"
+                    android:gravity="center">
+
+                    <RelativeLayout
+                        android:id="@+id/spinner2"
+                        android:layout_width="@dimen/_200sdp"
+                        android:layout_marginStart="@dimen/_15sdp"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/rounded_spinner_background"
+                        android:padding="@dimen/_8sdp">
+
+                        <TextView
+                            android:id="@+id/spinnerText2"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_centerVertical="true"
+                            android:layout_marginStart="@dimen/_10sdp"
+                            android:layout_marginEnd="@dimen/_10sdp"
+                            android:fontFamily="@font/nunito_regular"
+                            android:text="I am Driving. Will Call You Later"
+                            android:textColor="@android:color/black"
+                            android:textSize="@dimen/_10ssp" />
+
+                        <ImageView
+                            android:id="@+id/spinnerArrowdpwn2"
+                            android:layout_width="@dimen/_8sdp"
+                            android:layout_height="@dimen/_8sdp"
+                            android:layout_alignParentEnd="true"
+                            android:layout_centerInParent="true"
+                            android:layout_marginEnd="16dp"
+                            android:src="@drawable/updown" />
+                    </RelativeLayout>
+
+                    <ImageView
+                        android:id="@+id/send_icon_2"
+                        android:layout_width="@dimen/_24sdp"
+                        android:layout_height="@dimen/_24sdp"
+                        android:layout_alignParentRight="true"
+                        android:layout_centerVertical="true"
+                        android:layout_marginEnd="@dimen/_10sdp"
+                        android:src="@drawable/alarm" />
+
+                </RelativeLayout>
+
+
+            </LinearLayout>
+
+            <!-- Bottom Buttons -->
+            <RelativeLayout
+                android:id="@+id/bottom_buttons"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_alignParentBottom="true"
+                android:layout_marginStart="16dp"
+                android:paddingVertical="@dimen/_10sdp"
+                android:layout_marginEnd="16dp"
+                android:layout_marginBottom="16dp"
+                android:background="@drawable/rounded_background"
+                android:gravity="center"
+                android:orientation="horizontal"
+                >
+
+
+
+
+                <LinearLayout
+                    android:id="@+id/accept_button"
+                    android:layout_width="@dimen/_42sdp"
+                    android:layout_height="@dimen/_42sdp"
+                    android:layout_alignParentStart="true"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="32dp"
+                    android:clickable="true"
+                    android:background="@drawable/ripple_button"
+                    android:focusable="true"
+                    android:gravity="center">
+
+                    <ImageView
+                        android:id="@+id/accept_button_icon"
+                        android:layout_width="@dimen/_28sdp"
+                        android:layout_height="@dimen/_24sdp"
+
+                        android:src="@drawable/call_pick"
+                        />
+                </LinearLayout>
+
+
+                <LinearLayout
+                    android:id="@+id/mute_button"
+                    android:layout_width="@dimen/_42sdp"
+                    android:layout_height="@dimen/_42sdp"
+                    android:layout_centerInParent="true"
+                    android:background="@drawable/circle_gray_background"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:foreground="?attr/selectableItemBackgroundBorderless"
+                    android:gravity="center">
+
+                    <ImageView
+                        android:id="@+id/mute_button_icon"
+                        android:layout_width="@dimen/_24sdp"
+                        android:layout_height="@dimen/_24sdp"
+                        android:src="@drawable/bell" />
+                </LinearLayout>
+
+
+                <LinearLayout
+                    android:id="@+id/reject_button"
+                    android:layout_width="@dimen/_42sdp"
+                    android:layout_height="@dimen/_42sdp"
+                    android:layout_alignParentEnd="true"
+                    android:layout_centerVertical="true"
+                    android:layout_marginEnd="32dp"
+                    android:background="@drawable/circle_red_background"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:foreground="?attr/selectableItemBackgroundBorderless"
+                    android:gravity="center">
+
+                    <ImageView
+                        android:id="@+id/reject_button_icon"
+                        android:layout_width="@dimen/_24sdp"
+                        android:layout_height="@dimen/_24sdp"
+                        android:src="@drawable/call_w"
+                        />
+                </LinearLayout>
+
+
+
+
+
+            </RelativeLayout>
+
+        </RelativeLayout>
+
+        <!--    <LinearLayout-->
+        <!--        android:id="@+id/call_layout"-->
+        <!--        android:weightSum="2"-->
+        <!--        android:layout_gravity="bottom"-->
+        <!--        app:layout_constraintBottom_toBottomOf="parent"-->
+        <!--        android:orientation="horizontal"-->
+        <!--        android:layout_marginBottom="@dimen/_40sdp"-->
+        <!--        android:layout_marginLeft="@dimen/_20sdp"-->
+        <!--        android:layout_marginRight="@dimen/_20sdp"-->
+        <!--        app:layout_constraintTop_toBottomOf="@+id/callerstatus"-->
+        <!--        android:layout_width="match_parent"-->
+        <!--        android:layout_height="match_parent">-->
+        <!--        <LinearLayout-->
+        <!--            android:layout_weight="1"-->
+        <!--            android:layout_marginEnd="@dimen/_10sdp"-->
+        <!--            android:orientation="vertical"-->
+        <!--            android:gravity="bottom"-->
+        <!--            android:layout_width="match_parent"-->
+        <!--            android:layout_height="match_parent">-->
+
+        <!--            <LinearLayout-->
+        <!--                android:background="@drawable/horizontal_bar"-->
+        <!--                android:layout_width="match_parent"-->
+        <!--                android:layout_height="@dimen/_45sdp">-->
+        <!--                <com.chinalwb.slidetoconfirmlib.SlideToConfirm-->
+        <!--                    android:layout_width="match_parent"-->
+        <!--                    android:layout_height="@dimen/_40sdp"-->
+        <!--                    android:layout_gravity="center_vertical"-->
+        <!--                    app:border_radius="@dimen/_20sdp"-->
+        <!--                    app:border_width="0dp"-->
+        <!--                    android:id="@+id/pick_call"-->
+        <!--                    app:slider_background_color="#a4a3a3"-->
+        <!--                    app:slider_color="#a4a3a3"-->
+        <!--                    app:slider_lottie="lottie_x.json"-->
+        <!--                    app:slider_image="@drawable/call"-->
+        <!--                    app:slider_reset_duration="1000"-->
+        <!--                    app:slider_vibration_duration="50"-->
+        <!--                    app:slider_threshold="0dp"-->
+        <!--                    app:engage_text="Your action text"-->
+        <!--                    app:engage_text_size="0sp"-->
+        <!--                    app:engage_text_color="@android:color/white"-->
+        <!--                    app:engaged_text_font="@font/nunito_regular"-->
+        <!--                    app:completed_text_color="@android:color/white"-->
+        <!--                    app:completed_text_size="0sp"-->
+        <!--                    tools:context=".MainActivity"-->
+        <!--                    />-->
+        <!--            </LinearLayout>-->
+
+        <!--            <TextView-->
+        <!--                android:layout_width="wrap_content"-->
+        <!--                android:layout_height="wrap_content"-->
+        <!--                android:textColor="#000"-->
+        <!--                android:fontFamily="@font/nunito_regular"-->
+        <!--                android:textFontWeight="600"-->
+        <!--                android:text="Pick Call"-->
+        <!--                android:textSize="@dimen/_10ssp"-->
+        <!--                android:layout_marginStart="@dimen/_10sdp"-->
+        <!--                app:layout_constraintTop_toBottomOf="@+id/callerlocation"-->
+        <!--                app:layout_constraintStart_toStartOf="parent"-->
+        <!--                app:layout_constraintEnd_toEndOf="parent"-->
+        <!--                android:layout_marginTop="@dimen/_4sdp"/>-->
+
+
+        <!--        </LinearLayout>-->
+
+        <!--        <LinearLayout-->
+        <!--            android:layout_weight="1"-->
+        <!--            android:layout_marginStart="@dimen/_10sdp"-->
+        <!--            android:orientation="vertical"-->
+        <!--            android:gravity="bottom"-->
+        <!--            android:layout_width="match_parent"-->
+        <!--            android:layout_height="match_parent">-->
+
+        <!--            <LinearLayout-->
+        <!--                android:background="@drawable/horizontal_bar"-->
+        <!--                android:layout_width="match_parent"-->
+        <!--                android:layout_height="@dimen/_45sdp">-->
+
+
+        <!--                <com.chinalwb.slidetoconfirmlib.SlideToConfirm-->
+        <!--                    android:layout_width="match_parent"-->
+        <!--                    android:layout_height="@dimen/_40sdp"-->
+        <!--                    android:layout_gravity="center_vertical"-->
+        <!--                    app:border_radius="@dimen/_20sdp"-->
+        <!--                    app:border_width="0dp"-->
+        <!--                    android:id="@+id/RejectWithMsg"-->
+        <!--                    app:slider_background_color="#a4a3a3"-->
+        <!--                    app:slider_color="#a4a3a3"-->
+        <!--                    app:slider_lottie="lottie_x.json"-->
+        <!--                    app:slider_image="@drawable/end"-->
+        <!--                    app:slider_reset_duration="1000"-->
+        <!--                    app:slider_vibration_duration="50"-->
+        <!--                    app:slider_threshold="0dp"-->
+        <!--                    app:engage_text="Your action text"-->
+        <!--                    app:engage_text_size="0sp"-->
+        <!--                    app:engage_text_color="@android:color/white"-->
+        <!--                    app:engaged_text_font="@font/nunito_regular"-->
+        <!--                    app:completed_text_color="@android:color/white"-->
+        <!--                    app:completed_text_size="0sp"-->
+        <!--                    tools:context=".MainActivity"-->
+        <!--                    />-->
+        <!--            </LinearLayout>-->
+        <!--            <TextView-->
+        <!--                android:layout_width="wrap_content"-->
+        <!--                android:layout_height="wrap_content"-->
+        <!--                android:textColor="#000"-->
+        <!--                android:fontFamily="@font/nunito_regular"-->
+        <!--                android:textFontWeight="600"-->
+        <!--                android:text="Reject With Message"-->
+        <!--                android:textSize="@dimen/_10ssp"-->
+        <!--                android:layout_marginStart="@dimen/_10sdp"-->
+        <!--                app:layout_constraintTop_toBottomOf="@+id/callerlocation"-->
+        <!--                app:layout_constraintStart_toStartOf="parent"-->
+        <!--                app:layout_constraintEnd_toEndOf="parent"-->
+        <!--                android:layout_marginTop="4dp"/>-->
+
+        <!--            <LinearLayout-->
+        <!--                android:background="@drawable/horizontal_bar"-->
+        <!--                android:layout_width="match_parent"-->
+        <!--                android:layout_marginTop="10dp"-->
+        <!--                android:layout_height="@dimen/_45sdp">-->
+        <!--                <com.chinalwb.slidetoconfirmlib.SlideToConfirm-->
+        <!--                    android:layout_width="match_parent"-->
+        <!--                    android:layout_height="@dimen/_40sdp"-->
+        <!--                    android:layout_gravity="center_vertical"-->
+        <!--                    app:border_radius="30dp"-->
+        <!--                    app:border_width="0dp"-->
+        <!--                    app:slider_background_color="#a4a3a3"-->
+        <!--                    app:slider_color="#a4a3a3"-->
+        <!--                    app:slider_lottie="lottie_x.json"-->
+        <!--                    android:id="@+id/rejectReminder"-->
+        <!--                    app:slider_image="@drawable/end"-->
+        <!--                    app:slider_reset_duration="1000"-->
+        <!--                    app:slider_vibration_duration="50"-->
+        <!--                    app:slider_threshold="0dp"-->
+        <!--                    app:engage_text="Your action text"-->
+        <!--                    app:engage_text_size="0sp"-->
+        <!--                    app:engage_text_color="@android:color/white"-->
+        <!--                    app:engaged_text_font="@font/nunito_regular"-->
+        <!--                    app:completed_text_color="@android:color/white"-->
+        <!--                    app:completed_text_size="0sp"-->
+        <!--                    tools:context=".MainActivity"-->
+        <!--                    />-->
+        <!--            </LinearLayout>-->
+        <!--            <TextView-->
+        <!--                android:layout_width="wrap_content"-->
+        <!--                android:layout_height="wrap_content"-->
+        <!--                android:textColor="#000"-->
+        <!--                android:fontFamily="@font/nunito_regular"-->
+        <!--                android:textFontWeight="600"-->
+        <!--                android:text="Reject With Self Reminder"-->
+        <!--                android:textSize="@dimen/_10sdp"-->
+        <!--                android:layout_marginStart="@dimen/_10sdp"-->
+        <!--                app:layout_constraintTop_toBottomOf="@+id/callerlocation"-->
+        <!--                app:layout_constraintStart_toStartOf="parent"-->
+        <!--                app:layout_constraintEnd_toEndOf="parent"-->
+        <!--                android:layout_marginTop="4dp"/>-->
+
+        <!--            <LinearLayout-->
+        <!--                android:background="@drawable/horizontal_bar"-->
+        <!--                android:layout_width="match_parent"-->
+        <!--                android:layout_marginTop="@dimen/_10sdp"-->
+        <!--                android:layout_height="@dimen/_45sdp">-->
+        <!--                <com.chinalwb.slidetoconfirmlib.SlideToConfirm-->
+        <!--                    android:layout_width="match_parent"-->
+        <!--                    android:layout_height="@dimen/_40sdp"-->
+        <!--                    android:layout_gravity="center_vertical"-->
+        <!--                    app:border_radius="@dimen/_20sdp"-->
+        <!--                    app:border_width="0dp"-->
+        <!--                    android:id="@+id/rejectCall"-->
+        <!--                    app:slider_background_color="#a4a3a3"-->
+        <!--                    app:slider_color="#a4a3a3"-->
+        <!--                    app:slider_lottie="lottie_x.json"-->
+        <!--                    app:slider_image="@drawable/end"-->
+        <!--                    app:slider_reset_duration="1000"-->
+        <!--                    app:slider_vibration_duration="50"-->
+        <!--                    app:slider_threshold="0dp"-->
+        <!--                    app:engage_text="Your action text"-->
+        <!--                    app:engage_text_size="0sp"-->
+        <!--                    app:engage_text_color="@android:color/white"-->
+        <!--                    app:engaged_text_font="@font/nunito_regular"-->
+        <!--                    app:completed_text_color="@android:color/white"-->
+        <!--                    app:completed_text_size="0sp"-->
+        <!--                    tools:context=".MainActivity"-->
+        <!--                    />-->
+        <!--            </LinearLayout>-->
+
+        <!--            <TextView-->
+        <!--                android:layout_width="wrap_content"-->
+        <!--                android:layout_height="wrap_content"-->
+        <!--                android:textColor="#000"-->
+        <!--                android:fontFamily="@font/nunito_regular"-->
+        <!--                android:textFontWeight="600"-->
+        <!--                android:text="Reject Call"-->
+        <!--                android:layout_marginStart="@dimen/_10sdp"-->
+        <!--                android:textSize="@dimen/_10sdp"-->
+        <!--                app:layout_constraintTop_toBottomOf="@+id/callerlocation"-->
+        <!--                app:layout_constraintStart_toStartOf="parent"-->
+        <!--                app:layout_constraintEnd_toEndOf="parent"-->
+        <!--                android:layout_marginTop="4dp"/>-->
+
+        <!--        </LinearLayout>-->
+
+
+        <!--    </LinearLayout>-->
+
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/call_note_layout"
+        android:layout_width="match_parent"
+        android:visibility="gone"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        >
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_20sdp"
+            android:orientation="horizontal">
+
+            <de.hdodenhof.circleimageview.CircleImageView
+                android:id="@+id/contactImage2"
+                android:layout_width="@dimen/_50sdp"
+                android:layout_height="@dimen/_50sdp"
+                android:layout_marginLeft="@dimen/_20sdp"
+                android:layout_marginTop="@dimen/_10sdp"
+                android:src="@drawable/dummy1"
+                app:civ_border_color="#FF000000"
+                app:civ_border_width="@dimen/_1sdp"
+                app:layout_constraintLeft_toLeftOf="parent"
+                app:layout_constraintRight_toRightOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                tools:ignore="MissingConstraints" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="@dimen/_20sdp"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/callerName2"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/_10sdp"
+                    android:fontFamily="@font/nunito_semibold"
+                    android:text="Rahul Singh"
+                    android:textColor="#000"
+                    android:textFontWeight="900"
+                    android:textSize="@dimen/_18ssp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/contactImage" />
+
+                <TextView
+                    android:id="@+id/callerNumb2"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/nunito_semibold"
+                    android:text="+91-9876512365"
+                    android:textColor="#000"
+                    android:textFontWeight="900"
+                    android:textSize="@dimen/_12ssp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/contactImage" />
+
+
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/callDurationTextView2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginRight="@dimen/_20sdp"
+                android:fontFamily="@font/nunito_semibold"
+                android:gravity="right"
+                android:text="Calling..."
+                android:textColor="#000"
+                android:textFontWeight="900"
+                android:textSize="@dimen/_12ssp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/contactImage" />
+
+        </LinearLayout>
+
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/_15sdp"
+            android:layout_marginBottom="@dimen/_30sdp"
+            android:layout_weight="1"
+            app:cardBackgroundColor="#dfe1e0"
+            app:cardCornerRadius="@dimen/_15sdp"
+            app:cardElevation="@dimen/_10sdp"
+            app:cardPreventCornerOverlap="false">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:orientation="vertical">
+
+                <androidx.cardview.widget.CardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/_15sdp"
+                    android:layout_weight="1"
+                    app:cardBackgroundColor="#eaeaed"
+                    app:cardCornerRadius="@dimen/_15sdp"
+                    app:cardElevation="@dimen/_10sdp"
+                    app:cardPreventCornerOverlap="false">
+
+                    <EditText
+                        android:id="@+id/edNote"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/_300sdp"
+                        android:background="@android:color/transparent"
+                        android:fontFamily="@font/nunito_semibold"
+                        android:gravity="top"
+                        android:hint="Make Notes during your calls. You can save these notes for yourself or can send to your caller. It was never such easy to pass text information during calls."
+                        android:padding="@dimen/_10sdp"
+                        android:textColor="#8e8e8f"
+                        android:textColorHint="#8e8e8f"
+                        android:textSize="@dimen/_12ssp" />
+                </androidx.cardview.widget.CardView>
+
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="@dimen/_30sdp"
+                    android:layout_marginRight="@dimen/_30sdp"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:id="@+id/back_to_call"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <ImageView
+                            android:layout_width="@dimen/_30sdp"
+                            android:layout_height="@dimen/_30sdp"
+                            android:layout_gravity="center"
+                            android:contentDescription="@string/app_name"
+                            android:src="@drawable/back" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:layout_weight="900"
+                            android:fontFamily="@font/nunito_regular"
+                            android:gravity="center"
+                            android:text="Back"
+                            android:textColor="#000"
+                            android:textSize="@dimen/_10ssp"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintTop_toBottomOf="@+id/contactImage" />
+                    </LinearLayout>
+
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="right"
+                        android:gravity="right"
+                        android:orientation="horizontal">
+
+                        <LinearLayout
+                            android:id="@+id/lvSaveNote"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginRight="@dimen/_20sdp"
+                            android:orientation="vertical">
+
+                            <ImageView
+                                android:layout_width="@dimen/_30sdp"
+                                android:layout_height="@dimen/_30sdp"
+                                android:layout_gravity="center"
+                                android:contentDescription="@string/app_name"
+                                android:src="@drawable/save" />
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center"
+                                android:layout_weight="900"
+                                android:fontFamily="@font/nunito_regular"
+                                android:gravity="center"
+                                android:text="Save"
+                                android:textColor="#000"
+                                android:textSize="@dimen/_10ssp"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toBottomOf="@+id/contactImage" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:id="@+id/lvSendNote"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical">
+
+                            <ImageView
+                                android:layout_width="@dimen/_30sdp"
+                                android:layout_height="@dimen/_30sdp"
+                                android:layout_gravity="center"
+                                android:contentDescription="@string/app_name"
+                                android:src="@drawable/send" />
+
+                            <TextView
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center"
+                                android:layout_weight="900"
+                                android:fontFamily="@font/nunito_regular"
+                                android:gravity="center"
+                                android:text="Send"
+                                android:textColor="#000"
+                                android:textSize="@dimen/_10ssp"
+                                app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toBottomOf="@+id/contactImage" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                </LinearLayout>
+
+
+            </LinearLayout>
+
+
+        </androidx.cardview.widget.CardView>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="@dimen/_10sdp"
+            android:layout_marginRight="@dimen/_10sdp"
+            android:layout_marginBottom="@dimen/_20sdp"
+            android:orientation="horizontal"
+            android:weightSum="4">
+
+            <LinearLayout
+                android:id="@+id/LvHold"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <ImageView
+                    android:layout_width="@dimen/_30sdp"
+                    android:layout_height="@dimen/_20sdp"
+                    android:layout_gravity="center"
+                    android:contentDescription="@string/app_name"
+                    android:src="@drawable/hold_b" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_weight="900"
+                    android:fontFamily="@font/nunito_regular"
+                    android:gravity="center"
+                    android:text="Hold"
+                    android:textColor="#000"
+                    android:textSize="@dimen/_10ssp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/contactImage" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/LvMute"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <ImageView
+                    android:layout_width="@dimen/_30sdp"
+                    android:layout_height="@dimen/_20sdp"
+                    android:layout_gravity="center"
+                    android:contentDescription="@string/app_name"
+                    android:src="@drawable/mute_b" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_weight="900"
+                    android:fontFamily="@font/nunito_regular"
+                    android:gravity="center"
+                    android:text="Mute"
+                    android:textColor="#000"
+                    android:textSize="@dimen/_10ssp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/contactImage" />
+            </LinearLayout>
+
+
+            <LinearLayout
+                android:id="@+id/LvCallend"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <androidx.cardview.widget.CardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="@dimen/_10sdp"
+                    android:layout_marginRight="@dimen/_10sdp"
+                    app:cardBackgroundColor="#F14C4C"
+                    app:cardCornerRadius="@dimen/_15sdp"
+                    app:cardPreventCornerOverlap="false"
+
+                    >
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_gravity="center"
+                        android:gravity="center"
+                        android:orientation="vertical"
+                        android:padding="@dimen/_3sdp">
+
+                        <ImageView
+                            android:layout_width="@dimen/_30sdp"
+                            android:layout_height="@dimen/_30sdp"
+                            android:layout_gravity="center"
+                            android:contentDescription="@string/app_name"
+                            android:src="@drawable/reject" />
+
+                    </LinearLayout>
+
+
+                </androidx.cardview.widget.CardView>
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/LvSpeakeer"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <ImageView
+                    android:id="@+id/Imgspeaker2"
+                    android:layout_width="@dimen/_30sdp"
+                    android:layout_height="@dimen/_30sdp"
+                    android:layout_gravity="center"
+                    android:contentDescription="@string/app_name"
+                    android:src="@drawable/speaker" />
+
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <RelativeLayout
+        android:orientation="vertical"
+        android:background="#ebedec"
+        android:id="@+id/aftercall"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <FrameLayout
+            android:id="@+id/videoContainer"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_alignParentTop="true"
+            android:layout_alignParentStart="true">
+
+            <!-- VideoView to play the video -->
+            <ImageView
+                android:id="@+id/backGif"
+                android:src="@drawable/background"
+                android:scaleType="centerCrop"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_gravity="center" />
+        </FrameLayout>
+
+
+        <com.zhpan.bannerview.BannerViewPager
+            android:id="@+id/banner_view_pager"
+            android:layout_width="wrap_content"
+            android:visibility="gone"
+            android:layout_marginHorizontal="@dimen/_20sdp"
+            android:layout_height="@dimen/_250sdp"
+            android:layout_marginTop="@dimen/_26sdp"
+            app:bvp_indicator_slide_mode="worm"
+            app:bvp_page_style="multi_page"
+            tools:ignore="MissingConstraints" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:orientation="vertical"
+            android:paddingBottom="@dimen/_13sdp"
+            android:layout_alignParentBottom="true"
+            android:background="@drawable/rounded_top"
+            android:layout_height="wrap_content">
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_marginHorizontal="@dimen/_20sdp"
+                android:layout_marginVertical="@dimen/_20sdp"
+                android:layout_height="wrap_content"
+                android:paddingVertical="@dimen/_5sdp"
+                android:backgroundTint="#ffffff"
+                android:orientation="vertical" >
+                <de.hdodenhof.circleimageview.CircleImageView
+                    android:id="@+id/profile_image"
+                    android:layout_width="@dimen/_40sdp"
+                    android:layout_height="@dimen/_40sdp"
+                    android:src="@drawable/demo"
+                    android:layout_alignParentStart="true"
+                    android:scaleType="centerCrop"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="0.5" />
+
+
+                <!-- Name and Status -->
+                <LinearLayout
+                    android:id="@+id/name_layout"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_toEndOf="@id/profile_image"
+                    android:layout_marginStart="12dp"
+                    android:orientation="vertical">
+
+                    <!-- Name -->
+                    <TextView
+                        android:id="@+id/user_name"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Sumit Raheja"
+                        android:textStyle="bold"
+                        android:fontFamily="@font/nunito_medium"
+                        android:textColor="@color/black"
+                        android:textSize="@dimen/_12sdp" />
+
+                    <!-- Status and Subtitle -->
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="+91 00000000"
+                        android:textStyle="bold"
+                        android:fontFamily="@font/nunito_medium"
+                        android:textColor="@color/black"
+                        android:textSize="@dimen/_9sdp"
+                        android:layout_marginTop="4dp"
+                        tools:ignore="HardcodedText" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_marginHorizontal="@dimen/_20sdp"
+                    android:layout_height="wrap_content"
+                    android:padding="@dimen/_5sdp"
+                    android:background="@drawable/rounded_rectangle_speaker"
+                    android:layout_marginEnd="@dimen/_70sdp"
+                    android:layout_alignParentEnd="true"
+                    android:gravity="center"
+                    android:id="@+id/loudspeakerButton"
+                    android:orientation="vertical">
+
+                    <!-- Black Circle Background with Image and Text -->
+                    <LinearLayout
+                        android:layout_width="@dimen/_32sdp"
+                        android:layout_height="@dimen/_32sdp"
+                        android:gravity="center"
+                        android:orientation="horizontal"
+                        >
+
+                        <!-- Icon -->
+                        <ImageView
+                            android:id="@+id/speaker"
+                            android:layout_width="@dimen/_18sdp"
+                            android:layout_height="@dimen/_18sdp"
+                            android:src="@drawable/speaker"
+                            android:contentDescription="@string/dialing" />
+
+
+                    </LinearLayout>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_marginHorizontal="@dimen/_20sdp"
+                    android:layout_height="wrap_content"
+                    android:padding="@dimen/_5sdp"
+                    android:id="@+id/cdDialPad"
+                    android:background="@drawable/rounded_rectangle_speaker"
+                    android:layout_marginEnd="@dimen/_10sdp"
+                    android:layout_alignParentEnd="true"
+                    android:gravity="center"
+                    android:orientation="vertical">
+
+                    <!-- Black Circle Background with Image and Text -->
+                    <LinearLayout
+                        android:layout_width="@dimen/_32sdp"
+                        android:layout_height="@dimen/_32sdp"
+                        android:gravity="center"
+                        android:orientation="horizontal"
+                        >
+
+                        <!-- Icon -->
+
+                        <ImageView
+                            android:id="@+id/DialPad"
+                            android:layout_width="@dimen/_17sdp"
+                            android:layout_height="@dimen/_17sdp"
+                            android:src="@drawable/dialpad"
+                            android:contentDescription="@string/dialing" />
+
+                    </LinearLayout>
+                </LinearLayout>
+
+
+
+            </RelativeLayout>
+            <LinearLayout
+                android:orientation="horizontal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:id="@+id/CVRemind"
+                    android:padding="@dimen/_10sdp"
+                    android:layout_marginVertical="@dimen/_10sdp"
+                    android:layout_marginLeft="@dimen/_20sdp"
+                    android:layout_marginRight="@dimen/_10sdp"
+                    android:background="@drawable/rounded_rectangle_background"
+                    android:gravity="center_vertical">
+
+
+                    <ImageView
+                        android:id="@+id/clock_icon"
+                        android:layout_width="@dimen/_21sdp"
+                        android:layout_height="@dimen/_21sdp"
+                        android:layout_marginRight="@dimen/_10sdp"
+                        android:layout_marginLeft="@dimen/_5sdp"
+                        android:src="@drawable/hour"
+                        app:tint="@color/black"
+                        />
+
+                    <!-- Text Layout -->
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginVertical="@dimen/_4sdp"
+                        android:layout_marginRight="@dimen/_5sdp"
+                        android:orientation="vertical">
+
+                        <!-- Add Text -->
+                        <TextView
+                            android:id="@+id/add_text"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Add"
+                            android:textSize="@dimen/_9sdp"
+                            android:textColor="@color/black"
+                            android:fontFamily="@font/nunito_regular" />
+
+                        <!-- Follow-Up Text -->
+                        <TextView
+                            android:id="@+id/follow_up_text"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Follow-Up"
+                            android:textStyle="bold"
+                            android:textSize="@dimen/_10ssp"
+                            android:textColor="@color/black"
+                            android:fontFamily="@font/nunito_regular" />
+                    </LinearLayout>
+
+
+
+                </LinearLayout>
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:id="@+id/CvCallnote"
+                    android:padding="@dimen/_10sdp"
+                    android:layout_marginVertical="@dimen/_10sdp"
+                    android:layout_marginHorizontal="@dimen/_5sdp"
+                    android:background="@drawable/rounded_rectangle_background"
+                    android:gravity="center_vertical">
+
+                    <ImageView
+
+                        android:layout_width="@dimen/_17sdp"
+                        android:layout_height="@dimen/_17sdp"
+                        android:layout_marginHorizontal="@dimen/_10sdp"
+                        android:src="@drawable/message_call"
+                        app:tint="@color/black"
+                        />
+
+                    <!-- Follow-Up Text -->
+                    <TextView
+
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Call Note"
+                        android:textStyle="bold"
+                        android:textAlignment="center"
+                        android:layout_gravity="center"
+                        android:layout_marginTop="@dimen/_4sdp"
+                        android:textSize="@dimen/_8sdp"
+                        android:textColor="@color/black"
+                        android:fontFamily="@font/nunito_regular" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="@dimen/_10sdp"
+                    android:id="@+id/CvLocation"
+                    android:layout_marginVertical="@dimen/_10sdp"
+                    android:layout_marginHorizontal="@dimen/_5sdp"
+                    android:background="@drawable/rounded_rectangle_background"
+                    android:gravity="center_vertical">
+
+                    <ImageView
+
+                        android:layout_width="@dimen/_17sdp"
+                        android:layout_height="@dimen/_17sdp"
+                        android:layout_gravity="center"
+                        android:layout_marginHorizontal="@dimen/_10sdp"
+                        android:src="@drawable/location_call"
+                        app:tint="@color/black"
+                        />
+
+                    <!-- Follow-Up Text -->
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Send Location"
+                        android:textStyle="bold"
+                        android:layout_gravity="center"
+                        android:layout_marginTop="@dimen/_4sdp"
+                        android:textSize="@dimen/_8ssp"
+                        android:textColor="@color/black"
+                        android:fontFamily="@font/nunito_regular" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center"
+                android:layout_marginHorizontal="@dimen/_20sdp"
+                android:layout_marginVertical="@dimen/_20sdp"
+                android:weightSum="3">
+
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:visibility="gone"
+                    android:id="@+id/callswipe"
+                    android:gravity="center"
+                    android:orientation="vertical">
+
+                    <!-- Black Circle Background with Image and Text -->
+
+                        <LinearLayout
+                            android:layout_width="@dimen/_50sdp"
+                            android:layout_height="@dimen/_50sdp"
+                            android:background="@drawable/circle_corner_black"
+                            android:gravity="center"
+                            android:orientation="vertical"
+                            android:padding="8dp">
+
+                            <!-- Icon -->
+                            <ImageView
+                                android:id="@+id/swipe_icon"
+                                android:layout_width="@dimen/_12sdp"
+                                android:layout_height="@dimen/_12sdp"
+                                android:src="@drawable/swap"
+                                android:contentDescription="@string/hold" />
+
+                            <!-- Text -->
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Swap"
+                                android:textColor="#FFFFFF"
+                                android:textSize="@dimen/_7sdp"
+                                android:layout_marginTop="4dp"
+                                android:gravity="center" />
+                        </LinearLayout>
+
+
+                </LinearLayout>
+
+                <!-- Hold Button -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:id="@+id/callHold"
+                    android:gravity="center"
+                    android:orientation="vertical">
+
+                    <!-- Black Circle Background with Image and Text -->
+                    <LinearLayout
+                        android:layout_width="@dimen/_50sdp"
+                        android:layout_height="@dimen/_50sdp"
+                        android:background="@drawable/circle_corner_black"
+                        android:gravity="center"
+                        android:orientation="vertical"
+                        android:padding="8dp">
+
+                        <!-- Icon -->
+                        <ImageView
+                            android:id="@+id/hold_icon"
+                            android:layout_width="@dimen/_12sdp"
+                            android:layout_height="@dimen/_12sdp"
+                            android:src="@drawable/hold"
+                            android:contentDescription="@string/hold" />
+
+                        <!-- Text -->
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Hold"
+                            android:textColor="#FFFFFF"
+                            android:textSize="@dimen/_7sdp"
+                            android:layout_marginTop="4dp"
+                            android:gravity="center" />
+                    </LinearLayout>
+
+                </LinearLayout>
+
+
+
+                <!-- Add Call Button -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:id="@+id/CVaddCall"
+                    android:orientation="vertical">
+
+                    <!-- Black Circle Background with Image and Text -->
+
+                    <LinearLayout
+
+                        android:layout_width="@dimen/_50sdp"
+                        android:layout_height="@dimen/_50sdp"
+                        android:background="@drawable/circle_corner_black"
+                        android:gravity="center"
+                        android:orientation="vertical"
+                        android:padding="8dp">
+
+                        <!-- Icon -->
+                        <ImageView
+                            android:id="@+id/add_call_icon"
+                            android:layout_width="@dimen/_14sdp"
+                            android:layout_height="@dimen/_14sdp"
+                            android:src="@drawable/add_call"
+                            android:contentDescription="@string/add_call" />
+
+                        <!-- Text -->
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Add Call"
+                            android:textColor="#FFFFFF"
+                            android:textSize="@dimen/_7sdp"
+                            android:layout_marginTop="4dp"
+                            android:gravity="center" />
+                    </LinearLayout>
+
+
+                </LinearLayout>
+
+                <!-- Mute Button -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:id="@+id/muteButton"
+                    android:orientation="vertical">
+
+                    <!-- Black Circle Background with Image and Text -->
+
+                    <LinearLayout
+                        android:layout_width="@dimen/_50sdp"
+                        android:layout_height="@dimen/_50sdp"
+                        android:background="@drawable/circle_corner_black"
+                        android:gravity="center"
+                        android:orientation="vertical"
+                        android:padding="8dp">
+
+                        <!-- Icon -->
+                        <ImageView
+                            android:id="@+id/mute_icon"
+                            android:layout_width="@dimen/_14sdp"
+                            android:layout_height="@dimen/_14sdp"
+                            android:src="@drawable/mute"
+                            android:contentDescription="@string/mute" />
+
+                        <!-- Text -->
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Mute"
+                            android:textColor="#FFFFFF"
+                            android:textSize="@dimen/_7sdp"
+                            android:layout_marginTop="4dp"
+                            android:gravity="center" />
+                    </LinearLayout>
+
+                </LinearLayout>
+            </LinearLayout>
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="@dimen/_10sdp"
+                android:orientation="horizontal"
+                android:gravity="center"
+                android:layout_marginHorizontal="@dimen/_20sdp"
+                android:padding="@dimen/_10sdp"
+                android:weightSum="3"
+                android:baselineAligned="false"
+                app:layout_constraintTop_toBottomOf="@+id/call_layout2">
+
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:orientation="vertical">
+
+                    <!-- Black Circle Background with Image and Text -->
+                    <LinearLayout
+                        android:layout_width="@dimen/_50sdp"
+                        android:layout_height="@dimen/_50sdp"
+                        android:gravity="center"
+                        android:id="@+id/callEnd"
+                        android:background="@drawable/circle_red_background"
+                        android:orientation="vertical"
+                        android:padding="8dp">
+
+                        <!-- Icon -->
+                        <ImageView
+                            android:id="@+id/EndCall"
+                            android:layout_width="@dimen/_34sdp"
+                            android:layout_height="@dimen/_24sdp"
+                            android:src="@drawable/round_call_end_24"
+                            android:contentDescription="@string/dialing" />
+
+
+                    </LinearLayout>
+                </LinearLayout>
+
+            </LinearLayout>
+
+
+        </LinearLayout>
+
+    </RelativeLayout>
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>
