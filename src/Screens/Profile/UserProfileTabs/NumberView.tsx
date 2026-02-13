@@ -9,6 +9,7 @@ import Numberverify from "./Numberverify";
 import { updateLoaderStatus } from "../../../Redux/Actions/UserAction";
 import { useDispatch } from "react-redux";
 import { callApi } from "../../../Utils/ApiConfig";
+import Colors from "../../../Theme/Colors";
 
 const NumberView = (props: any) => {
   const {
@@ -82,7 +83,7 @@ const NumberView = (props: any) => {
             style={[
               styles.mobileView,
               {
-                backgroundColor: dialNumber === phoneNumber ? "#d7d9d8" : "#e2e5e4",
+                backgroundColor: dialNumber === phoneNumber ? Colors.hex_d7d9d8 : Colors.hex_e2e5e4,
               },
             ]}
             onPress={() => setdialNumber(phoneNumber)}
@@ -133,7 +134,7 @@ const NumberView = (props: any) => {
               style={[
                 styles.mobileView,
                 {
-                  backgroundColor: dialNumber === phoneNumber2 ? "#d7d9d8" : "#e2e5e4",
+                  backgroundColor: dialNumber === phoneNumber2 ? Colors.hex_d7d9d8 : Colors.hex_e2e5e4,
                 },
               ]}
               onPress={() => setdialNumber(phoneNumber2)}
@@ -199,7 +200,7 @@ const NumberView = (props: any) => {
               style={[
                 styles.mobileView,
                 {
-                  backgroundColor: dialNumber === phoneNumber3 ? "#d7d9d8" : "#e2e5e4",
+                  backgroundColor: dialNumber === phoneNumber3 ? Colors.hex_d7d9d8 : Colors.hex_e2e5e4,
                 },
               ]}
               onPress={() => setdialNumber(phoneNumber3)}
@@ -230,7 +231,7 @@ const NumberView = (props: any) => {
               style={[
                 styles.mobileView,
                 {
-                  backgroundColor: dialNumber === phoneNumber4 ? "#d7d9d8" : "#e2e5e4",
+                  backgroundColor: dialNumber === phoneNumber4 ? Colors.hex_d7d9d8 : Colors.hex_e2e5e4,
                 },
               ]}
               onPress={() => setdialNumber(phoneNumber4)}
@@ -260,7 +261,7 @@ const NumberView = (props: any) => {
               style={[
                 styles.mobileView,
                 {
-                  backgroundColor: "#e2e5e4",
+                  backgroundColor: Colors.hex_e2e5e4,
                 },
               ]}
               onPress={() => SetPhoneView()}

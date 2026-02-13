@@ -15,6 +15,7 @@ import {
   ProfileImage,
   SearchResultList,
 } from '../../Component';
+import FocusAwareStatusBar from '../../Component/FocusAwareStatusBar';
 import SearchResultList2 from '../../Component/SearchResultList2';
 import AppHeader from '../../Component/AppHeader';
 import {Icons, Images, colors, fontSize, fontType, matrics, url} from '../../Theme';
@@ -184,6 +185,7 @@ const SpamList = (props:any) =>
 
   return (
     <View style={styles.container}>
+      <FocusAwareStatusBar backgroundColor={colors.white} barStyle="dark-content" />
       <AppHeader title={type==="spam"?"Spam Contacts":"Block Contacts"} onPressBack={() => navigation.pop()} />
       <FlatList
         data={dataArray}

@@ -13,8 +13,11 @@ import { Icons } from "../../../../Theme";
 import { countryCodes, showMessage, validateMobile } from "../../../../Utils";
 import { callApi } from "../../../../Utils/ApiConfig";
 import { useDispatch } from "react-redux";
+import FocusAwareStatusBar from "../../../../Component/FocusAwareStatusBar";
 import { updateLoaderStatus, updateUserData } from "../../../../Redux/Actions/UserAction";
 import Image from "../../../../Component/Image";
+import Colors from "../../../../Theme/Colors";
+import { fontSize, fontType } from "../../../../Theme/Fonts";
 
 interface country {
   name: string;
@@ -54,6 +57,7 @@ const Login = ({ navigation }: any) => {
   };
 
   const onNext = () => {
+    // navigation.navigate('BottomTabNavigator');
     if (!validateInput()) return;
 
     dispatch(updateLoaderStatus(true));
@@ -85,6 +89,7 @@ const Login = ({ navigation }: any) => {
 
   return (
     <SafeAreaView style={styles.container}>
+      <FocusAwareStatusBar backgroundColor={Colors.f5} barStyle="dark-content" />
       {/* Top Section */}
       <Text style={styles.headerText}>Welcome!</Text>
       <Text style={styles.subHeader}>Let’s Get You Started</Text>
@@ -93,7 +98,7 @@ const Login = ({ navigation }: any) => {
       <Text style={styles.label}>First Name</Text>
       <TextInput
         placeholder="Enter your first name"
-        placeholderTextColor="#A1A1A1"
+        placeholderTextColor={Colors.hex_A1A1A1}
         style={styles.input}
         returnKeyType="next"
         onSubmitEditing={() => lastNameRef.current.focus()}
@@ -105,7 +110,7 @@ const Login = ({ navigation }: any) => {
       <TextInput
         ref={lastNameRef}
         placeholder="Enter your last name"
-        placeholderTextColor="#A1A1A1"
+        placeholderTextColor={Colors.hex_A1A1A1}
         style={styles.input}
         returnKeyType="next"
         onSubmitEditing={() => mobileRef.current.focus()}
@@ -132,7 +137,7 @@ const Login = ({ navigation }: any) => {
         <TextInput
           ref={mobileRef}
           placeholder="##########"
-          placeholderTextColor="#A1A1A1"
+          placeholderTextColor={Colors.hex_A1A1A1}
           style={styles.mobileInput}
           keyboardType="numeric"
           maxLength={10}
@@ -179,44 +184,44 @@ export default Login;
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#F5F5F5",
+    backgroundColor: Colors.f5,
     paddingHorizontal: 28,
     justifyContent: "center",
   },
 
   headerText: {
-    fontSize: 14,
-    fontFamily: "Manrope-Medium",
-    color: "#3D3D3D",
+    fontSize: fontSize.font14,
+    fontFamily: fontType.manrope_medium,
+    color: Colors.hex_3D3D3D,
     marginBottom: 1,
     fontWeight: "500",
   },
 
   subHeader: {
-    fontSize: 16,
-    fontFamily: "Manrope-Bold",
-    color: "#3D3D3D",
+    fontSize: fontSize.font16,
+    fontFamily: fontType.manrope_bold,
+    color: Colors.hex_3D3D3D,
     marginBottom: 20,
     fontWeight: "700",
   },
 
   label: {
-    fontSize: 14,
-    fontFamily: "Manrope-SemiBold",
-    color: "#6C6C6C",
+    fontSize: fontSize.font14,
+    fontFamily: fontType.manrope_semibold,
+    color: Colors.hex_6C6C6C,
     marginBottom: 2,
   },
 
   input: {
-    backgroundColor: "#FFFFFF",
+    backgroundColor: Colors.white,
     borderRadius: 16,
     paddingVertical: 12,
     paddingHorizontal: 12,
-    fontSize: 14,
-    fontFamily: "Manrope-Regular",
+    fontSize: fontSize.font14,
+    fontFamily: fontType.manrope_regular,
     marginBottom: 10,
-    color: "#3D3D3D",
-    borderColor: "#E0E0E0",
+    color: Colors.hex_3D3D3D,
+    borderColor: Colors.hex_e0e0e0,
     borderWidth: 1,
   },
 
@@ -224,19 +229,19 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
-    backgroundColor: "#FFFFFF",
+    backgroundColor: Colors.white,
     paddingVertical: 14,
     paddingHorizontal: 16,
     borderRadius: 16,
     marginBottom: 12,
-    borderColor: "#E0E0E0",
+    borderColor: Colors.hex_e0e0e0,
     borderWidth: 1,
   },
 
   dropdownText: {
-    fontSize: 14,
-    fontFamily: "Manrope-Regular",
-    color: "#3D3D3D",
+    fontSize: fontSize.font14,
+    fontFamily: fontType.manrope_regular,
+    color: Colors.hex_3D3D3D,
   },
 
   iconDown: {
@@ -252,69 +257,69 @@ const styles = StyleSheet.create({
 
   infoText: {
     marginLeft: 6,
-    fontSize: 10.5,
-    color: "#777",
-    fontFamily: "Manrope-Regular",
+    fontSize: fontSize.font10,
+    color: Colors.hex_777,
+    fontFamily: fontType.manrope_regular,
   },
 
   phoneField: {
     flexDirection: "row",
-    backgroundColor: "#FFFFFF",
+    backgroundColor: Colors.white,
     borderRadius: 16,
     paddingHorizontal: 12,
     paddingVertical: 2,
     alignItems: "center",
     marginBottom: 4,
-    borderColor: "#E0E0E0",
+    borderColor: Colors.hex_e0e0e0,
     borderWidth: 1,
   },
 
   code: {
-    fontSize: 14,
-    fontFamily: "Manrope-SemiBold",
+    fontSize: fontSize.font14,
+    fontFamily: fontType.manrope_semibold,
     marginRight: 10,
-    color: "#3D3D3D",
+    color: Colors.hex_3D3D3D,
   },
 
   mobileInput: {
     flex: 1,
-    fontSize: 14,
-    fontFamily: "Manrope-Regular",
-    color: "#3D3D3D",
+    fontSize: fontSize.font14,
+    fontFamily: fontType.manrope_regular,
+    color: Colors.hex_3D3D3D,
   },
 
   smsNote: {
     alignSelf: "flex-end",
-    fontSize: 11,
-    fontFamily: "Manrope-Regular",
-    color: "#777",
+    fontSize: fontSize.font11,
+    fontFamily: fontType.manrope_regular,
+    color: Colors.hex_777,
     marginBottom: 20,
   },
 
   btn: {
-    backgroundColor: "#2E2B2D",
+    backgroundColor: Colors.hex_2E2B2D,
     paddingVertical: 15,
     borderRadius: 26,
     alignItems: "center",
   },
 
   btnText: {
-    color: "#FFF",
-    fontSize: 17,
-    fontFamily: "Manrope-SemiBold",
+    color: Colors.hex_fff,
+    fontSize: fontSize.font16,
+    fontFamily: fontType.manrope_semibold,
   },
 
   footer: {
     marginTop: 12,
     textAlign: "center",
-    fontSize: 11,
-    fontFamily: "Manrope-Regular",
-    color: "#6A6A6A",
+    fontSize: fontSize.font11,
+    fontFamily: fontType.manrope_regular,
+    color: Colors.hex_6A6A6A,
   },
 
   link: {
-    color: "#000",
-    fontFamily: "Manrope-SemiBold",
+    color: Colors.hex_000,
+    fontFamily: fontType.manrope_semibold,
     textDecorationLine: "underline",
   },
 });

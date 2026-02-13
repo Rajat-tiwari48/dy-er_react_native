@@ -21,6 +21,10 @@ export const fontSize={
     font32 : matrics.screenWidth * 7.8 / 100,
     font34 : matrics.screenWidth * 8.3 / 100,
     font36 : matrics.screenWidth * 8.7 / 100,
+    font4 : matrics.screenWidth * 1.07 / 100,
+    font9 : matrics.screenWidth * 2.40 / 100,
+    font17 : matrics.screenWidth * 4.53 / 100,
+    font38 : matrics.screenWidth * 10.13 / 100,
   }
 
   export const normalize = (size:any) => {
@@ -60,5 +64,16 @@ export const fontSize={
     Proxima_reg:"ProximaNova-Regular",
     Proxima_thin:"Proxima Nova Thin",
     Proxmia_semibold:"Proxima Nova Semibold",
-    Proxmia_light:"Proxima Nova ScOsf Light"
+    Proxmia_light:"Proxima Nova ScOsf Light",
+    manrope_bold:"Manrope-Bold",
+    manrope_extrabold:"Manrope-ExtraBold",
+    manrope_extralight:"Manrope-ExtraLight",
+    manrope_light:"Manrope-Light",
+    manrope_medium:"Manrope-Medium",
+    manrope_regular:"Manrope-Regular",
+    manrope_semibold:"Manrope-SemiBold",
+    Default: "Default",
+    Manrope: "Manrope",
+    Nunito_Regular: "Nunito-Regular",
+    manrope: "manrope",
   }

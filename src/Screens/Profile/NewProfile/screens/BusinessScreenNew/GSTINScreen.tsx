@@ -9,6 +9,7 @@ import { callApi, callApiFormdata } from '../../../../../Utils/ApiConfig';
 import { updateLoaderStatus, updateUserData } from '../../../../../Redux/Actions/UserAction';
 import { CommonActions } from '@react-navigation/native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import Colors from "../../../../../Theme/Colors";
 
 
 const GSTINScreen = (props: any) => {
@@ -285,7 +286,7 @@ export default GSTINScreen;
 const styles = StyleSheet.create({
   overlayContainer:{
     flex:1,
-    backgroundColor:"#0000007A",  // blur dim effect like screenshot
+    backgroundColor:Colors.hex_0000007A,  // blur dim effect like screenshot
     justifyContent:"center",
     alignItems:"center",
   },
@@ -298,14 +299,14 @@ const styles = StyleSheet.create({
   },
 
   skipText:{
-    fontSize:14,
+    fontSize: fontSize.font14,
     fontWeight:"700",
-    color:"#fff"
+    color:Colors.hex_fff
   },
 
   card:{
     width:"85%",
-    backgroundColor:"#fff",
+    backgroundColor:Colors.hex_fff,
     borderRadius:20,
     paddingVertical:15,
     paddingHorizontal:20,
@@ -313,18 +314,18 @@ const styles = StyleSheet.create({
   },
 
   title:{
-    fontSize:16,
+    fontSize: fontSize.font16,
     fontWeight:"700",
     marginBottom:15,
-    color:"#3D3D3D",
-    fontFamily :"manrope"
+    color:Colors.hex_3D3D3D,
+    fontFamily: fontType.manrope
   },
 
   inputBox:{
     borderWidth:1,
-    borderColor:"#ddd",
+    borderColor:Colors.hex_ddd,
     borderRadius:16,
-    backgroundColor:"#fff",
+    backgroundColor:Colors.hex_fff,
     paddingHorizontal:8,
     height:48,
     marginTop:8,
@@ -332,7 +333,7 @@ const styles = StyleSheet.create({
   },
 
   doneButton:{
-    backgroundColor:"#2E2D2B",
+    backgroundColor:Colors.hex_2E2D2B,
     borderRadius:16,
     marginTop:10,
     height:48,

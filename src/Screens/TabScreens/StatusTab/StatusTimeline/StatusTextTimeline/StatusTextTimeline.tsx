@@ -7,28 +7,29 @@ import StatusBottomView from '../../StatusView/StatusBottomView'
 import StatusTimelineBottom from '../StatusTimelineBottom'
 import { useDispatch } from 'react-redux'
 import { SET_STATUS_TEXT } from '../../StatusRedux/StatusContants'
+import Colors from "../../../../../Theme/Colors";
 
 const StatusTextTimeline = () => {
 
   const dispatch = useDispatch()
   const [text, setText] = useState('');
-  const [backgroundColor, setBackgroundColor] = useState("#000000");
+  const [backgroundColor, setBackgroundColor] = useState(Colors.pureBlack);
   const [fontFamily, setFontFamily] = useState('Default'); // Default font family
   const [fontSize, setFontSize] = useState(26); // Initial font size
   const maxCharacters = 700;
   const maxLines = 10;
 
   const colors = [
-    '#0091D5', 
-    '#AC3E31', 
-    '#488A99', 
-    '#DBAE58', 
-    '#484848', 
-    "#3F2860" , 
-    "#342800" , 
-    "#000000" , 
-    "#FBAB27",
-    "#E75480",
+    Colors.hex_0091D5, 
+    Colors.hex_AC3E31, 
+    Colors.hex_488A99, 
+    Colors.hex_DBAE58, 
+    Colors.hex_484848, 
+    Colors.hex_3F2860 , 
+    Colors.hex_342800 , 
+    Colors.pureBlack , 
+    Colors.hex_FBAB27,
+    Colors.hex_E75480,
   ];
 
   const fonts = [

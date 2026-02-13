@@ -9,12 +9,13 @@ import {
   I18nManager,
   StyleSheet,
 } from 'react-native';
+import Colors from "../Theme/Colors";
 
 export default class Ripple extends PureComponent {
   static defaultProps = {
     ...TouchableWithoutFeedback.defaultProps,
 
-    rippleColor: 'rgb(0, 0, 0)',
+    rippleColor: Colors.rgb_0_0_0,
     rippleOpacity: 0.3,
     rippleDuration: 400,
     rippleSize: 0,

@@ -11,6 +11,8 @@ import { CustomButton, CustomImage, EmptyListView, ProfileImage } from "../../..
 import { useNavigation } from "@react-navigation/native";
 import { callApi } from "../../../../Utils/ApiConfig";
 import mainStyle from "../../../../Theme/Styles";
+import Colors from "../../../../Theme/Colors";
+import { fontSize, fontType } from "../../../../Theme/Fonts";
 
 
 const dummyClients = [
@@ -177,7 +179,7 @@ const ClientListTab=(props: any)=>{
   }
 
   return(
-    <View style={[mainStyle.screenContainer, {flex: 1, backgroundColor: '#fff', paddingHorizontal: 16, paddingTop: 10}]}>
+    <View style={[mainStyle.screenContainer, {flex: 1, backgroundColor: Colors.hex_fff, paddingHorizontal: 16, paddingTop: 10}]}>
         <FlashList 
         showsVerticalScrollIndicator={false}
         data={list}
@@ -200,7 +202,7 @@ const localStyles = StyleSheet.create({
     clientCard: {
         flexDirection: 'row',
         alignItems: 'center',
-        backgroundColor: '#F5F5F5', // ✅ Card BG
+        backgroundColor: Colors.f5, // ✅ Card BG
         marginBottom: 12, // Gap between cards
         padding: 12,      // ✅ Padding 12px
         borderRadius: 24, // ✅ Radius 24px
@@ -211,7 +213,7 @@ const localStyles = StyleSheet.create({
         width: 37,        // ✅ Width 37
         height: 37,       // ✅ Height 37
         borderRadius: 10, // ✅ Radius 10
-        backgroundColor: '#fff', // Fallback
+        backgroundColor: Colors.hex_fff, // Fallback
     },
     textContainer: {
         flex: 1,
@@ -219,16 +221,16 @@ const localStyles = StyleSheet.create({
         justifyContent: 'center',
     },
     nameText: {
-        fontSize: 16,
+        fontSize: fontSize.font16,
         fontWeight: '600',
-        color: '#1A1A1A',
-        fontFamily: 'Manrope-SemiBold',
+        color: Colors.hex_1A1A1A,
+        fontFamily: fontType.manrope_semibold,
         marginBottom: 2,
     },
     locationText: {
-        fontSize: 13,
-        color: '#666666',
-        fontFamily: 'Manrope-Regular',
+        fontSize: fontSize.font13,
+        color: Colors.hex_666666,
+        fontFamily: fontType.manrope_regular,
     },
     arrowContainer: {
         justifyContent: 'center',
@@ -236,8 +238,8 @@ const localStyles = StyleSheet.create({
         marginLeft: 8,
     },
     arrowText: {
-        fontSize: 24,
-        color: '#333', 
+        fontSize: fontSize.font24,
+        color: Colors.hex_333, 
         fontWeight: '300',
         marginTop: -4 
     }

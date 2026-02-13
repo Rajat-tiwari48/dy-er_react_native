@@ -8,6 +8,7 @@ import { CustomImage } from "../../../../Component";
 import { formatStatusDate } from "../StatusRedux/StatusUtils";
 import { checkContactInLocalDBNum, getContactInLocalDBWithNumber } from "../../../../LocalDB/ContactDB";
 import { normalizePhoneNumber } from "../../../../Utils";
+import Colors from "../../../../Theme/Colors";
 const StatusList=(props: any)=>{
 
   const statusData = useSelector((state: any) => state.StatusReducer.statusData)
@@ -146,7 +147,7 @@ const styles = StyleSheet.create({
     width: matrics.screenAverage*10/100,
   },
   listContainerStyle: {
-    backgroundColor: "#e3e8e6",
+    backgroundColor: Colors.hex_e3e8e6,
     marginHorizontal: matrics.screenWidth*4/100,
     // marginVertical: matrics.screenWidth*2/100,
     borderRadius: matrics.screenAverage*4.5/100,

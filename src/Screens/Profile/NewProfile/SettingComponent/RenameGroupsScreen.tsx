@@ -1,6 +1,8 @@
 import React from 'react';
 import { View, Text, TextInput, TouchableOpacity, StyleSheet } from 'react-native';
 import { useForm, Controller } from 'react-hook-form';
+import Colors from "../../../../Theme/Colors";
+import { fontSize } from "../../../../Theme/Fonts";
 
 type FormData = {
   group1: string;
@@ -68,18 +70,18 @@ const RenameGroupsScreen = ({ navigation }: any) => {
 const styles = StyleSheet.create({
   overlay: {
     flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.5)',
+    backgroundColor: Colors.rgba_0_0_0_05,
     justifyContent: 'center',
     alignItems: 'center',
   },
   card: {
-    backgroundColor: '#fff',
+    backgroundColor: Colors.hex_fff,
     borderRadius: 16,
     width: '85%',
     padding: 20,
   },
   title: {
-    fontSize: 16,
+    fontSize: fontSize.font16,
     fontWeight: '600',
     marginBottom: 12,
   },
@@ -87,18 +89,18 @@ const styles = StyleSheet.create({
     marginBottom: 10,
   },
   label: {
-    fontSize: 13,
-    color: '#333',
+    fontSize: fontSize.font13,
+    color: Colors.hex_333,
     marginBottom: 6,
   },
   input: {
     borderWidth: 1,
-    borderColor: '#ddd',
+    borderColor: Colors.hex_ddd,
     borderRadius: 10,
     paddingHorizontal: 12,
     paddingVertical: 10,
-    fontSize: 14,
-    color: '#333',
+    fontSize: fontSize.font14,
+    color: Colors.hex_333,
   },
   btnContainer: {
     flexDirection: 'row',
@@ -114,18 +116,18 @@ const styles = StyleSheet.create({
   },
   cancelBtn: {
     borderWidth: 1,
-    borderColor: '#000',
-    backgroundColor: '#fff',
+    borderColor: Colors.hex_000,
+    backgroundColor: Colors.hex_fff,
   },
   submitBtn: {
-    backgroundColor: '#000',
+    backgroundColor: Colors.hex_000,
   },
   cancelText: {
-    color: '#000',
+    color: Colors.hex_000,
     fontWeight: '500',
   },
   submitText: {
-    color: '#fff',
+    color: Colors.hex_fff,
     fontWeight: '500',
   },
 });

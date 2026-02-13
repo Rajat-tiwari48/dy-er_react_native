@@ -10,6 +10,7 @@ import { getProfileTimeline } from '../../../../Redux/Actions/UserAction'; // Yo
 import { url, colors } from '../../../../Theme'; // Your Theme configuration
 import HeaderBack from '../components/HeaderBack';
 import TimelineTab from '../components/MessageChatComponent';
+import Colors from "../../../../Theme/Colors";
 
 const PersonalChatScreen = () => {
   const route = useRoute();
@@ -62,7 +63,7 @@ const PersonalChatScreen = () => {
 
   return (
     <SafeAreaView style={styles.container}>
-      <StatusBar barStyle="dark-content" backgroundColor="#fff" />
+      <StatusBar barStyle="dark-content" backgroundColor={Colors.hex_fff} />
 
       {/* --- COMPONENT 2: CHAT AREA (TimelineTab) --- */}
       <View style={styles.chatContainer}>
@@ -86,11 +87,11 @@ const PersonalChatScreen = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#fff',
+    backgroundColor: Colors.hex_fff,
   },
   chatContainer: {
     flex: 1,
-    backgroundColor: '#f5f5f5', // Slight contrast for chat background
+    backgroundColor: Colors.f5, // Slight contrast for chat background
   },
   loaderContainer: {
     flex: 1,

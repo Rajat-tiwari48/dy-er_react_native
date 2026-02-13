@@ -2,6 +2,8 @@ import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import HeaderBack from '../components/HeaderBack';
 import { useNavigation } from '@react-navigation/native';
+import Colors from "../../../../Theme/Colors";
+import { fontSize } from "../../../../Theme/Fonts";
 
 const MyBusinessPromote = () => {
   const navigation = useNavigation<any>();
@@ -37,28 +39,28 @@ const MyBusinessPromote = () => {
 export default MyBusinessPromote;
 
 const styles = StyleSheet.create({
-  app: { flex: 1, backgroundColor: '#fff' },
+  app: { flex: 1, backgroundColor: Colors.hex_fff },
   container: { padding: 16, alignItems: 'center' },
-  title: { fontSize: 18, fontWeight: '600', color: '#333', marginBottom: 20 },
+  title: { fontSize: fontSize.font18, fontWeight: '600', color: Colors.hex_333, marginBottom: 20 },
   statCard: {
     width: '90%',
-    backgroundColor: '#fafafa',
+    backgroundColor: Colors.hex_fafafa,
     padding: 16,
     borderRadius: 8,
     marginVertical: 8,
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: '#eee',
+    borderColor: Colors.hex_eee,
   },
-  statNumber: { fontSize: 22, fontWeight: '700', color: '#333' },
-  statLabel: { fontSize: 14, color: '#666', marginTop: 4 },
+  statNumber: { fontSize: fontSize.font22, fontWeight: '700', color: Colors.hex_333 },
+  statLabel: { fontSize: fontSize.font14, color: Colors.hex_666, marginTop: 4 },
   button: {
-    backgroundColor: '#333',
+    backgroundColor: Colors.hex_333,
     marginTop: 24,
     paddingVertical: 14,
     borderRadius: 8,
     width: '90%',
     alignItems: 'center',
   },
-  buttonText: { color: '#fff', fontSize: 14, fontWeight: '500' },
+  buttonText: { color: Colors.hex_fff, fontSize: fontSize.font14, fontWeight: '500' },
 });

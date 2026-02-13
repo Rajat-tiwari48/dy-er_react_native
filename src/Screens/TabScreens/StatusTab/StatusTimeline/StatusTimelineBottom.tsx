@@ -22,6 +22,7 @@ import {
 import Image from '../../../../Component/Image';
 import StatusPrivacyModal from './StatusPrivacyModal';
 import {showMessage} from '../../../../Utils';
+import Colors from "../../../../Theme/Colors";
 
 const StatusTimelineBottom = ({currentIndex, statusType}: any) => {
   const data = useSelector((state: any) => state.StatusReducer.selectedMedia);
@@ -139,8 +140,8 @@ const StatusTimelineBottom = ({currentIndex, statusType}: any) => {
             {
               backgroundColor:
                 statusType == 'text'
-                  ? 'rgba(241, 236, 236, 0.7)'
-                  : 'rgba(0, 0, 0, 0.8)',
+                  ? Colors.rgba_241_236_236_07
+                  : Colors.rgba_0_0_0_08,
             },
           ]}>
           <CustomImage
@@ -208,7 +209,7 @@ const StatusTimelineBottom = ({currentIndex, statusType}: any) => {
                 onPress={() => navigation.goBack()}
               />
             </Pressable>
-            <View style={{backgroundColor:'rgba(241, 236, 236, 0.6)',marginLeft:4,height:'55%',width:0.2}}/>
+            <View style={{backgroundColor:Colors.rgba_241_236_236_06,marginLeft:4,height:'55%',width:0.2}}/>
             <TextInput
               style={styles.textInputStyle}
               placeholder="Add a caption..."
@@ -263,7 +264,7 @@ const styles = StyleSheet.create({
     position: 'absolute',
     right: 20,
     bottom: 10,
-    shadowColor: '#000',
+    shadowColor: Colors.hex_000,
     shadowOffset: {width: 0, height: 2},
     shadowOpacity: 0.1,
     shadowRadius: 8,
@@ -284,7 +285,7 @@ const styles = StyleSheet.create({
     borderRadius: 20,
     height: 50,
     justifyContent: 'center',
-    backgroundColor: 'rgba(0, 0, 0, 1)',
+    backgroundColor: Colors.rgba_0_0_0_1,
   },
   callIcon: {
     width: (matrics.screenAverage * 3) / 100,
@@ -302,7 +303,7 @@ const styles = StyleSheet.create({
     paddingVertical: 6,
     borderRadius: 25,
     flexDirection: 'row',
-    backgroundColor: 'rgba(241, 236, 236, 0.7)',
+    backgroundColor: Colors.rgba_241_236_236_07,
     marginRight: 8,
   },
   textInputStyle: {
@@ -317,7 +318,7 @@ const styles = StyleSheet.create({
 
   textInputView: {
     height: 50,
-    backgroundColor: 'rgba(0, 0, 0, 0.8)',
+    backgroundColor: Colors.rgba_0_0_0_08,
     width: '70%',
     borderRadius: 20,
 

@@ -8,7 +8,10 @@ import {
   StyleSheet,
   Platform,
   ImageSourcePropType,
+  StatusBar,
 } from 'react-native';
+import { fontSize, fontType } from "../../../../Theme/Fonts";
+import Colors from "../../../../Theme/Colors";
 
 export interface HeaderIconConfig {
   key: string;
@@ -20,16 +23,26 @@ export interface HeaderIconConfig {
 export interface ProfileHeaderProps {
   avatarSource: ImageSourcePropType;
   name: string;
-  subtitle: string;                         // <-- RECEIVING subtitle
+  subtitle: string;
   isEditing: boolean;
 
   onEditToggle: () => void;
-  onSave: (data:{name:string, designation:string, company:string}) => void;
+  // Make onSave optional or keep as is, but we handle live updates mostly
+  onSave?: (data: { name: string, designation: string, company: string }) => void;
 
-  onAvatarPress?: ()=>void;
-  onNameChange?:(name:string)=>void;
-  onDesignationChange?:(designation:string)=>void;
-  onCompanyChange?:(company:string)=>void;
+  onAvatarPress?: () => void;
+
+  // Change Handlers
+  onNameChange?: (name: string) => void;
+  onDesignationChange?: (designation: string) => void;
+  onCompanyChange?: (company: string) => void;
+
+  // New Props to fix Input issues
+  namePlaceholder?: string;
+  designationValue?: string;
+  companyValue?: string;
+  designationPlaceholder?: string;
+  companyPlaceholder?: string;
 
   icons?: HeaderIconConfig[];
 }
@@ -42,43 +55,47 @@ const ProfileHeader: React.FC<ProfileHeaderProps> = ({
   onEditToggle,
   onSave,
   onAvatarPress,
+
+  // Handlers
   onNameChange,
   onDesignationChange,
   onCompanyChange,
+
+  // Direct Values (Fixes 1-char bug)
+  designationValue,
+  companyValue,
+
+  // Placeholders (Fixes blank space issue)
+  namePlaceholder = "Enter Name",
+  designationPlaceholder = "Designation",
+  companyPlaceholder = "Company",
+
   icons = [],
 }) => {
 
-  // SPLIT subtitle into two values correctly
-  const extract = subtitle.split(" at ");
-  const [localDesignation, setLocalDesignation] = useState(extract[0] || "");
-  const [localCompany, setLocalCompany] = useState(extract[1] || "");
-  const [localName, setLocalName] = useState(name);
+  // We rely on parent props for state to avoid synchronization bugs
+  // But we fallback to splitting subtitle if direct values aren't passed (backward compatibility)
+  const extract = subtitle ? subtitle.split(" at ") : ["", ""];
 
-  useEffect(() => {
-    setLocalName(name);
-    setLocalDesignation(extract[0] || "");
-    setLocalCompany(extract[1] || "");
-  }, [name, subtitle]);
-
- const handleSave = () => {
-    onSave({
-      name: localName,
-      designation: localDesignation,
-      company: localCompany
-    });
-  };
+  // If isEditing, use designationValue passed from parent, else use the extracted or local fallback
+  const displayDesignation = designationValue !== undefined ? designationValue : extract[0];
+  const displayCompany = companyValue !== undefined ? companyValue : (extract[1] || "");
 
   const handleIconPress = (item: HeaderIconConfig) => {
     if (item.key === 'edit') {
-      isEditing ? handleSave() : onEditToggle();
+      onEditToggle();
     } else {
       item.onPress?.();
     }
   };
 
-
   return (
     <View style={styles.headerContainer}>
+      <StatusBar
+        backgroundColor={Colors.f5}
+        barStyle="dark-content"
+        translucent={false}
+      />
       <View style={styles.headerCover} />
 
       <View style={styles.iconsRow}>
@@ -101,46 +118,56 @@ const ProfileHeader: React.FC<ProfileHeaderProps> = ({
           onPress={isEditing ? onAvatarPress : undefined}
         >
           <View style={styles.avatarCircle}>
+            {/* Added default image fallback in style or logic if source is null */}
             <Image source={avatarSource} style={styles.avatarImage} />
+            {isEditing && (
+              <View style={styles.editBadge}>
+                {/* Optional: Small camera icon or plus icon could go here */}
+                <Text style={{ color: Colors.hex_fff, fontSize: fontSize.font10 }}>+</Text>
+              </View>
+            )}
           </View>
         </TouchableOpacity>
       </View>
 
-
       <View style={styles.headerTextArea}>
-
         {isEditing ? (
-            <>
+          <>
+            {/* NAME INPUT */}
             <TextInput
-              value={localName}
-              onChangeText={(t)=>{ setLocalName(t); onNameChange?.(t); }}
+              value={name}
+              onChangeText={onNameChange}
+              placeholder={namePlaceholder}
+              placeholderTextColor={Colors.hex_999}
               style={styles.nameInput}
             />
 
+            {/* DESIGNATION INPUT */}
             <TextInput
-              value={localDesignation}
-              placeholder="Designation"
-              onChangeText={(t)=>{ setLocalDesignation(t); onDesignationChange?.(t); }}
+              value={displayDesignation}
+              onChangeText={onDesignationChange}
+              placeholder={designationPlaceholder}
+              placeholderTextColor={Colors.hex_999}
               style={styles.subtitleInput}
             />
 
+            {/* COMPANY INPUT */}
             <TextInput
-              value={localCompany}
-              placeholder="Organization"
-              onChangeText={(t)=>{ setLocalCompany(t); onCompanyChange?.(t); }}
+              value={displayCompany}
+              onChangeText={onCompanyChange}
+              placeholder={companyPlaceholder}
+              placeholderTextColor={Colors.hex_999}
               style={styles.subtitleInput}
             />
           </>
         ) : (
           <>
-            <Text style={styles.name}>{name}</Text>
+            {/* NAME DISPLAY */}
+            <Text style={styles.name}>{name || namePlaceholder}</Text>
 
-            {/* --- ONE LINE: Actor at Emma Studio --- */}
-              {/* final single line display */}
+            {/* SUBTITLE DISPLAY */}
             <Text style={styles.subtitle}>
-              {localDesignation && localCompany
-                ? `${localDesignation} at ${localCompany}`
-                : localDesignation || localCompany || " "}
+              {subtitle && subtitle.trim().length > 0 ? subtitle : "No details available"}
             </Text>
           </>
         )}
@@ -149,24 +176,19 @@ const ProfileHeader: React.FC<ProfileHeaderProps> = ({
   );
 };
 
-
-
 /* =======================
    STYLES
 ======================= */
-
 const styles = StyleSheet.create({
   headerContainer: {
     position: 'relative',
-    backgroundColor: '#fff',
+    backgroundColor: Colors.hex_fff,
     paddingBottom: 20,
   },
-
   headerCover: {
     height: 90,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: Colors.f5,
   },
-
   iconsRow: {
     position: 'absolute',
     right: 16,
@@ -174,96 +196,96 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     zIndex: 10,
   },
-
   iconBox: {
-    backgroundColor: '#fff',
+    backgroundColor: Colors.hex_fff,
     borderRadius: 16,
     padding: 8,
     marginLeft: 12,
     borderWidth: 1,
-    borderColor: '#f5f5f5',
-    ...Platform.select({
-      ios: {
-        shadowColor: '#000',
-        shadowOpacity: 0.1,
-        shadowRadius: 8,
-        shadowOffset: { width: 0, height: 4 },
-      },
-      android: { elevation: 4 },
-    }),
+    borderColor: Colors.f5,
+    elevation: 4,
+    shadowColor: Colors.hex_000,
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
+    shadowOffset: { width: 0, height: 2 },
   },
-
   avatarWrapper: {
     position: 'absolute',
     left: 16,
     top: 48,
     zIndex: 5,
   },
-
   avatarCircle: {
     width: 90,
     height: 90,
     borderRadius: 32,
-    backgroundColor: '#fff',
+    backgroundColor: Colors.hex_fff,
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 3,
-    borderColor: '#fff',
-    ...Platform.select({
-      ios: {
-        shadowColor: '#000',
-        shadowOpacity: 0.15,
-        shadowRadius: 10,
-        shadowOffset: { width: 0, height: 5 },
-      },
-      android: { elevation: 6 },
-    }),
+    borderColor: Colors.hex_fff,
+    elevation: 6,
+    shadowColor: Colors.hex_000,
+    shadowOpacity: 0.15,
+    shadowRadius: 10,
+    shadowOffset: { width: 0, height: 5 },
   },
-
   avatarImage: {
     width: 90,
     height: 90,
     borderRadius: 32,
   },
-
+  editBadge: {
+    position: 'absolute',
+    bottom: 0,
+    right: 0,
+    backgroundColor: Colors.hex_000,
+    width: 24,
+    height: 24,
+    borderRadius: 12,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderWidth: 2,
+    borderColor: Colors.hex_fff
+  },
   headerTextArea: {
     marginTop: 50,
     paddingTop: 8,
     marginLeft: 20,
+    marginRight: 20,
   },
-
   name: {
-    fontSize: 18,
+    fontSize: fontSize.font18,
     fontWeight: '600',
-    color: '#3D3D3D',
+    color: Colors.hex_3D3D3D,
     marginBottom: 4,
-    fontFamily: 'Manrope',
+    fontFamily: fontType.Manrope,
   },
-
   nameInput: {
-    fontSize: 18,
+    fontSize: fontSize.font18,
     fontWeight: '600',
-    color: '#3D3D3D',
-    borderBottomWidth: 2,
-    borderBottomColor: '#1E90FF',
-    marginBottom: 4,
-    fontFamily: 'Manrope',
+    color: Colors.hex_3D3D3D,
+    borderBottomWidth: 1,
+    borderBottomColor: Colors.hex_e0e0e0,
+    marginBottom: 8,
+    paddingVertical: 4,
+    fontFamily: fontType.Manrope,
   },
-
   subtitle: {
-    color: '#6A6A6A',
-    fontSize: 15,
-    fontWeight: '600',
-    fontFamily: 'Manrope',
-  },
-
-  subtitleInput: {
-    fontSize: 15,
-    color: '#6A6A6A',
-    borderBottomWidth: 2,
-    borderBottomColor: '#1E90FF',
+    color: Colors.hex_6A6A6A,
+    fontSize: fontSize.font15,
     fontWeight: '500',
-    marginTop: 6
+    fontFamily: fontType.Manrope,
+  },
+  subtitleInput: {
+    fontSize: fontSize.font15,
+    color: Colors.hex_333,
+    borderBottomWidth: 1,
+    borderBottomColor: Colors.hex_e0e0e0,
+    fontWeight: '500',
+    marginTop: 6,
+    paddingVertical: 4,
+    fontFamily: fontType.Manrope,
   },
 });
 

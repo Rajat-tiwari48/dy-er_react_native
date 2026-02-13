@@ -1,5 +1,7 @@
 import React, { useState, useRef } from 'react';
 import { View, Text, FlatList, Animated, TouchableOpacity, StyleSheet, PanResponder } from 'react-native';
+import Colors from "../Theme/Colors";
+import { fontSize } from "../Theme/Fonts";
 
 const SwipeList: React.FC = () => {
   const [data, setData] = useState([
@@ -81,27 +83,27 @@ const styles = StyleSheet.create({
   itemContainer: {
     marginBottom: 15,
     borderBottomWidth: 1,
-    borderBottomColor: '#ccc',
+    borderBottomColor: Colors.hex_ccc,
     flexDirection: 'row', // Ensure row and hidden content are horizontal
   },
   row: {
     padding: 10,
-    backgroundColor: '#f0f0f0',
+    backgroundColor: Colors.hex_f0f0f0,
     flex: 1,  // Takes available space
     justifyContent: 'center',
   },
   itemText: {
-    fontSize: 18,
+    fontSize: fontSize.font18,
   },
   hiddenContentContainer: {
     width: 120, // Adjust the width of the hidden content
-    backgroundColor: '#e1e1e1',
+    backgroundColor: Colors.hex_e1e1e1,
     alignItems: 'center',
     justifyContent: 'center',
     marginLeft: -120, // Initially hidden behind the row
   },
   hiddenButton: {
-    backgroundColor: '#808080',
+    backgroundColor: Colors.hex_808080,
     padding: 10,
     borderRadius: 5,
   },

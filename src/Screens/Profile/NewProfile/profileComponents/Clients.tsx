@@ -13,6 +13,8 @@ import ClicksIcon from '../../../../Assets/icn/ClicksIcon.svg';
 import ScanIcon from '../../../../Assets/icn/ScanIcon.svg';
 import InfoIcon from '../../../../Assets/icn/InfoIcon.svg';
 import CallIcon from '../../../../Assets/icn/caller.svg';
+import Colors from "../../../../Theme/Colors";
+import { fontSize, fontType } from "../../../../Theme/Fonts";
 
 export interface Client {
   id: string;
@@ -49,7 +51,7 @@ const ClientsSection: React.FC<ClientsSectionProps> = ({clients}) => {
         <Text style={styles.location}>{item.location}</Text>
       </View>
 
-      <Icon name="chevron-forward-outline" size={24} color="#3D3D3D" />
+      <Icon name="chevron-forward-outline" size={24} color={Colors.hex_3D3D3D} />
     </TouchableOpacity>
   );
 
@@ -70,7 +72,7 @@ export default ClientsSection;
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#fff',
+    backgroundColor: Colors.hex_fff,
   },
   listContainer: {
     paddingVertical: 10,
@@ -78,7 +80,7 @@ const styles = StyleSheet.create({
   card: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#f5f5f5',
+    backgroundColor: Colors.f5,
     borderRadius: 24,
     padding: 12,
     marginHorizontal: 16,
@@ -94,14 +96,14 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   name: {
-    fontSize: 16,
+    fontSize: fontSize.font16,
     fontWeight: '600',
-    color: '#3D3D3D',
-    fontFamily: 'Manrope',
+    color: Colors.hex_3D3D3D,
+    fontFamily: fontType.Manrope,
   },
   location: {
-    fontSize: 12,
-    color: '#3D3D3D',
-    fontFamily: 'Manrope',
+    fontSize: fontSize.font12,
+    color: Colors.hex_3D3D3D,
+    fontFamily: fontType.Manrope,
   },
 });

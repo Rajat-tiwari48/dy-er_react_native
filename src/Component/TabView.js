@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { StyleSheet, View, Text, Pressable } from 'react-native';
 import PagerView from 'react-native-pager-view';
 import { colors, fontSize, fontType } from '../Theme';
+import Colors from "../Theme/Colors";
 
 const TabView = ({ children, tabNames, tabIndex, onTabChange, disableTabSwitching }) => {
   const pagerView = useRef();
@@ -104,7 +105,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     borderBottomWidth: 1,      // Optional: Adds a line under the tabs
-    borderBottomColor: '#eee', // Optional
+    borderBottomColor: Colors.hex_eee, // Optional
     zIndex: 10,                // ✅ Ensures tabs sit on top
     elevation: 2,
   },
@@ -113,7 +114,7 @@ const styles = StyleSheet.create({
     height: '100%',
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: "#fff",
+    backgroundColor: Colors.hex_fff,
   },
   activeTextStyle: {
     fontSize: fontSize.font14,

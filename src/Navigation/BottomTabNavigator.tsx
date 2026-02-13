@@ -1,13 +1,20 @@
-import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
-import React, {useEffect, useState} from 'react';
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import React, { useEffect, useState } from 'react';
 import ContactTab from '../Screens/TabScreens/ContactTab/ContactTab';
 import RecentTab from '../Screens/TabScreens/RecentTab/RecentTab';
 
 import Timeline from '../Screens/TabScreens/TimelineTab/Timeline';
 import BriefsScreen from '../Screens/TabScreens/TimelineTab/BriefsScreen';
-import { BackHandler, Keyboard, NativeModules, StatusBar, Text, View } from 'react-native';
+import {
+  BackHandler,
+  Keyboard,
+  NativeModules,
+  StatusBar,
+  Text,
+  View,
+} from 'react-native';
 import mainStyle from '../Theme/Styles';
-import {colors} from '../Theme';
+import { colors } from '../Theme';
 import StatusListScreen from '../Screens/TabScreens/StatusTab/StatusListScreen/StatusListScreen';
 import HomeScreen from '../Screens/Profile/NewProfile/HomeScreen/HomePage';
 import HypesScreen from '../Screens/Profile/NewProfile/HypesPage';
@@ -27,11 +34,18 @@ import DialerButton from '../Screens/TabScreens/ContactTab/DialerButton';
 import { useDispatch } from 'react-redux';
 import { updateFilteredContacts } from '../Redux/Actions/DeviceDataAction';
 import MessagesScreen from '../Screens/Profile/NewProfile/screens/MessageScreen';
+// import ContactActive from '../Assets/icn/contact.svg';
+// import ContactInactive from '../../../../Assets/icn/contact1.svg';
+// import HomeActive from '../Assets/icn/home.svg';
+import FollowUpScreen from '../Screens/Profile/NewProfile/screens/FollowUpScreenNew';
+// import NewHypes from '../Screens/Profile/NewProfile/newHypes';
+import NewFollowUpScreen from '../Screens/Profile/NewProfile/screens/NewFollowUpScreen'
+import Colors from "../Theme/Colors";
 
 // Icons
 const home = require('../Assets/icn/home.png');
 const contacts = require('../Assets/icn/contacts.png');
-const hypes = require('../Assets/icn/hypes.png');
+const MessageIcon = require('../Assets/icn/MessageIcon.svg');
 const dialer = require('../Assets/icn/dialer.png');
 const followups = require('../Assets/icn/image1.png');
 const Stack = createNativeStackNavigator();
@@ -40,31 +54,35 @@ const ProfileToggleExample = () => {
   const [filled, setFilled] = useState(false);
 };
 // Floating middle button
-const CustomMiddleButton = ({ children, onPress }: { children?: any; onPress?: (e?: any) => void }) => (
+const CustomMiddleButton = ({
+  children,
+  onPress,
+}: {
+  children?: any;
+  onPress?: (e?: any) => void;
+}) => (
   <TouchableOpacity
     onPress={onPress}
     style={{
       top: 5,
-      justifyContent: "center",
-      alignItems: "center",
+      justifyContent: 'center',
+      alignItems: 'center',
       elevation: 1,
-      shadowColor: "#000",
+      shadowColor: Colors.hex_000,
       shadowOpacity: 0.25,
       shadowOffset: { width: 0, height: 4 },
       shadowRadius: 4,
-    }}
-  >
+    }}>
     <View
       style={{
         width: 55,
         height: 55,
         borderRadius: 35,
-        backgroundColor: "#3D3D3D",
-        justifyContent: "center",
-        alignItems: "center",
+        backgroundColor: Colors.hex_3D3D3D,
+        justifyContent: 'center',
+        alignItems: 'center',
         // paddingBottom: 3,
-      }}
-    >
+      }}>
       {children}
     </View>
   </TouchableOpacity>
@@ -72,41 +90,36 @@ const CustomMiddleButton = ({ children, onPress }: { children?: any; onPress?: (
 
 const Tab = createBottomTabNavigator();
 const HypesStack = () => (
-  <Stack.Navigator screenOptions={{headerShown: false}}>
+  <Stack.Navigator screenOptions={{ headerShown: false }}>
     <Stack.Screen name="HypesMain" component={HypesScreen} />
     <Stack.Screen
       name="MyHypesScreen"
       component={MyHypesScreen}
-      options={{animation: 'slide_from_right'}}
+      options={{ animation: 'slide_from_right' }}
     />
   </Stack.Navigator>
 );
 const EmptyScreen = () => null;
 
-
-const BottomTabs = (props) => {
+const BottomTabs = props => {
   const { isLoggedIn } = props.route.params || {};
   const [keyboardVisible, setKeyboardVisible] = useState(false);
 
-    const dispatch = useDispatch();
+  const dispatch = useDispatch();
   const { DialerModule } = NativeModules;
 
-    const handleDialerPress = () => {
+  const handleDialerPress = () => {
     dispatch(updateFilteredContacts([]));
-    DialerModule.openDialer();        // <-- Native Dialer Open
+    DialerModule.openDialer(); // <-- Native Dialer Open
   };
 
-
   useEffect(() => {
-    const show = Keyboard.addListener("keyboardDidShow", () =>
-      setKeyboardVisible(true)
+    const show = Keyboard.addListener('keyboardDidShow', () =>
+      setKeyboardVisible(true),
     );
-    const hide = Keyboard.addListener("keyboardDidHide", () =>
-      setKeyboardVisible(false)
+    const hide = Keyboard.addListener('keyboardDidHide', () =>
+      setKeyboardVisible(false),
     );
-
-    StatusBar.setBackgroundColor("white");
-    StatusBar.setBarStyle("dark-content");
 
     return () => {
       show.remove();
@@ -119,15 +132,15 @@ const BottomTabs = (props) => {
       {/* Background curved bar */}
       <View
         style={{
-          position: "absolute",
+          position: 'absolute',
           bottom: 0,
           left: 0,
           right: 0,
           height: 65,
-          backgroundColor: "#FFFFFF",
+          backgroundColor: Colors.white,
           borderTopLeftRadius: 25,
           borderTopRightRadius: 25,
-          shadowColor: "#000",
+          shadowColor: Colors.hex_000,
           shadowOffset: { width: 0, height: -6 },
           shadowOpacity: 0.15,
           shadowRadius: 20,
@@ -141,18 +154,17 @@ const BottomTabs = (props) => {
           headerShown: false,
           tabBarShowLabel: false,
           tabBarStyle: {
-            position: "absolute",
+            position: 'absolute',
             bottom: 0,
             left: 0,
             right: 0,
             height: 70,
-            backgroundColor: "#ffffff",
-            borderTopWidth: 0,
+            backgroundColor: Colors.white,
+            borderTopWidth: 1,
             elevation: 0,
-            display: keyboardVisible ? "none" : "flex",
+            display: keyboardVisible ? 'none' : 'flex',
           },
-        }}
-      >
+        }}>
         {/* Home */}
         <Tab.Screen
           name="HomeTab"
@@ -172,33 +184,31 @@ const BottomTabs = (props) => {
         />
 
         {/* Middle Floating Button */}
-     <Tab.Screen
+        <Tab.Screen
           name="DialerTab"
-           component={EmptyScreen}   // <-- No actual screen opens
+          component={EmptyScreen} // <-- No actual screen opens
           options={{
-            tabBarButton: (props) => (
+            tabBarButton: props => (
               <TouchableOpacity
-                  {...props}
-                  hitSlop={undefined}
-                  onPress={handleDialerPress}
-                  style={{
-                    top: 5,
-                    justifyContent: "center",
-                    alignItems: "center",
-                    elevation: 1,
-                  }}
-                >
+                {...props}
+                hitSlop={undefined}
+                onPress={handleDialerPress}
+                style={{
+                  top: 5,
+                  justifyContent: 'center',
+                  alignItems: 'center',
+                  elevation: 1,
+                }}>
                 <View
                   style={{
                     width: 55,
                     height: 55,
                     borderRadius: 35,
-                    backgroundColor: "#3D3D3D",
-                    justifyContent: "center",
-                    alignItems: "center",
-                  }}
-                >
-                  <DialerIcon width={26} height={26} fill="#fff" />
+                    backgroundColor: Colors.hex_3D3D3D,
+                    justifyContent: 'center',
+                    alignItems: 'center',
+                  }}>
+                  <DialerIcon width={26} height={26} fill={Colors.hex_fff} />
                 </View>
               </TouchableOpacity>
             ),
@@ -217,7 +227,7 @@ const BottomTabs = (props) => {
         {/* FollowUps */}
         <Tab.Screen
           name="FollowUpsTab"
-          component={Timeline}
+          component={NewFollowUpScreen}
           options={{
             tabBarIcon: ({ focused }) => <FollowIcon focused={focused} />,
           }}
@@ -227,9 +237,6 @@ const BottomTabs = (props) => {
   );
 };
 export default BottomTabs;
-
-
-
 
 // import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
 // import React, {useEffect, useState} from 'react';
@@ -311,7 +318,7 @@ export default BottomTabs;
 //         width: 48,
 //         height: 48,
 //         borderRadius: 35,
-//         backgroundColor: '#3D3D3D',
+//         backgroundColor: Colors.hex_3D3D3D,
 //         justifyContent: 'center',
 //         alignItems: 'center',
 //       }}>
@@ -358,10 +365,10 @@ export default BottomTabs;
 //           left: 0,
 //           right: 0,
 //           height: 60,
-//           backgroundColor: '#FFFFFF',
+//           backgroundColor: Colors.white,
 //           borderTopLeftRadius: 10,
 //           borderTopRightRadius: 10,
-//           shadowColor: '#f3f3f3ff',
+//           shadowColor: Colors.hex_f3f3f3ff,
 //           shadowOffset: {width: 0, height: -8},
 //           shadowOpacity: 0.55,
 //           shadowRadius: 50,
@@ -373,7 +380,7 @@ export default BottomTabs;
 //       <Tab.Navigator
 //         sceneContainerStyle={{
 //           paddingBottom: keyboardVisible ? 0 : 70,
-//           backgroundColor: '#fff',
+//           backgroundColor: Colors.hex_fff,
 //         }}
 //         screenOptions={{
 //           headerShown: false,
@@ -384,7 +391,7 @@ export default BottomTabs;
 //             left: 0,
 //             right: 0,
 //             height: 70,
-//             backgroundColor: '#fff',
+//             backgroundColor: Colors.hex_fff,
 //             borderTopLeftRadius: 25,
 //             borderTopRightRadius: 25,
 //             elevation: 15,
@@ -404,19 +411,19 @@ export default BottomTabs;
 //             //   style={{
 //             //     width: 24,
 //             //     height: 24,
-//             //     tintColor: focused ? '#000' : '#3D3D3D',
+//             //     tintColor: focused ? Colors.hex_000 : Colors.hex_3D3D3D,
 //             //   }}
 //             // />
 
 //             // <HomeIcon
 //             //   width={24}
 //             //   height={24}
-//             //   fill={focused ? '#000000' : '#3D3D3D'}
+//             //   fill={focused ? Colors.pureBlack : Colors.hex_3D3D3D}
 //             // />
 //           }}
 //         />
 
-//         {/* <HomeIcon width={24} height={24} fill={focused ? '#000' : '#3D3D3D'} /> */}
+//         {/* <HomeIcon width={24} height={24} fill={focused ? Colors.hex_000 : Colors.hex_3D3D3D} /> */}
 
 //         {/* Contacts */}
 //         <Tab.Screen
@@ -430,8 +437,8 @@ export default BottomTabs;
 //             //   style={{
 //             //     width: 24,
 //             //     height: 24,
-//             //     tintColor: focused ? '#3D3D3D' : '#3D3D3D',
-//             //     // backgroundColor: focused ? '#3D3D3D' : '#ffffff',
+//             //     tintColor: focused ? Colors.hex_3D3D3D : Colors.hex_3D3D3D,
+//             //     // backgroundColor: focused ? Colors.hex_3D3D3D : Colors.white,
 //             //   }}
 //             //   resizeMode="contain"
 //             // />
@@ -439,11 +446,11 @@ export default BottomTabs;
 //             // <NewIcon
 //             //   width={24}
 //             //   height={24}
-//             //   fill={focused ? '#000000' : '#3D3D3D'}
+//             //   fill={focused ? Colors.pureBlack : Colors.hex_3D3D3D}
 //             // />
 //             //  <UserIcon
 //             //   filled={focused} // 👈 toggle fill on active tab
-//             //   color={focused ? "#3D3D3D" : "#3D3D3D"}
+//             //   color={focused ? Colors.hex_3D3D3D : Colors.hex_3D3D3D}
 //             //   size={28}
 //             // />
 //           }}
@@ -460,13 +467,13 @@ export default BottomTabs;
 //               //   style={{
 //               //     width: 24,
 //               //     height: 24,
-//               //     tintColor: '#fff',
+//               //     tintColor: Colors.hex_fff,
 //               //   }}
 //               // />
 //               <DialerIcon
 //                 width={24}
 //                 height={24}
-//                 fill={focused ? '#000000' : '#3D3D3D'}
+//                 fill={focused ? Colors.pureBlack : Colors.hex_3D3D3D}
 //               />
 //             ),
 //             tabBarButton: props => <CustomDialerButton {...props} />,
@@ -485,13 +492,13 @@ export default BottomTabs;
 //             //   style={{
 //             //     width: 24,
 //             //     height: 24,
-//             //     tintColor: focused ? '#000' : '#3D3D3D',
+//             //     tintColor: focused ? Colors.hex_000 : Colors.hex_3D3D3D,
 //             //   }}
 //             // />
 //             //  <FollowUpIcon
 //             //   width={24}
 //             //   height={24}
-//             //   fill={focused ? '#000000' : '#3D3D3D'}
+//             //   fill={focused ? Colors.pureBlack : Colors.hex_3D3D3D}
 //             // />
 //           }}
 //         />
@@ -508,13 +515,13 @@ export default BottomTabs;
 //             //   style={{
 //             //     width: 24,
 //             //     height: 24,
-//             //     tintColor: focused ? '#000' : '#3D3D3D',
+//             //     tintColor: focused ? Colors.hex_000 : Colors.hex_3D3D3D,
 //             //   }}
 //             // />
 //             //  <HypesIcon
 //             //   width={24}
 //             //   height={24}
-//             //   fill={focused ? '#000' : '#3D3D3D'}
+//             //   fill={focused ? Colors.hex_000 : Colors.hex_3D3D3D}
 //             // />
 //           }}
 //         />
@@ -524,8 +531,6 @@ export default BottomTabs;
 // };
 
 // export default BottomTabs;
-
-
 
 // import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
 // import React, {useEffect, useState} from 'react';
@@ -627,7 +632,7 @@ export default BottomTabs;
 //         initialParams={{ isLoggedIn }} // Pass the flag as initialParams to ContactTab
 //         options={{
 //           tabBarLabel: ({focused}) => {
-            
+
 //             return (
 //               <Text
 //                 style={
@@ -716,7 +721,7 @@ export default BottomTabs;
 //               </Text>
 //             );
 //           },
-          
+
 //         }}
 //         listeners={({navigation}) => ({
 //           tabPress: () => {
@@ -733,4 +738,3 @@ export default BottomTabs;
 // };
 
 // export default BottomTabs;
-

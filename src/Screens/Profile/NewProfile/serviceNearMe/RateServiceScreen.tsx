@@ -11,6 +11,8 @@ import {
 } from 'react-native';
 import Icon from 'react-native-vector-icons/Feather';
 import RatingStars from './RatingStars';
+import Colors from "../../../../Theme/Colors";
+import { fontSize, fontType } from "../../../../Theme/Fonts";
 
 const RateServiceScreen = ({route, navigation}: any) => {
   const {provider, category} = route.params;
@@ -51,10 +53,10 @@ const RateServiceScreen = ({route, navigation}: any) => {
           <Text style={styles.label}>Write a review (optional)</Text>
 
           <View style={styles.reviewInputRow}>
-            <Icon name="edit-3" size={18} color="#9E9E9E" />
+            <Icon name="edit-3" size={18} color={Colors.hex_9E9E9E} />
             <TextInput
               placeholder="Write your review here..."
-              placeholderTextColor="#B1B1B1"
+              placeholderTextColor={Colors.hex_B1B1B1}
               value={review}
               onChangeText={setReview}
               style={styles.reviewBox}
@@ -72,14 +74,14 @@ const RateServiceScreen = ({route, navigation}: any) => {
                 <TouchableOpacity
                   style={styles.removeIcon}
                   onPress={() => removeImage(index)}>
-                  <Icon name="x" size={12} color={'#fff'} />
+                  <Icon name="x" size={12} color={Colors.hex_fff} />
                 </TouchableOpacity>
               </View>
             ))}
 
             {/* Upload Box */}
             <TouchableOpacity style={styles.uploadBox} onPress={pickImage}>
-              <Icon name="camera" size={20} color="#5A5A5A" />
+              <Icon name="camera" size={20} color={Colors.hex_5A5A5A} />
             </TouchableOpacity>
           </View>
 
@@ -109,48 +111,48 @@ export default RateServiceScreen;
 const styles = StyleSheet.create({
   overlay: {
     flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.6)',
+    backgroundColor: Colors.rgba_0_0_0_06,
     paddingHorizontal: 16,
     justifyContent: 'center',
     alignItems: 'center',
   },
 
   box: {
-    backgroundColor: '#fff',
+    backgroundColor: Colors.hex_fff,
     borderRadius: 18,
     padding: 20,
   },
 
   title: {
-    fontFamily: 'Manrope',
-    fontSize: 15,
-    color: '#3D3D3D',
+    fontFamily: fontType.Manrope,
+    fontSize: fontSize.font15,
+    color: Colors.hex_3D3D3D,
     marginBottom: 6,
   },
 
   bold: {
-    fontFamily: 'Manrope',
+    fontFamily: fontType.Manrope,
     fontWeight: '700',
-    fontSize: 15,
+    fontSize: fontSize.font15,
   },
 
   subTitle: {
-    fontFamily: 'Manrope',
-    fontSize: 15,
+    fontFamily: fontType.Manrope,
+    fontSize: fontSize.font15,
     fontWeight: '600',
     marginTop: 12,
   },
 
   infoText: {
-    fontFamily: 'Manrope',
-    fontSize: 12,
-    color: '#7B7B7B',
+    fontFamily: fontType.Manrope,
+    fontSize: fontSize.font12,
+    color: Colors.hex_7B7B7B,
     marginTop: 6,
   },
 
   label: {
-    fontFamily: 'Manrope',
-    fontSize: 14,
+    fontFamily: fontType.Manrope,
+    fontSize: fontSize.font14,
     marginTop: 18,
     fontWeight: '600',
   },
@@ -159,17 +161,17 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'flex-start',
     marginTop: 6,
-    backgroundColor: '#F7F7F7',
+    backgroundColor: Colors.hex_F7F7F7,
     borderRadius: 12,
     padding: 10,
     borderWidth: 1.3,
-    borderColor: '#E3E3E3',
+    borderColor: Colors.hex_E3E3E3,
   },
 
   reviewBox: {
     flex: 1,
-    fontFamily: 'Manrope',
-    fontSize: 14,
+    fontFamily: fontType.Manrope,
+    fontSize: fontSize.font14,
     textAlignVertical: 'top',
     paddingHorizontal: 10,
   },
@@ -179,7 +181,7 @@ const styles = StyleSheet.create({
     height: 60,
     borderStyle: 'dashed',
     borderWidth: 1.5,
-    borderColor: '#C4C4C4',
+    borderColor: Colors.hex_C4C4C4,
     borderRadius: 12,
     justifyContent: 'center',
     alignItems: 'center',
@@ -206,7 +208,7 @@ const styles = StyleSheet.create({
     position: 'absolute',
     top: -6,
     right: -6,
-    backgroundColor: '#FF4D4D',
+    backgroundColor: Colors.hex_ff4d4d,
     width: 18,
     height: 18,
     borderRadius: 10,
@@ -223,29 +225,29 @@ const styles = StyleSheet.create({
   cancelBtn: {
     width: '46%',
     borderWidth: 1,
-    borderColor: '#BDBDBD',
+    borderColor: Colors.hex_BDBDBD,
     borderRadius: 12,
     paddingVertical: 12,
     alignItems: 'center',
   },
 
   cancelText: {
-    fontFamily: 'Manrope',
-    color: '#5A5A5A',
-    fontSize: 14,
+    fontFamily: fontType.Manrope,
+    color: Colors.hex_5A5A5A,
+    fontSize: fontSize.font14,
   },
 
   submitBtn: {
     width: '46%',
-    backgroundColor: '#2E2B2D',
+    backgroundColor: Colors.hex_2E2B2D,
     paddingVertical: 13,
     borderRadius: 12,
     alignItems: 'center',
   },
 
   submitText: {
-    color: '#fff',
+    color: Colors.hex_fff,
     fontWeight: '700',
-    fontFamily: 'Manrope',
+    fontFamily: fontType.Manrope,
   },
 });

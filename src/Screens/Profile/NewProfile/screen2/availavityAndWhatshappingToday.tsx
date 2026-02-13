@@ -53,6 +53,7 @@ import PersonalDetails from '../profileComponents/PersonalDetails';
 import PhoneList from '../profileComponents/PhoneList';
 import CompleteGooglePlace from '../../../../Component/CompleteGooglePlace';
 import Availability from '../profileComponents/Availability';
+import Colors from "../../../../Theme/Colors";
 
 
 
@@ -623,7 +624,7 @@ const stylesS = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'flex-start',
     borderWidth: 2,
-    borderColor: '#737373',
+    borderColor: Colors.lightBlack,
   },
   container2: {
     alignSelf: 'flex-end',
@@ -638,7 +639,7 @@ const stylesS = StyleSheet.create({
     width: (matrics.screenHeight * 2) / 100,
     height: (matrics.screenHeight * 1.9) / 100,
     borderRadius: (matrics.screenHeight * 5) / 100,
-    backgroundColor: '#737373',
+    backgroundColor: Colors.lightBlack,
     margin: 2,
   },
   activeDot: {
@@ -781,8 +782,8 @@ const stylesS = StyleSheet.create({
     elevation: 5,
   },
   itemLabel: {
-    fontSize: 24,
-    color: '#fff',
+    fontSize: fontSize.font24,
+    color: Colors.hex_fff,
   },
 });
 const ui = StyleSheet.create({
@@ -797,9 +798,9 @@ const ui = StyleSheet.create({
 
   infoText:{
     flex:1,
-    fontSize:14,
-    color:"#666666",
-    fontFamily:"Manrope",
+    fontSize: fontSize.font14,
+    color:Colors.hex_666666,
+    fontFamily: fontType.Manrope,
     lineHeight:20,
     paddingRight:20,
     marginBottom:4,
@@ -814,10 +815,10 @@ const ui = StyleSheet.create({
     // paddingVertical: 4,
   },
   outsideTitle: {
-    fontSize: 16,
+    fontSize: fontSize.font16,
     fontWeight: '500',
-    color: '#757575',
-    fontFamily: 'Manrope',
+    color: Colors.hex_757575,
+    fontFamily: fontType.Manrope,
     paddingLeft: 16,
     
   },
@@ -831,9 +832,9 @@ const ui = StyleSheet.create({
     height: 12, // Fixed height for the pickers area
   },
   avlText: {
-    fontSize: 16,
-    color: '#000',
-    fontFamily: 'Manrope',
+    fontSize: fontSize.font16,
+    color: Colors.hex_000,
+    fontFamily: fontType.Manrope,
     marginHorizontal: 8,
     marginTop: -10, // Slight offset to align with center of pickers
   },
@@ -852,26 +853,26 @@ const ui = StyleSheet.create({
     borderRadius: 8,
   },
   selectedStatusItem: {
-    backgroundColor: '#000',
+    backgroundColor: Colors.hex_000,
     elevation: 2,
-    shadowColor: '#000',
+    shadowColor: Colors.hex_000,
     shadowOffset: { width: 0, height: 1 },
     shadowOpacity: 0.1,
     shadowRadius: 2,
     width: '80%',
   },
   statusText: {
-    fontFamily: 'Manrope',
+    fontFamily: fontType.Manrope,
     textAlign: 'center',
   },
   selectedStatusText: {
-    color: '#000',
+    color: Colors.hex_000,
     fontWeight: '700',
-    fontSize: 16,
+    fontSize: fontSize.font16,
   },
   unselectedStatusText: {
-    color: '#B0B0B0',
-    fontSize: 15,
+    color: Colors.hex_B0B0B0,
+    fontSize: fontSize.font15,
     fontWeight: '400',
   },
 
@@ -880,7 +881,7 @@ const ui = StyleSheet.create({
     height: 110,
     width: 90,
     justifyContent: 'center',
-    color: '#000',
+    color: Colors.hex_000,
     alignItems: 'center',
     overflow: 'hidden', // Ensures it stays within bounds
   },
@@ -888,7 +889,7 @@ const ui = StyleSheet.create({
   // Update Button Styles
   saveButton: {
     marginTop: 15,
-    backgroundColor: '#000',
+    backgroundColor: Colors.hex_000,
     paddingVertical: 10,
     paddingHorizontal: 30,
     borderRadius: 20,
@@ -896,24 +897,24 @@ const ui = StyleSheet.create({
     alignItems: 'center',
   },
   saveTitle: {
-    color: '#FFF',
-    fontSize: 14,
-    fontFamily: 'Manrope',
+    color: Colors.hex_fff,
+    fontSize: fontSize.font14,
+    fontFamily: fontType.Manrope,
     fontWeight: '600'
     
   },
    card: {
-    backgroundColor: '#F5F5F5',
+    backgroundColor: Colors.f5,
     marginHorizontal: 14,
     marginTop: 8,
     borderRadius: 24,
     padding: 10,
   },
   sectionTitle: {
-    fontSize: 18,
+    fontSize: fontSize.font18,
     fontWeight: '500',
-    color: '#757575', // Grey title color
-    fontFamily: 'Manrope',
+    color: Colors.hex_757575, // Grey title color
+    fontFamily: fontType.Manrope,
     flex: 1,
   },
   avlHeader: {
@@ -930,9 +931,9 @@ const ui = StyleSheet.create({
     height: 100, // Height to allow seeing prev/next items
   },
   avlText: {
-    fontSize: 16,
-    color: '#000', // Light grey text for "I'm" / "till"
-    fontFamily: 'Manrope',
+    fontSize: fontSize.font16,
+    color: Colors.hex_000, // Light grey text for "I'm" / "till"
+    fontFamily: fontType.Manrope,
     marginHorizontal: 8,
     marginBottom: 4, // Slight adjustment for optical alignment
   },
@@ -943,25 +944,25 @@ const ui = StyleSheet.create({
 
   updateBtn: {
     marginTop: 10,
-    backgroundColor: '#111',
+    backgroundColor: Colors.hex_111,
     borderRadius: 14,
     paddingVertical: 12,
     alignItems: 'center',
   },
   updateText: {
-    color: '#000',
-    fontSize: 15,
+    color: Colors.hex_000,
+    fontSize: fontSize.font15,
     fontWeight: '600',
-    fontFamily: 'Manrope',
+    fontFamily: fontType.Manrope,
   },
   // Keep existing styles...
   infoBox: { flexDirection: 'row', borderRadius: 14, padding: 10, marginBottom: 12 },
-  infoText: { flex: 1,  fontSize: 14, fontWeight: '400',color: '#6E6E6E', fontFamily: 'Manrope' },
-  textArea: { backgroundColor: '#FFF', borderRadius: 14, borderWidth: 1, borderColor: '#DDD', padding: 10, minHeight: 40, fontSize: 14, fontFamily: 'Manrope', color: '#333' },
+  infoText: { flex: 1,  fontSize: fontSize.font14, fontWeight: '400',color: Colors.hex_6E6E6E, fontFamily: fontType.Manrope },
+  textArea: { backgroundColor: Colors.hex_fff, borderRadius: 14, borderWidth: 1, borderColor: Colors.hex_ddd, padding: 10, minHeight: 40, fontSize: fontSize.font14, fontFamily: fontType.Manrope, color: Colors.hex_333 },
   buttonRow: { flexDirection: 'row', marginTop: 14 },
-  resetBtn: { flex: 1, borderWidth: 1, borderColor: '#CFCFCF', borderRadius: 14, paddingVertical: 12, alignItems: 'center', marginRight: 8, backgroundColor: '#FFF' },
-  submitBtn: { flex: 1, backgroundColor: '#2E2E2E', borderRadius: 14, paddingVertical: 12, alignItems: 'center', marginLeft: 8 },
-  resetText: { fontSize: 15, fontWeight: '500', color: '#2E2E2E', fontFamily: 'Manrope' },
-  submitText: { fontSize: 15, fontWeight: '500', color: '#FFF', fontFamily: 'Manrope' },
+  resetBtn: { flex: 1, borderWidth: 1, borderColor: Colors.hex_cfcfcf, borderRadius: 14, paddingVertical: 12, alignItems: 'center', marginRight: 8, backgroundColor: Colors.hex_fff },
+  submitBtn: { flex: 1, backgroundColor: Colors.hex_2E2E2E, borderRadius: 14, paddingVertical: 12, alignItems: 'center', marginLeft: 8 },
+  resetText: { fontSize: fontSize.font15, fontWeight: '500', color: Colors.hex_2E2E2E, fontFamily: fontType.Manrope },
+  submitText: { fontSize: fontSize.font15, fontWeight: '500', color: Colors.hex_fff, fontFamily: fontType.Manrope },
 });
 

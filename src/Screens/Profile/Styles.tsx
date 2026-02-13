@@ -1,5 +1,6 @@
 import { Dimensions, StyleSheet } from "react-native";
 import { colors, fontSize, fontType, matrics } from "../../Theme";
+import Colors from "../../Theme/Colors";
 const { width: viewportWidth } = Dimensions.get('window');
 
 
@@ -81,7 +82,7 @@ const styles = StyleSheet.create({
   //CompleteProfile
   contactCard: {
     flexDirection: "row",
-    backgroundColor: "#f2f2f2",
+    backgroundColor: Colors.hex_f2f2f2,
     marginHorizontal: matrics.screenAverage * 2 / 100,
     marginTop: matrics.screenAverage * 4 / 100,
     paddingVertical: matrics.screenAverage * 2 / 100,
@@ -182,7 +183,7 @@ const styles = StyleSheet.create({
   text: {
     fontSize: fontSize.font14,
     fontFamily: fontType.NunitoRegular,
-    color: '#000', // Example text color
+    color: Colors.hex_000, // Example text color
   },
   inlineImage: {
     width: matrics.screenAverage * 3 / 100, // Set the width of your image
@@ -233,7 +234,7 @@ const styles = StyleSheet.create({
     marginBottom:'2%'
   },
   rating: {
-    backgroundColor: "#000",
+    backgroundColor: Colors.hex_000,
     color: "white",
     fontSize: fontSize.font10,
     paddingVertical: 2,
@@ -244,7 +245,7 @@ const styles = StyleSheet.create({
   },
   reviews: {
     fontSize: fontSize.font12,
-    color: "#6C757D",
+    color: Colors.hex_6C757D,
     marginLeft: 5,
   },
   smallStar: {

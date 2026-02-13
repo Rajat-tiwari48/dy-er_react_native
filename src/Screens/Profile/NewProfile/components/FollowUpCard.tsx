@@ -2,6 +2,8 @@ import React from "react";
 import { View, Text, Image, StyleSheet, TouchableOpacity } from "react-native";
 import { widthPercentageToDP as wp } from "react-native-responsive-screen";
 import { useNavigation } from '@react-navigation/native';
+import Colors from "../../../../Theme/Colors";
+import { fontSize } from "../../../../Theme/Fonts";
 
 
 interface FollowUpCardProps {
@@ -23,8 +25,8 @@ const FollowUpCard: React.FC<FollowUpCardProps> = ({
   message,
   followUpSetOn,
 }) => {
-  const statusColor = status === "Passed" ? "#D1FADF" : "#FEE4E2";
-  const statusTextColor = status === "Passed" ? "#027A48" : "#B42318";
+  const statusColor = status === "Passed" ? Colors.hex_D1FADF : Colors.hex_FEE4E2;
+  const statusTextColor = status === "Passed" ? Colors.hex_027A48 : Colors.hex_B42318;
     const navigation = useNavigation<any>();
   
 
@@ -70,11 +72,11 @@ const FollowUpCard: React.FC<FollowUpCardProps> = ({
 
 const styles = StyleSheet.create({
   card: {
-    backgroundColor: "#fff",
+    backgroundColor: Colors.hex_fff,
     borderRadius: 16,
     padding: 16,
     marginVertical: 8,
-    shadowColor: "#000",
+    shadowColor: Colors.hex_000,
     shadowOpacity: 0.05,
     shadowRadius: 5,
     elevation: 2,
@@ -96,8 +98,8 @@ const styles = StyleSheet.create({
   },
   name: {
     fontWeight: "600",
-    fontSize: 15,
-    color: "#111",
+    fontSize: fontSize.font15,
+    color: Colors.hex_111,
   },
   statusBadge: {
     borderRadius: 12,
@@ -105,26 +107,26 @@ const styles = StyleSheet.create({
     paddingVertical: 4,
   },
   statusText: {
-    fontSize: 12,
+    fontSize: fontSize.font12,
     fontWeight: "500",
   },
   dateText: {
     marginTop: 8,
-    color: "#444",
-    fontSize: 13,
+    color: Colors.hex_444,
+    fontSize: fontSize.font13,
   },
   bold: {
     fontWeight: "600",
   },
   messageText: {
     marginTop: 8,
-    color: "#555",
+    color: Colors.hex_555,
     lineHeight: 18,
   },
   followUpSet: {
     marginTop: 8,
-    color: "#777",
-    fontSize: 12,
+    color: Colors.hex_777,
+    fontSize: fontSize.font12,
   },
   buttonRow: {
     flexDirection: "row",
@@ -133,14 +135,14 @@ const styles = StyleSheet.create({
   },
   btn: {
     flex: 1,
-    backgroundColor: "#F2F4F7",
+    backgroundColor: Colors.hex_F2F4F7,
     marginRight: 8,
     borderRadius: 10,
     paddingVertical: 10,
     alignItems: "center",
   },
   btnText: {
-    color: "#000",
+    color: Colors.hex_000,
     fontWeight: "500",
   },
   moreBtn: {
@@ -149,8 +151,8 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
   moreText: {
-    fontSize: 24,
-    color: "#666",
+    fontSize: fontSize.font24,
+    color: Colors.hex_666,
   },
 });
 

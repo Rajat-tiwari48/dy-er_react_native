@@ -1,5 +1,6 @@
 import { StyleSheet } from "react-native";
 import { colors, fontSize, fontType, matrics } from "../../Theme";
+import Colors from "../../Theme/Colors";
 
 const styles = StyleSheet.create({
     searchView: {
@@ -10,7 +11,7 @@ const styles = StyleSheet.create({
         marginHorizontal: matrics.screenAverage*4/100,
         paddingHorizontal: matrics.screenAverage*2/100,
         paddingVertical: matrics.screenAverage*2/100,
-        backgroundColor: "#F5F7F6",
+        backgroundColor: Colors.hex_F5F7F6,
         marginVertical: matrics.screenAverage*1/100
       },
       searchInputStyle: {

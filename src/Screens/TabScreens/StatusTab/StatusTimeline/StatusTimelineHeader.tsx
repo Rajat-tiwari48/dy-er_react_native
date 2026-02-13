@@ -5,6 +5,7 @@ import { CustomButton, CustomImage } from '../../../../Component'
 import { useDispatch } from 'react-redux'
 import { CLEAR_STATUS_MEDIA, CROP_STATUS_IMAGE } from '../StatusRedux/StatusContants'
 import { useNavigation } from '@react-navigation/native'
+import Colors from "../../../../Theme/Colors";
 
 const StatusTimelineHeader = ({currentItem,currentIndex}:any) => {
 
@@ -52,7 +53,7 @@ const styles = StyleSheet.create({
     height: 42,
     width: 42,
     borderRadius: 45 / 2,
-    backgroundColor: 'rgba(0, 0, 0, 0.8)',
+    backgroundColor: Colors.rgba_0_0_0_08,
     justifyContent: "center",
     alignItems: "center",
   },

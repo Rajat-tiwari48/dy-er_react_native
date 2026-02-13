@@ -7,6 +7,7 @@ import {Icons, Images, colors, fontSize, fontType, matrics} from '../../../../Th
 import {CustomButton, CustomImage, EmptyListView} from '../../../../Component';
 import {useNavigation} from '@react-navigation/native';
 import { UPDATE_STATUS_GROUPS } from '../StatusRedux/StatusContants';
+import Colors from "../../../../Theme/Colors";
 
 const StatusPrivacyModal = (props:any) => {
   const { visible, onClose, } = props; // Props for modal visibility and close function
@@ -98,14 +99,14 @@ export default StatusPrivacyModal;
 const styles = StyleSheet.create({
   modalBackground: {
     flex: 1,
-    backgroundColor: 'rgba(0, 0, 0, 0.9)', // Semi-transparent background for modal
+    backgroundColor: Colors.rgba_0_0_0_09, // Semi-transparent background for modal
     justifyContent: 'center',
     alignItems: 'center',
   },
   modalContainer: {
     width: '80%',
     height:'72%',
-    backgroundColor: 'rgba(255, 255, 255, 0.8)', // Adjust the alpha value (0.0 to 1.0)
+    backgroundColor: Colors.rgba_255_255_255_08, // Adjust the alpha value (0.0 to 1.0)
     borderRadius: 20,
     padding: 10,
   },

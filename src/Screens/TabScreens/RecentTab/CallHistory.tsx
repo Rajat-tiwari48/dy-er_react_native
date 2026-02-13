@@ -38,6 +38,7 @@ import {
 import moment from 'moment';
 import NumberTab from '../../../Component/NumberTab';
 import DeleteCallHistoryPopup from '../../../Component/PopUp/DeleteCallHistoryPopup';
+import Colors from "../../../Theme/Colors";
 
 interface RenderItemProps {
   item: any;
@@ -65,25 +66,24 @@ const CallHistory = React.memo((props: any) => {
   );
   // console.log("callHistory",JSON.stringify(callHistory));
     const [isdelete, setDelete] = useState(false);
-  
 
   useEffect(() => {
     dispatch(getCallLogs(data));
-  
+
     // Extract all possible numbers (phoneNumber + alternateNumbers)
     let allNumbers: any = [];
     if (data?.filter?.phoneNumbers) {
       allNumbers = [...data.filter.phoneNumbers];
     }
-  
+
     let matchedNumber = checkAllNumbersInDB(data.filter.phoneNumbers);
     let profileData = getContactInLocalDBWithNumber(matchedNumber);
-    
+
     setProfile(profileData);
-  
+
     if (profileData) {
       let alternateNumbers = [];
-      
+
       // Ensure alternateNumber is parsed correctly (if it's a stringified array)
       if (typeof profileData.alternateNumber === "string") {
         try {
@@ -94,23 +94,21 @@ const CallHistory = React.memo((props: any) => {
       } else if (Array.isArray(profileData.alternateNumber)) {
         alternateNumbers = profileData.alternateNumber;
       }
-  
+
       // Remove duplicates from the array using Set
       const uniqueAlternateNumbers:any = [...new Set(alternateNumbers)];
-  
+
       console.log("Unique alternate numbers", JSON.stringify(uniqueAlternateNumbers));
-      
+
       // Set the first unique number as the selected tab (or do any other logic with unique numbers)
       setSelectedTab(uniqueAlternateNumbers[0]);
       setAlterNateArray(uniqueAlternateNumbers);
     }
-  
+
     return () => {
       dispatch(resetCallHistory());
     };
   }, []);
-  
-
 
   useEffect(() => {
     requestPermissions();
@@ -402,8 +400,6 @@ const CallHistory = React.memo((props: any) => {
     setSelectedTab(phone_number)
     dispatch(getCallLogs(payload));
 
-
-    
   };
 
   return (
@@ -442,7 +438,7 @@ const CallHistory = React.memo((props: any) => {
           {data.filter.phoneNumbers}
         </Text>
       </View>
-        
+
         }
       </View>
       {alternateArray.length>0 &&
@@ -460,7 +456,7 @@ const CallHistory = React.memo((props: any) => {
         )}
       </View>
        }
-      
+
       {!loading ? (
         callHistory.length > 0 ? (
           <FlashList
@@ -482,7 +478,7 @@ const CallHistory = React.memo((props: any) => {
         onClosed={() => setDelete(false)}
         onPress={() => deleteMultipleCallLogEntries()}
       />
-      
+
     </View>
   );
 });
@@ -510,12 +506,12 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
     alignSelf: 'center',
     alignItems: 'center',
-    backgroundColor: '#8CA06E',
+    backgroundColor: Colors.hex_8CA06E,
   },
   contactName: {
     color: colors.pureBlack,
     fontSize: fontSize.font18,
-    fontFamily: fontType.NunitoBold,
+    fontFamily: fontType.manrope_extrabold,
   },
   centerView: {
     flex: 1,
@@ -536,14 +532,14 @@ const styles = StyleSheet.create({
   profileTextWithStatus: {
     color: colors.white,
     fontSize: fontSize.font14,
-    fontFamily: fontType.NunitoBold,
+    fontFamily: fontType.manrope_extrabold,
     height: (matrics.screenWidth * 10) / 100,
     width: (matrics.screenWidth * 10) / 100,
     borderRadius: (matrics.screenWidth * 6) / 100,
     textAlign: 'center',
     alignItems: 'center',
     textAlignVertical: 'center',
-    backgroundColor: '#8CA06E',
+    backgroundColor: Colors.hex_8CA06E,
   },
   selectedView: {
     borderRadius: 20,
@@ -551,7 +547,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     padding: '5%',
-    backgroundColor: "#F5F7F6",
+    backgroundColor: Colors.hex_F5F7F6,
   },
   upperBoarder: {
     borderTopLeftRadius: 20,
@@ -616,7 +612,7 @@ const styles = StyleSheet.create({
     marginLeft: 5,
   },
   selectedViewActive: {
-    backgroundColor: '#E3D2C0', // Active color for selected item
+    backgroundColor: Colors.hex_E3D2C0, // Active color for selected item
   },
   contactCard: {
     flexDirection: 'row',

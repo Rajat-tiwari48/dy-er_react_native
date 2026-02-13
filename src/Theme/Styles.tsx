@@ -3,6 +3,7 @@ import { Platform, StyleSheet } from "react-native";
 import { fontSize, fontType, normalize } from "./Fonts";
 import colors from "./Colors";
 import { matrics } from "./Constants";
+import Colors from "./Colors";
 
 
 const mainStyle = StyleSheet.create({
@@ -52,13 +53,13 @@ const mainStyle = StyleSheet.create({
     fontSize: fontSize.font16, // Customize font size
   
     textAlign: 'center', // Center text horizontally
-    color: '#fff', // Customize text color
+    color: Colors.hex_fff, // Customize text color
     
   },
   flashDescription: {
-    fontSize: 14, // Customize font size
+    fontSize: fontSize.font14, // Customize font size
     textAlign: 'center', // Center text horizontally
-    color: '#ddd', // Customize text color
+    color: Colors.hex_ddd, // Customize text color
     flex: 1,
   },
 
@@ -107,7 +108,7 @@ const mainStyle = StyleSheet.create({
   screenContainer: {
     flex: 1,
     width:"100%",
-    backgroundColor:"#fff",
+    backgroundColor:Colors.hex_fff,
     
   },
   h1: {
@@ -174,7 +175,7 @@ const mainStyle = StyleSheet.create({
     overflow:'hidden',
     alignSelf:'center',
     alignItems:'center',
-    backgroundColor: '#8CA06E',
+    backgroundColor: Colors.hex_8CA06E,
   },
   profileTextWithStatus: {
     color: colors.white,
@@ -186,7 +187,7 @@ const mainStyle = StyleSheet.create({
     textAlign: 'center',
     alignItems:'center',
     textAlignVertical: 'center',
-    backgroundColor: '#8CA06E',
+    backgroundColor: Colors.hex_8CA06E,
     
   },
   contactName: {
@@ -233,7 +234,7 @@ const mainStyle = StyleSheet.create({
   },
   statusCard: {
     flexDirection: 'row',
-    backgroundColor: "#e3e8e6",
+    backgroundColor: Colors.hex_e3e8e6,
     marginHorizontal: (matrics.screenWidth * 4) / 100,
     borderRadius: (matrics.screenAverage * 4.5) / 100,
     alignItems: 'center',

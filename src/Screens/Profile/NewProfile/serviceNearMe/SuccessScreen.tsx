@@ -7,8 +7,10 @@ import {
   StyleSheet,
   SafeAreaView,
 } from 'react-native';
+import Colors from "../../../../Theme/Colors";
+import { fontSize, fontType } from "../../../../Theme/Fonts";
 
-const SuccessScreen = ({navigation}: any) => {
+const SuccessScreen = ({ navigation }: any) => {
   return (
     <SafeAreaView style={styles.overlay}>
       <View style={styles.card}>
@@ -40,7 +42,7 @@ export default SuccessScreen;
 const styles = StyleSheet.create({
   overlay: {
     flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.6)',
+    backgroundColor: Colors.rgba_0_0_0_06,
     justifyContent: 'center',
     alignItems: 'center',
     paddingHorizontal: 24,
@@ -48,7 +50,7 @@ const styles = StyleSheet.create({
 
   card: {
     width: '100%',
-    backgroundColor: '#fff',
+    backgroundColor: Colors.hex_fff,
     borderRadius: 18,
     padding: 22,
     alignItems: 'center',
@@ -62,18 +64,18 @@ const styles = StyleSheet.create({
   },
 
   title: {
-    fontFamily: 'Manrope',
-    fontSize: 20,
+    fontFamily: fontType.NunitoBold,
+    fontSize: fontSize.font20,
     fontWeight: '700',
-    color: '#3D3D3D',
+    color: Colors.hex_3D3D3D,
     marginTop: 6,
   },
 
   desc: {
     textAlign: 'center',
-    fontFamily: 'Manrope',
-    fontSize: 14,
-    color: '#3D3D3D',
+    fontFamily: fontType.NunitoRegular,
+    fontSize: fontSize.font14,
+    color: Colors.hex_3D3D3D,
     marginTop: 4,
     marginBottom: 20,
     lineHeight: 18,
@@ -82,7 +84,7 @@ const styles = StyleSheet.create({
 
   btn: {
     width: '100%',
-    backgroundColor: '#2E2B2D',
+    backgroundColor: Colors.hex_2E2B2D,
     paddingVertical: 14,
     borderRadius: 10,
     justifyContent: 'center',
@@ -90,9 +92,9 @@ const styles = StyleSheet.create({
   },
 
   btnText: {
-    fontFamily: 'Manrope',
-    color: '#fff',
-    fontSize: 16,
+    fontFamily: fontType.NunitoSemiBold,
+    color: Colors.hex_fff,
+    fontSize: fontSize.font16,
     fontWeight: '600',
   },
 });

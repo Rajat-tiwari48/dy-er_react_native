@@ -14,6 +14,7 @@ import { useRoute, useNavigation } from "@react-navigation/native";
 import { NativeModules } from "react-native";
 import { widthPercentageToDP as wp, heightPercentageToDP as hp } from "react-native-responsive-screen";
 import { GET_CONTACTS, GET_CONTACTS_SHORT } from "../../../Redux/Constants";
+import Colors from "../../../Theme/Colors";
 
 const { ContactsModule } = NativeModules;
 
@@ -262,7 +263,7 @@ const AddOrEditContactScreen = () => {
         {/* Save Button */}
         <TouchableOpacity style={styles.saveButton} onPress={handleSave} disabled={loading}>
           {loading ? (
-            <ActivityIndicator color="#fff" />
+            <ActivityIndicator color={Colors.hex_fff} />
           ) : (
             <Text style={styles.saveButtonText}>
               {mode === "create" ? "Save Contact" : "Update Contact"}
@@ -290,7 +291,7 @@ export default AddOrEditContactScreen;
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#fff",
+    backgroundColor: Colors.hex_fff,
   },
   scroll: {
     paddingHorizontal: wp(4),
@@ -300,17 +301,17 @@ const styles = StyleSheet.create({
     fontSize: hp(3),
     fontWeight: "700",
     marginBottom: hp(2),
-    color: "#222",
+    color: Colors.hex_222,
   },
   label: {
     fontSize: hp(1.8),
     marginTop: hp(1.2),
     marginBottom: 4,
-    color: "#555",
+    color: Colors.hex_555,
   },
   input: {
     borderWidth: 1,
-    borderColor: "#ddd",
+    borderColor: Colors.hex_ddd,
     borderRadius: 10,
     paddingHorizontal: 12,
     paddingVertical: 8,
@@ -326,43 +327,43 @@ const styles = StyleSheet.create({
     paddingVertical: 6,
     borderRadius: 16,
     borderWidth: 1,
-    borderColor: "#ccc",
+    borderColor: Colors.hex_ccc,
     marginRight: 6,
     marginBottom: 6,
   },
   chipActive: {
-    backgroundColor: "#222",
-    borderColor: "#222",
+    backgroundColor: Colors.hex_222,
+    borderColor: Colors.hex_222,
   },
   chipText: {
     fontSize: hp(1.6),
-    color: "#555",
+    color: Colors.hex_555,
   },
   chipTextActive: {
-    color: "#fff",
+    color: Colors.hex_fff,
   },
   saveButton: {
     marginTop: hp(3),
-    backgroundColor: "#111",
+    backgroundColor: Colors.hex_111,
     paddingVertical: 12,
     borderRadius: 12,
     alignItems: "center",
   },
   saveButtonText: {
-    color: "#fff",
+    color: Colors.hex_fff,
     fontSize: hp(2),
     fontWeight: "600",
   },
   deleteButton: {
     marginTop: hp(1.5),
     borderWidth: 1,
-    borderColor: "#e53935",
+    borderColor: Colors.hex_e53935,
     paddingVertical: 10,
     borderRadius: 12,
     alignItems: "center",
   },
   deleteButtonText: {
-    color: "#e53935",
+    color: Colors.hex_e53935,
     fontSize: hp(1.9),
     fontWeight: "500",
   },

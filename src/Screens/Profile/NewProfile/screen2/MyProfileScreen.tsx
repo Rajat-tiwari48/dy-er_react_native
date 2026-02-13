@@ -1,4 +1,4 @@
-import React, {useEffect, useRef, useState} from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   View,
   Text,
@@ -7,19 +7,21 @@ import {
   Platform,
   StyleSheet,
   ScrollView,
+  KeyboardAvoidingView,
 } from 'react-native';
 import {
   Button,
   CustomButton,
   CustomImage,
+  FocusAwareStatusBar,
   InputField,
   PopupContainer,
   ProfileImage,
   TabView,
 } from '../../../../Component';
-import {Icons, Images, colors, matrics, url} from '../../../../Theme';
+import { Icons, Images, colors, matrics, url } from '../../../../Theme';
 import styles from './../../Styles';
-import {useDispatch, useSelector} from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import {
   addFavourite,
   editProfile,
@@ -33,15 +35,15 @@ import {
   getDisplayName,
   showMessage,
 } from '../../../../Utils';
-import {SafeAreaView} from 'react-native-safe-area-context';
-import {GET_USER_DETAIL_SUCCESS} from '../../../../Redux/Constants';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { GET_USER_DETAIL_SUCCESS } from '../../../../Redux/Constants';
 import ImageCropPicker from 'react-native-image-crop-picker';
 // import UpdateProfile from '../../../../Component/UpdateProfile';
 import UserProfileTab from './myProfileComponent';
 import socket from '../../../../Utils/socket';
 import HeaderBack from '../components/HeaderBack';
 import ProfileHeader from '../profileComponents/ProfileHeader';
-import {TouchableOpacity} from 'react-native-gesture-handler';
+import { TouchableOpacity } from 'react-native-gesture-handler';
 import WhatsHappeningToday from '../profileComponents/WhatsHappeningToday';
 import Availability from '../profileComponents/Availability';
 import PhoneList from '../profileComponents/PhoneList';
@@ -56,10 +58,12 @@ import BusinessBagIcon from '../../../../Assets/icn/BusinessbagIcon.svg';
 import ShareIcon from '../../../../Assets/icn/ShareIcon.svg';
 import EditIcon from '../../../../Assets/icn/EditIcon.svg';
 import QRIcon from '../../../../Assets/icn/qr.svg';
+import Colors from "../../../../Theme/Colors";
+import { fontSize, fontType } from "../../../../Theme/Fonts";
 
 const MyContactProfile = (props: any) => {
-  const {navigation} = props;
-  const {data, timeline} = props.route.params;
+  const { navigation } = props;
+  const { data, timeline } = props.route.params;
   const dispatch = useDispatch();
   const [data2, setData2] = useState(data);
   const [activeIndex, setActiveIndex] = useState(0);
@@ -82,17 +86,17 @@ const MyContactProfile = (props: any) => {
   useEffect(() => {
     setUsername(getDisplayName(data2));
     if (!socket.connected) socket.connect();
-    dispatch({type: GET_USER_DETAIL_SUCCESS, data: data});
+    dispatch({ type: GET_USER_DETAIL_SUCCESS, data: data });
   }, []);
 
- useEffect(() => {
-  if (isEditable && usernameRef.current) {
-    usernameRef.current.focus();
-  }
-}, [isEditable]);
-useEffect(() => {
-  setEditedData(data);
-}, [data]);
+  useEffect(() => {
+    if (isEditable && usernameRef.current) {
+      usernameRef.current.focus();
+    }
+  }, [isEditable]);
+  useEffect(() => {
+    setEditedData(data);
+  }, [data]);
 
 
 
@@ -160,7 +164,7 @@ useEffect(() => {
     setEditable(false);
   };
   const shareContact = () => {
-    navigation.navigate('SelectContact', {data: data, comingFrom: 'profile'});
+    navigation.navigate('SelectContact', { data: data, comingFrom: 'profile' });
   };
 
   const handleTabChange = (index: any) => {
@@ -291,131 +295,136 @@ useEffect(() => {
   //     </SafeAreaView>
   //   );
   return (
-    <SafeAreaView style={{flex: 1, backgroundColor: '#fff'}}>
-      <View style={{flex: 1, backgroundColor: '#fff'}}>
+    <SafeAreaView style={{ flex: 1, backgroundColor: Colors.f5 }}>
+      <FocusAwareStatusBar
+        backgroundColor={Colors.f5}
+        barStyle="dark-content"
+        translucent={false}
+      />
+      <View style={{ flex: 1, backgroundColor: Colors.hex_fff }}>
         {/* HEADER */}
-        <HeaderBack title="My Profile" backgroundColor="#f5f5f5" />
+        <HeaderBack title="My Profile" backgroundColor={Colors.f5} />
 
         <ScrollView showsVerticalScrollIndicator={false}
-        keyboardShouldPersistTaps="always"
-        nestedScrollEnabled={true}
-         contentContainerStyle={{ paddingBottom: isEditable ? 100 : 20 }}>
+          keyboardShouldPersistTaps="always"
+          nestedScrollEnabled={true}
+          contentContainerStyle={{ paddingBottom: isEditable ? 100 : 20 }}>
           {/* PROFILE HEADER */}
-       <ProfileHeader
-  avatarSource={profile ? { uri: profile } : Images.dummy1}
-  name={username}
-   subtitle={
-    designation && company
-    ? `${designation} at ${company}`
-    : designation || company || ' '
-  }
-  isEditing={isEditable}
+          <ProfileHeader
+            avatarSource={profile ? { uri: profile } : Images.dummy1}
+            name={username}
+            subtitle={
+              designation && company
+                ? `${designation} at ${company}`
+                : designation || company || ' '
+            }
+            isEditing={isEditable}
 
-  onEditToggle={() => setEditable(true)}
-  onAvatarPress={openGallery}
-  
-  onNameChange={(val) => setUsername(val)}
-  onDesignationChange={(val) => setDesignation(val)}
-  onCompanyChange={(val) => setCompany(val)}
+            onEditToggle={() => setEditable(true)}
+            onAvatarPress={openGallery}
 
-  onSave={() => {
-    const finalData = {
-      ...editedData,
-      firstName: username.split(" ")[0],
-      lastName: username.split(" ")[1] || "",
-      designation,
-      company,
-    };
-    setEditedData(finalData);
-    setEditable(false);
-    onSaveChanges(finalData);
-  }}
+            onNameChange={(val) => setUsername(val)}
+            onDesignationChange={(val) => setDesignation(val)}
+            onCompanyChange={(val) => setCompany(val)}
 
-  icons={[
-    { key: 'edit', Icon: EditIcon },
-    { key: 'share', Icon: ShareIcon, onPress: shareContact },
-    {
-      key: 'qr',
-      Icon: QRIcon,
-      onPress: () => navigation.navigate('ShortProfile', { index: '0' }),
-    },
-  ]}
-/>
+            onSave={() => {
+              const finalData = {
+                ...editedData,
+                firstName: username.split(" ")[0],
+                lastName: username.split(" ")[1] || "",
+                designation,
+                company,
+              };
+              setEditedData(finalData);
+              setEditable(false);
+              onSaveChanges(finalData);
+            }}
+
+            icons={[
+              { key: 'edit', Icon: EditIcon },
+              { key: 'share', Icon: ShareIcon, onPress: shareContact },
+              {
+                key: 'qr',
+                Icon: QRIcon,
+                onPress: () => navigation.navigate('ShortProfile', { index: '0' }),
+              },
+            ]}
+          />
 
 
           {/* BUSINESS PROFILE CARD */}
           <View style={ui.businessWrapper}>
-  <TouchableOpacity
-    style={ui.businessCard}
-    activeOpacity={0.85}
-    onPress={() => {
-      if (!data.isBusinessUser) {
-        navigation.navigate('Welcome');
-      } else {
-        dispatch(updateSwitchProfile('business'));
-        navigation.replace('MyBusinessProfile', {
-          data: data,
-          comingFrom: 'profile',
-        });
-      }
-    }}
-  >
-    {/* LEFT ICON (BusinessBagIcon always visible here) */}
-    <BusinessBagIcon width={28} height={28} style={{ marginRight: 10 }} />
+            <TouchableOpacity
+              style={ui.businessCard}
+              activeOpacity={0.85}
+              onPress={() => {
+                if (!data.isBusinessUser) {
+                  navigation.navigate('Welcome');
+                } else {
+                  dispatch(updateSwitchProfile('business'));
+                  navigation.replace('MyBusinessProfile', {
+                    data: data,
+                    comingFrom: 'profile',
+                  });
+                }
+              }}
+            >
+              {/* LEFT ICON (BusinessBagIcon always visible here) */}
+              <BusinessBagIcon width={28} height={28} style={{ marginRight: 10 }} />
 
-    <View style={{ flex: 1 }}>
-       <Text
-        style={[
-          ui.businessTitle,
-          { textDecorationLine: 'underline' }  // underline in both cases
-        ]}
-      >
-        {data.isBusinessUser 
-          ? 'Switch to Business Profile'
-          : 'Create Business Profile'}
-      </Text>
+              <View style={{ flex: 1 }}>
+                <Text
+                  style={[
+                    ui.businessTitle,
+                    { textDecorationLine: 'underline' }  // underline in both cases
+                  ]}
+                >
+                  {data.isBusinessUser
+                    ? 'Switch to Business Profile'
+                    : 'Create Business Profile'}
+                </Text>
 
-      <Text style={ui.businessSubtitle}>
-        {data.isBusinessUser
-          ? 'View and manage your business profile'
-          : 'Tap to create a Business Profile'}
-      </Text>
-    </View>
+                <Text style={ui.businessSubtitle}>
+                  {data.isBusinessUser
+                    ? 'View and manage your business profile'
+                    : 'Tap to create a Business Profile'}
+                </Text>
+              </View>
 
-    {/* RIGHT ICON BASED ON CONDITION */}
-    {data.isBusinessUser ? (
-      <BusinessIcon width={28} height={28} />
-    ) : (
-      <View style={ui.plusRing}>
-    <CustomImage source={Icons.plus} style={{ width: 18, height: 18 }} />
-  </View>
-    )}
-  </TouchableOpacity>
-</View>
+              {/* RIGHT ICON BASED ON CONDITION */}
+              {data.isBusinessUser ? (
+                <BusinessIcon width={28} height={28} />
+              ) : (
+                <View style={ui.plusRing}>
+                  <CustomImage source={Icons.plus} style={{ width: 18, height: 18 }} />
+                </View>
+              )}
+            </TouchableOpacity>
+          </View>
 
 
 
-        <UpdateProfile
-  localData={editedData}
-  editable={isEditable}
-  onChange={(updatedFields: any) => {
-    setEditedData((prev: any) => ({
-      ...prev,
-      ...updatedFields,
-    }));
-  }}
-/>
+          <UpdateProfile
+            localData={editedData}
+            editable={isEditable}
+            onChange={(updatedFields: any) => {
+              setEditedData((prev: any) => ({
+                ...prev,
+                ...updatedFields,
+              }));
+            }}
+          />
 
-{isEditable && (
-  <View style={ui.bottomSaveWrapper}>
-    <TouchableOpacity
-      style={ui.bottomSaveBtn}
-      onPress={() => onSaveChanges(editedData)}>
+          {isEditable && (
+            <View style={ui.bottomSaveWrapper}>
+              <TouchableOpacity
+                style={ui.bottomSaveBtn}
+                onPress={() => onSaveChanges(editedData)}>
 
-      <Text style={ui.bottomSaveText}>Save Changes</Text>
-    </TouchableOpacity>
-  </View>
-)}
+                <Text style={ui.bottomSaveText}>Save Changes</Text>
+              </TouchableOpacity>
+            </View>
+          )}
 
         </ScrollView>
       </View>
@@ -424,70 +433,70 @@ useEffect(() => {
 };
 
 const ui = StyleSheet.create({
-    businessWrapper: {
+  businessWrapper: {
     paddingHorizontal: 16,
     marginTop: 10,
   },
   businessCard: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#FAFAFA',
+    backgroundColor: Colors.hex_fafafa,
     padding: 14,
     borderRadius: 24,
     borderWidth: 1,
-    borderColor: '#F0F0F0',
+    borderColor: Colors.hex_f0f0f0,
     marginBottom: 16,
   },
   plusRing: {
-  width: 30,
-  height: 30,
-  borderRadius: 30,
-  borderWidth: 1.8,
-  borderColor: '#3D3D3D',
-  alignItems: 'center',
-  justifyContent: 'center',
-},
+    width: 30,
+    height: 30,
+    borderRadius: 30,
+    borderWidth: 1.8,
+    borderColor: Colors.hex_3D3D3D,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
 
   businessTitle: {
-    fontSize: 15,
-    fontFamily: 'Manrope-SemiBold',
-    color: '#3D3D3D',
+    fontSize: fontSize.font15,
+    fontFamily: fontType.manrope_semibold,
+    color: Colors.hex_3D3D3D,
   },
   businessSubtitle: {
-    fontSize: 13,
+    fontSize: fontSize.font13,
     marginTop: 4,
-    color: '#7A7A7A',
-    fontFamily: 'Manrope-Regular',
+    color: Colors.hex_7A7A7A,
+    fontFamily: fontType.manrope_regular,
   },
 
- 
- 
- 
+
+
+
   bottomSaveWrapper: {
-  position: 'absolute',
-  bottom: 0,
-  left: 0,
-  right: 0,
-  backgroundColor: '#fff',
-  padding: 12,
-  borderTopWidth: 1,
-  borderColor: '#E6E6E6',
-},
+    position: 'absolute',
+    bottom: 0,
+    left: 0,
+    right: 0,
+    backgroundColor: Colors.hex_fff,
+    padding: 12,
+    borderTopWidth: 1,
+    borderColor: Colors.hex_E6E6E6,
+  },
 
-bottomSaveBtn: {
-  backgroundColor: '#111',   // Change color if needed
-  paddingVertical: 14,
-  borderRadius: 10,
-  alignItems: 'center',
-  justifyContent: 'center',
-},
+  bottomSaveBtn: {
+    backgroundColor: Colors.hex_111,   // Change color if needed
+    paddingVertical: 14,
+    borderRadius: 10,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
 
-bottomSaveText: {
-  color: '#fff',
-  fontSize: 16,
-  fontWeight: '600',
-  fontFamily: 'Manrope',
-},
+  bottomSaveText: {
+    color: Colors.hex_fff,
+    fontSize: fontSize.font16,
+    fontWeight: '600',
+    fontFamily: fontType.Manrope,
+  },
 
 });
 export default MyContactProfile;

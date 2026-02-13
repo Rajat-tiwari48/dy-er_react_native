@@ -19,6 +19,8 @@ import {
 import { request, PERMISSIONS, RESULTS, check } from 'react-native-permissions';
 import { Camera, useCameraDevice, useCodeScanner } from 'react-native-vision-camera';
 import { useIsFocused } from '@react-navigation/native';
+import Colors from "../Theme/Colors";
+import { fontSize } from "../Theme/Fonts";
 // import { Camera } from 'react-native-vision-camera';
 // import { RNCamera as Camera } from 'react-native-camera';
 
@@ -124,7 +126,7 @@ export default QRCodeScanner
 //         <Text
 //           style={{
 //             textAlign: 'center',
-//             fontSize: 16,
+//             fontSize: fontSize.font16,
 //           }}
 //         >
 //           Camera not authorized
@@ -142,7 +144,7 @@ export default QRCodeScanner
 //         <Text
 //           style={{
 //             textAlign: 'center',
-//             fontSize: 16,
+//             fontSize: fontSize.font16,
 //           }}
 //         >
 //           ...
@@ -449,7 +451,7 @@ const styles = StyleSheet.create({
     height: 250,
     width: 250,
     borderWidth: 2,
-    borderColor: '#00FF00',
+    borderColor: Colors.hex_00FF00,
     backgroundColor: 'transparent',
   },
 });

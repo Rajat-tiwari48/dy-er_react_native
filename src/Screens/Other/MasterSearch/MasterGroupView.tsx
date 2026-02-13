@@ -3,9 +3,14 @@ import React, { useEffect, useState } from 'react'
 import { colors, fontSize, fontType } from '../../../Theme'
 import { useSelector } from 'react-redux'
 
+interface GroupItem {
+  isSelected: boolean;
+  name: string;
+}
+
 const MasterGroupView = ({onPress,array}:any) => {
 
-  const [dataArray, setArray] = useState([]);
+  const [dataArray, setArray] = useState<GroupItem[]>([]);
 
   // Update dataArray when array prop changes
   useEffect(() => {

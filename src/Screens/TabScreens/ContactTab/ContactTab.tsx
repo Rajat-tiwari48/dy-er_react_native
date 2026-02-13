@@ -529,18 +529,18 @@ const ContactTab = (props: any) => {
     return false;
   };
 
-  useEffect(() => {
-    // Start observing contact changes
-    contactSync.startObserving();
+  // useEffect(() => {
+  //   // Start observing contact changes
+  //   contactSync.startObserving();
 
-    // Initial contact sync
-    contactSync.syncContacts();
+  //   // Initial contact sync
+  //   contactSync.syncContacts();
 
-    // Cleanup
-    return () => {
-      contactSync.stopObserving();
-    };
-  }, []);
+  //   // Cleanup
+  //   return () => {
+  //     contactSync.stopObserving();
+  //   };
+  // }, []);
 
   const syncContact = async () => {
     setLoading(true);
@@ -566,7 +566,7 @@ const ContactTab = (props: any) => {
       {/* <RecentTopView /> */}
       <CallLogList />
         {/* <SwipeList/> */}
-      <DialerButton />
+      {/* <DialerButton /> */}
       {/* <LocationAlert
         selectText={"title"}
         selectedItem={(item:any) => { console.log("Selected Item", item) }}

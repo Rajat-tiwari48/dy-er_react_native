@@ -2,6 +2,8 @@ import React, {useState} from 'react';
 import {View, Text, StyleSheet} from 'react-native';
 import Slider from '@react-native-community/slider';
 import Icon from 'react-native-vector-icons/Ionicons';
+import Colors from "../../../../Theme/Colors";
+import { fontSize, fontType } from "../../../../Theme/Fonts";
 
 interface PromoteYourBusinessProps {
   initialRadius?: number;
@@ -37,15 +39,15 @@ const PromoteYourBusiness: React.FC<PromoteYourBusinessProps> = ({
           minimumValue={0}
           maximumValue={200}
           step={1}
-          minimumTrackTintColor="#000"
-          maximumTrackTintColor="#ccc"
-          thumbTintColor="#3D3D3D"
+          minimumTrackTintColor={Colors.hex_000}
+          maximumTrackTintColor={Colors.hex_ccc}
+          thumbTintColor={Colors.hex_3D3D3D}
           onValueChange={handleChange}
           value={radius}
         />
 
         <View style={styles.tipRow}>
-          <Icon name="information-circle-outline" size={16} color="#555" />
+          <Icon name="information-circle-outline" size={16} color={Colors.hex_555} />
           <Text style={styles.tipText}>
             Be Smart: Select actual area of your service so that you do not get
             unnecessary calls.
@@ -60,7 +62,7 @@ export default PromoteYourBusiness;
 
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: '#f8f8f8',
+    backgroundColor: Colors.hex_f8f8f8,
     borderRadius: 12,
     padding: 14,
     marginBottom: 12,
@@ -72,15 +74,15 @@ const styles = StyleSheet.create({
     marginBottom: 10,
   },
   title: {
-    fontSize: 16,
+    fontSize: fontSize.font16,
     fontWeight: '600',
-    color: '#3D3D3D',
-    fontFamily: 'Manrope',
+    color: Colors.hex_3D3D3D,
+    fontFamily: fontType.Manrope,
   },
   freeLabel: {
-    color: '#3D3D3D',
+    color: Colors.hex_3D3D3D,
     fontWeight: '600',
-    fontSize: 14,
+    fontSize: fontSize.font14,
   },
   radiusRow: {
     flexDirection: 'row',
@@ -89,15 +91,15 @@ const styles = StyleSheet.create({
     marginBottom: 8,
   },
   subText: {
-    color: '#3D3D3D',
-    fontSize: 14,
-    fontFamily: 'Manrope',
+    color: Colors.hex_3D3D3D,
+    fontSize: fontSize.font14,
+    fontFamily: fontType.Manrope,
     fontWeight: '500',
   },
   radiusValue: {
     fontWeight: '600',
-    color: '#3D3D3D',
-    fontSize: 14,
+    color: Colors.hex_3D3D3D,
+    fontSize: fontSize.font14,
   },
   slider: {
     width: '100%',
@@ -110,8 +112,8 @@ const styles = StyleSheet.create({
     marginTop: 8,
   },
   tipText: {
-    fontSize: 12,
-    color: '#777',
+    fontSize: fontSize.font12,
+    color: Colors.hex_777,
     marginLeft: 6,
     flex: 1,
   },

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { StyleSheet, Text, View, TouchableOpacity, Modal, FlatList } from 'react-native';
 import { colors, fontSize, fontType } from '../Theme';
+import Colors from "../Theme/Colors";
 
 const PickerModal = (props: any) => {
     const itemHeight = 40;
@@ -86,15 +87,15 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: 'rgba(0,0,0,0.5)',
+    backgroundColor: Colors.rgba_0_0_0_05,
   },
   popup: {
-    backgroundColor: '#fff',
+    backgroundColor: Colors.hex_fff,
     borderRadius: 10,
     width: '80%',
     maxHeight: '80%',
     padding: 20,
-    shadowColor: '#000',
+    shadowColor: Colors.hex_000,
     shadowOffset: {
       width: 0,
       height: 2,
@@ -131,7 +132,7 @@ const styles = StyleSheet.create({
     fontSize: fontSize.font16,
     fontFamily: fontType.NunitoBold,
     textAlign: 'left',
-    color: '#000',
+    color: Colors.hex_000,
   },
   radioButtonContainer: {
     height: 20,

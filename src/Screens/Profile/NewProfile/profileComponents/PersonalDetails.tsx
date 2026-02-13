@@ -8,6 +8,8 @@ import {
   Platform,
 } from 'react-native';
 import CopyIcon from '../../../../Assets/icn/CopyIcon.svg';
+import Colors from "../../../../Theme/Colors";
+import { fontSize } from "../../../../Theme/Fonts";
 
 export interface DetailItem {
   id: string;
@@ -158,7 +160,7 @@ const PersonalDetails: React.FC<PersonalDetailsProps> = ({
               ) : editable ? (
 
                 <TextInput
-                  style={[styles.input, { borderBottomWidth: 2, borderBottomColor: "#1E90FF" }]}
+                  style={[styles.input, { borderBottomWidth: 2, borderBottomColor: Colors.hex_1E90FF }]}
                   value={localValues[item.id] === '-' ? '' : localValues[item.id]}
                   onChangeText={v => changeValue(item.id, v)}
                 />
@@ -202,44 +204,44 @@ const PersonalDetails: React.FC<PersonalDetailsProps> = ({
 /* -------------------------------- STYLES ------------------------------*/
 const styles = StyleSheet.create({
   section: { paddingHorizontal: 16, marginTop: 15 },
-  sectionTitle: { fontSize: 16, fontWeight: '500', color: '#7A7A7A', marginBottom: 10 },
+  sectionTitle: { fontSize: fontSize.font16, fontWeight: '500', color: Colors.hex_7A7A7A, marginBottom: 10 },
 
   // Changed alignItems to 'flex-start' to support expansion, 
   // but kept flex row to maintain side-by-side layout
-  detailRow: { flexDirection: 'row', alignItems: 'flex-start', paddingVertical: 14, borderBottomWidth: 1, borderBottomColor: '#f0f0f0' },
+  detailRow: { flexDirection: 'row', alignItems: 'flex-start', paddingVertical: 14, borderBottomWidth: 1, borderBottomColor: Colors.hex_f0f0f0 },
   lastRow: { borderBottomWidth: 0 },
 
   // RESTORED: flex: 1 and layout
   // Added paddingTop: 4 to align label vertically with the text on the right (since we are using flex-start now)
   detailLeft: { flexDirection: 'row', alignItems: 'center', flex: 1, paddingTop: 4 },
   detailIcon: { width: 24, marginRight: 12 },
-  detailLabel: { fontSize: 14, color: '#858585', fontWeight: '500' },
+  detailLabel: { fontSize: fontSize.font14, color: Colors.hex_858585, fontWeight: '500' },
 
   // RESTORED: paddingLeft: 35 to maintain the original gap
   detailRight: { flexDirection: 'row', alignItems: 'flex-start', flex: 1, paddingLeft: 35 },
-  detailValue: { fontSize: 14, color: '#3D3D3D', fontWeight: '600', paddingTop: 4 },
+  detailValue: { fontSize: fontSize.font14, color: Colors.hex_3D3D3D, fontWeight: '600', paddingTop: 4 },
 
   /* BLOOD DROPDOWN */
-  bloodDropdown: { borderBottomWidth: 2, borderBottomColor: "#1E90FF", paddingVertical: 6, minWidth: 130 },
-  bloodText: { fontSize: 14, fontWeight: "600", color: "#333" },
+  bloodDropdown: { borderBottomWidth: 2, borderBottomColor: Colors.hex_1E90FF, paddingVertical: 6, minWidth: 130 },
+  bloodText: { fontSize: fontSize.font14, fontWeight: "600", color: Colors.hex_333 },
 
   dropdownBox: {
     marginTop: 10,
     width: '100%', 
-    backgroundColor: '#fff',
+    backgroundColor: Colors.hex_fff,
     borderRadius: 8,
     borderWidth: 1,
-    borderColor: "#ddd",
+    borderColor: Colors.hex_ddd,
     // Relative positioning causes natural expansion
   },
-  dropdownRow: { paddingVertical: 12, paddingHorizontal: 12, borderBottomWidth: 1, borderBottomColor: '#f9f9f9' },
-  dropdownItem: { fontSize: 14, fontWeight: '600', color: "#333" },
+  dropdownRow: { paddingVertical: 12, paddingHorizontal: 12, borderBottomWidth: 1, borderBottomColor: Colors.hex_f9f9f9 },
+  dropdownItem: { fontSize: fontSize.font14, fontWeight: '600', color: Colors.hex_333 },
 
-  selectCityBox: { paddingVertical: 6, paddingHorizontal: 10, minWidth: 120, borderBottomWidth: 2, borderBottomColor: "#1E90FF" },
-  cityText: { fontSize: 14, fontWeight: "600", color: "#333" },
+  selectCityBox: { paddingVertical: 6, paddingHorizontal: 10, minWidth: 120, borderBottomWidth: 2, borderBottomColor: Colors.hex_1E90FF },
+  cityText: { fontSize: fontSize.font14, fontWeight: "600", color: Colors.hex_333 },
 
-  input: { fontSize: 14, fontWeight: '600', color: "#333", paddingVertical: 4, minWidth: 120 },
-  addressValue: { maxWidth: '100%', fontSize: 13 },
+  input: { fontSize: fontSize.font14, fontWeight: '600', color: Colors.hex_333, paddingVertical: 4, minWidth: 120 },
+  addressValue: { maxWidth: '100%', fontSize: fontSize.font13 },
   iconButton: { marginLeft: 8, padding: 6, borderRadius: 6 }
 });
 

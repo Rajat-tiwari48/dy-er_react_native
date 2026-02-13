@@ -1,6 +1,8 @@
 import React from 'react';
 import { View, Text, Switch, StyleSheet } from 'react-native';
 import Icon from 'react-native-vector-icons/Feather';
+import Colors from "../../../../Theme/Colors";
+import { fontSize } from "../../../../Theme/Fonts";
 
 interface Props {
   title: string;
@@ -20,7 +22,7 @@ const SettingsToggleItem: React.FC<Props> = ({
   return (
     <View style={styles.container}>
       <View style={styles.left}>
-        {icon && <Icon name={icon} size={18} color="#000" />}
+        {icon && <Icon name={icon} size={18} color={Colors.hex_000} />}
         <View>
           <Text style={styles.title}>{title}</Text>
           {subtitle && <Text style={styles.subtitle}>{subtitle}</Text>}
@@ -29,8 +31,8 @@ const SettingsToggleItem: React.FC<Props> = ({
       <Switch
         value={value}
         onValueChange={onValueChange}
-        thumbColor={value ? '#fff' : '#f4f3f4'}
-        trackColor={{ false: '#ccc', true: '#34C759' }}
+        thumbColor={value ? Colors.hex_fff : Colors.hex_f4f3f4}
+        trackColor={{ false: Colors.hex_ccc, true: Colors.hex_34C759 }}
       />
     </View>
   );
@@ -38,7 +40,7 @@ const SettingsToggleItem: React.FC<Props> = ({
 
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: '#f9f9f9',
+    backgroundColor: Colors.hex_f9f9f9,
     borderRadius: 12,
     paddingVertical: 16,
     paddingHorizontal: 16,
@@ -53,12 +55,12 @@ const styles = StyleSheet.create({
     gap: 10,
   },
   title: {
-    fontSize: 15,
+    fontSize: fontSize.font15,
     fontWeight: '500',
   },
   subtitle: {
-    fontSize: 12,
-    color: '#666',
+    fontSize: fontSize.font12,
+    color: Colors.hex_666,
   },
 });
 

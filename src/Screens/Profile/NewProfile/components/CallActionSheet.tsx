@@ -1,171 +1,3 @@
-// import React, { useEffect } from "react";
-// import { View, TouchableOpacity, StyleSheet, Text, Image } from "react-native";
-// import Animated, {
-//   useSharedValue,
-//   useAnimatedStyle,
-//   withSpring,
-//   withTiming,
-// } from "react-native-reanimated";
-// import { widthPercentageToDP as wp } from "react-native-responsive-screen";
-
-// // ICONS (replace with yours)
-// import CallerIcon from "../../../../Assets/icn/caller.svg";
-// import SmsIcon from "../../../../Assets/icn/message.svg";
-// import CloseIcon from "../../../../Assets/icn/close.svg";
-// import Sim1Icon from "../../../../Assets/icn/sim1.svg";
-// import Sim2Icon from "../../../../Assets/icn/sim2.svg";
-
-// interface Props {
-//   item: { profilePic?: string | null; name: string; time?: string };
-//   isOpen: boolean;
-//   onToggle: () => void;
-//   onRowPress: () => void; // 👈 NEW: row click (for expand)
-// }
-
-// const CallRowAnimated: React.FC<Props> = ({ item, isOpen, onToggle, onRowPress }) => {
-//   const slideX = useSharedValue(0);
-//   const iconsOpacity = useSharedValue(0);
-//   const iconsScale = useSharedValue(0.85);
-
-//   const rowShift = item.name.length > 18 ? wp("14%") : wp("8%");
-
-//   useEffect(() => {
-//     if (isOpen) {
-//       slideX.value = withSpring(-rowShift, { damping: 10 });
-//       iconsOpacity.value = withTiming(1, { duration: 200 });
-//       iconsScale.value = withSpring(1);
-//     } else {
-//       slideX.value = withTiming(0, { duration: 200 });
-//       iconsOpacity.value = withTiming(0, { duration: 150 });
-//       iconsScale.value = withTiming(0.85);
-//     }
-//   }, [isOpen]);
-
-//   const rowAnimatedStyle = useAnimatedStyle(() => ({
-//     transform: [{ translateX: slideX.value }],
-//   }));
-
-//   const iconAnimation = useAnimatedStyle(() => ({
-//     opacity: iconsOpacity.value,
-//     transform: [{ scale: iconsScale.value }],
-//   }));
-
-//   return (
-//     <View style={styles.wrapper}>
-//       {/* 🔹 Row tap → expand detail */}
-//       <TouchableOpacity activeOpacity={0.9} onPress={onRowPress}>
-//         <Animated.View style={[styles.row, rowAnimatedStyle]}>
-//           {/* Avatar */}
-//           <Image
-//             source={
-//               item.profilePic
-//                 ? { uri: item.profilePic }
-//                 : require("../../../../Assets/Images/photo1.png")
-//             }
-//             style={styles.profile}
-//           />
-
-//           {/* Name + Time */}
-//           <View style={styles.textContainer}>
-//             <Text style={styles.name} numberOfLines={1}>
-//               {item.name}
-//             </Text>
-//             <Text style={styles.time}>{item.time ?? "--:--"}</Text>
-//           </View>
-//         </Animated.View>
-//       </TouchableOpacity>
-
-//       {/* 🔹 Default Call Button (before slide) */}
-//       {!isOpen && (
-//         <TouchableOpacity onPress={onToggle} style={styles.callButton}>
-//           <CallerIcon width={22} height={22} />
-//         </TouchableOpacity>
-//       )}
-
-//       {/* 🔹 Slide Action Icons (after click) */}
-//       {isOpen && (
-//         <Animated.View style={[styles.actions, iconAnimation]}>
-//           <IconBtn>
-//             <Sim1Icon width={22} height={22} />
-//           </IconBtn>
-//           <IconBtn>
-//             <Sim2Icon width={22} height={22} />
-//           </IconBtn>
-//           <IconBtn>
-//             <SmsIcon width={22} height={22} />
-//           </IconBtn>
-//           <IconBtn red onPress={onToggle}>
-//             <CloseIcon width={22} height={22} fill="#fff" />
-//           </IconBtn>
-//         </Animated.View>
-//       )}
-//     </View>
-//   );
-// };
-
-// const IconBtn = ({ children, red, onPress }: any) => (
-//   <TouchableOpacity
-//     onPress={onPress}
-//     style={[styles.actionBtn, red && styles.redBtn]}
-//   >
-//     {children}
-//   </TouchableOpacity>
-// );
-
-// export default CallRowAnimated;
-
-// const styles = StyleSheet.create({
-//   wrapper: {
-//     marginBottom: 12,
-//     position: "relative",
-//   },
-//   row: {
-//     flexDirection: "row",
-//     backgroundColor: "#fff",
-//     padding: 7,
-//     borderRadius: 14,
-//     alignItems: "center",
-//     width: "100%",
-//   },
-//   profile: {
-//     width: wp("12%"),
-//     height: wp("12%"),
-//     borderRadius: wp("3%"),
-//   },
-//   textContainer: {
-//     marginLeft: wp("3%"),
-//     maxWidth: wp("55%"),
-//   },
-//   name: {
-//     fontWeight: "600",
-//     fontSize: wp("3.9%"),
-//   },
-//   time: {
-//     fontSize: wp("3%"),
-//     color: "#777",
-//   },
-//   callButton: {
-//     position: "absolute",
-//     right: wp("3%"),
-//     backgroundColor: "#F5F5F5",
-//     padding: 10,
-//     borderRadius: 10,
-//   },
-//   actions: {
-//     position: "absolute",
-//     right: wp("3%"),
-//     flexDirection: "row",
-//     alignItems: "center",
-//     gap: wp("3%"),
-//   },
-//   actionBtn: {
-//     backgroundColor: "#F5F5F5",
-//     padding: 8,
-//     borderRadius: 10,
-//   },
-//   redBtn: { backgroundColor: "#F5F5F5" },
-// });
-
 import React, {useEffect} from 'react';
 import {
   View,
@@ -183,12 +15,17 @@ import Animated, {
 } from 'react-native-reanimated';
 import {widthPercentageToDP as wp} from 'react-native-responsive-screen';
 
-// ICONS
+// --- YOUR ICONS ---
 import CallerIcon from '../../../../Assets/icn/caller.svg';
 import SmsIcon from '../../../../Assets/icn/message.svg';
 import CloseIcon from '../../../../Assets/icn/close.svg';
 import Sim1Icon from '../../../../Assets/icn/sim1.svg';
 import Sim2Icon from '../../../../Assets/icn/sim2.svg';
+import Colors from "../../../../Theme/Colors";
+import { fontSize } from "../../../../Theme/Fonts";
+
+// --- HELPER FOR DEFAULT PROFILE IMAGE ---
+const DEFAULT_AVATAR = require('../../../../Assets/Images/dummy1.png');
 
 interface SIMInfo {
   carrierName: string;
@@ -196,17 +33,16 @@ interface SIMInfo {
 }
 
 interface Props {
-  item: {
-    profilePic?: any;
-    name: string;
-    time?: string;
-    phoneNumber: string;
-  };
+  item: any;
   isOpen: boolean;
   onToggle: () => void;
   onRowPress: () => void;
   onCall: (item: any, sim: number) => void;
+  onMessage: (item: any) => void;
   simInfoList: SIMInfo[];
+  getNameforContact: (item: any) => string;
+  callIcon: any;
+  profileImage: any; // <--- ADDED: To receive resolved profile image
 }
 
 const CallRowAnimated: React.FC<Props> = ({
@@ -215,17 +51,32 @@ const CallRowAnimated: React.FC<Props> = ({
   onToggle,
   onRowPress,
   onCall,
+  onMessage,
   simInfoList,
+  getNameforContact,
+  callIcon,
+  profileImage, // <--- Destructure
 }) => {
   const slideX = useSharedValue(0);
   const iconsOpacity = useSharedValue(0);
   const iconsScale = useSharedValue(0.85);
 
-  const rowShift = item.name.length > 18 ? wp('14%') : wp('8%');
+  const displayName = getNameforContact(item);
+
+  // --- 1. CALCULATE SWIPE DISTANCE DYNAMICALLY ---
+  // Button width (40) + Gap (wp(2%))
+  const BTN_WIDTH = 40;
+  const GAP = wp('2%');
+  
+  // Count buttons: SIM1 + (SIM2?) + Message + Close
+  const buttonCount = simInfoList.length > 1 ? 4 : 3;
+  
+  // Exact width needed to show icons + a little padding (15)
+  const rowShift = (buttonCount * BTN_WIDTH) + ((buttonCount - 1) * GAP) + 15;
 
   useEffect(() => {
     if (isOpen) {
-      slideX.value = withSpring(-rowShift, {damping: 10});
+      slideX.value = withSpring(-rowShift, {damping: 14, stiffness: 120}); // Adjusted physics for shorter swipe
       iconsOpacity.value = withTiming(1, {duration: 200});
       iconsScale.value = withSpring(1);
     } else {
@@ -233,7 +84,7 @@ const CallRowAnimated: React.FC<Props> = ({
       iconsOpacity.value = withTiming(0, {duration: 150});
       iconsScale.value = withTiming(0.85);
     }
-  }, [isOpen]);
+  }, [isOpen, rowShift]);
 
   const rowAnimatedStyle = useAnimatedStyle(() => ({
     transform: [{translateX: slideX.value}],
@@ -244,106 +95,96 @@ const CallRowAnimated: React.FC<Props> = ({
     transform: [{scale: iconsScale.value}],
   }));
 
-  /* =========================================================
-     MESSAGE HANDLER
-  ========================================================= */
-
-  const onMessage = () => {
-    const url = `whatsapp://send?phone=${item.phoneNumber}`;
-    Linking.openURL(url).catch(() => {
-      Linking.openURL(`sms:${item.phoneNumber}`);
-    });
-  };
-
-  /* =========================================================
-     CALL HANDLERS
-  ========================================================= */
-
   const handleCallSim1 = () => {
     onCall(item, 1);
-    onToggle(); // Close the slide
+    onToggle();
   };
 
   const handleCallSim2 = () => {
     onCall(item, 2);
-    onToggle(); // Close the slide
+    onToggle();
   };
 
   const handleMessage = () => {
-    onMessage();
-    onToggle(); // Close the slide
+    onMessage(item);
+    onToggle();
   };
 
-  /* =========================================================
-     RENDER
-  ========================================================= */
+  // --- 2. RESOLVE IMAGE SOURCE ---
+  // Use the passed profileImage if available, otherwise fall back to item.profile (if local), else default
+  const displayImage = profileImage 
+    ? profileImage 
+    : (item.profile ? {uri: item.profile} : DEFAULT_AVATAR);
+
+  const displayTime = item.dateTime || item.time || '';
 
   return (
     <View style={styles.wrapper}>
-      {/* Row tap → expand detail */}
+      {/* --- Row Content (Slides Left) --- */}
       <TouchableOpacity activeOpacity={0.9} onPress={onRowPress}>
         <Animated.View style={[styles.row, rowAnimatedStyle]}>
-          {/* Avatar */}
-          <Image
-            source={
-              typeof item.profilePic === 'object' && item.profilePic?.uri
-                ? item.profilePic
-                : item.profilePic || require('../../../../Assets/Images/photo1.png')
-            }
-            style={styles.profile}
-          />
+          <Image source={displayImage} style={styles.profile} />
 
-          {/* Name + Time */}
           <View style={styles.textContainer}>
             <Text style={styles.name} numberOfLines={1}>
-              {item.name}
+              {displayName}
             </Text>
-            <Text style={styles.time}>{item.time ?? '--:--'}</Text>
+
+            <View style={styles.timeRow}>
+              {callIcon && (
+                <Image
+                  source={callIcon}
+                  style={styles.callTypeIcon}
+                  resizeMode="contain"
+                />
+              )}
+              <Text style={styles.time}>
+                {displayTime ? ` • ${displayTime}` : ''}
+              </Text>
+            </View>
           </View>
         </Animated.View>
       </TouchableOpacity>
 
-      {/* Default Call Button (before slide) */}
+      {/* --- Default Call Button (Visible when closed) --- */}
       {!isOpen && (
         <TouchableOpacity onPress={onToggle} style={styles.callButton}>
           <CallerIcon width={22} height={22} />
         </TouchableOpacity>
       )}
 
-      {/* Slide Action Icons (after click) */}
-      {isOpen && (
-        <Animated.View style={[styles.actions, iconAnimation]}>
-          {/* SIM 1 Button */}
-          <IconBtn onPress={handleCallSim1}>
+      {/* --- Slide Action Icons (Visible when open) --- */}
+      <Animated.View
+        style={[styles.actions, iconAnimation, {zIndex: isOpen ? 1 : -1}]}>
+        
+        {/* SIM 1 */}
+        <IconBtn onPress={handleCallSim1}>
+          <View style={styles.simButtonContent}>
+            <Sim1Icon width={22} height={22} />
+            {simInfoList.length > 1 && <Text style={styles.simBadge}>1</Text>}
+          </View>
+        </IconBtn>
+
+        {/* SIM 2 (Only if dual sim) */}
+        {simInfoList.length > 1 && (
+          <IconBtn onPress={handleCallSim2}>
             <View style={styles.simButtonContent}>
-              <Sim1Icon width={22} height={22} />
-              {simInfoList.length > 1 && (
-                <Text style={styles.simBadge}>1</Text>
-              )}
+              <Sim2Icon width={22} height={22} />
+              <Text style={styles.simBadge}>2</Text>
             </View>
           </IconBtn>
+        )}
 
-          {/* SIM 2 Button (only if dual SIM) */}
-          {simInfoList.length > 1 && (
-            <IconBtn onPress={handleCallSim2}>
-              <View style={styles.simButtonContent}>
-                <Sim2Icon width={22} height={22} />
-                <Text style={styles.simBadge}>2</Text>
-              </View>
-            </IconBtn>
-          )}
+        {/* Message */}
+        <IconBtn onPress={handleMessage}>
+          <SmsIcon width={22} height={22} />
+        </IconBtn>
 
-          {/* Message Button */}
-          <IconBtn onPress={handleMessage}>
-            <SmsIcon width={22} height={22} />
-          </IconBtn>
-
-          {/* Close Button */}
-          <IconBtn red onPress={onToggle}>
-            <CloseIcon width={22} height={22} fill="#fff" />
-          </IconBtn>
-        </Animated.View>
-      )}
+        {/* Close */}
+        <IconBtn red onPress={onToggle}>
+          <CloseIcon width={30} height={30} fill={Colors.hex_fff} />
+        </IconBtn>
+      </Animated.View>
     </View>
   );
 };
@@ -356,67 +197,85 @@ const IconBtn = ({children, red, onPress}: any) => (
   </TouchableOpacity>
 );
 
-export default CallRowAnimated;
+export default React.memo(CallRowAnimated);
 
 const styles = StyleSheet.create({
   wrapper: {
-    marginBottom: 12,
+    marginBottom: 0,
     position: 'relative',
+    backgroundColor: Colors.hex_fff,
+    borderBottomWidth: 0.5,
+    borderBottomColor: Colors.hex_fff,
   },
   row: {
     flexDirection: 'row',
-    backgroundColor: '#fff',
-    padding: 7,
-    borderRadius: 14,
+    backgroundColor: Colors.hex_fff,
+    padding: 12,
     alignItems: 'center',
     width: '100%',
+    zIndex: 2,
   },
   profile: {
     width: wp('12%'),
     height: wp('12%'),
     borderRadius: wp('3%'),
+    backgroundColor: Colors.hex_eee,
   },
   textContainer: {
     marginLeft: wp('3%'),
     maxWidth: wp('55%'),
+    justifyContent: 'center',
   },
   name: {
     fontWeight: '600',
     fontSize: wp('3.9%'),
+    color: Colors.hex_292929,
+    marginBottom: 2,
+  },
+  timeRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  callTypeIcon: {
+    width: 14,
+    height: 14,
+    marginRight: 4,
+    tintColor: Colors.hex_777,
   },
   time: {
     fontSize: wp('3%'),
-    color: '#777',
+    color: Colors.hex_777,
   },
   callButton: {
     position: 'absolute',
     right: wp('3%'),
     top: '50%',
-    transform: [{translateY: -20}],
-    backgroundColor: '#F5F5F5',
+    marginTop: -20,
+    backgroundColor: Colors.f5,
     padding: 10,
     borderRadius: 10,
+    zIndex: 3,
   },
   actions: {
     position: 'absolute',
-    right: wp('3%'),
+    right: wp('2%'),
     top: '50%',
-    transform: [{translateY: -20}],
+    marginTop: -20,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: wp('3%'),
+    gap: wp('2%'),
   },
   actionBtn: {
-    backgroundColor: '#F5F5F5',
-    padding: 8,
+    backgroundColor: Colors.f5,
+    padding: 0,
     borderRadius: 10,
-    minWidth: 40,
-    minHeight: 40,
+    width: 40,
+    height: 40,
     alignItems: 'center',
     justifyContent: 'center',
   },
   redBtn: {
-    backgroundColor: '#F5F5F5',
+    backgroundColor: Colors.f5,
   },
   simButtonContent: {
     position: 'relative',
@@ -427,16 +286,17 @@ const styles = StyleSheet.create({
   },
   simBadge: {
     position: 'absolute',
-    top: -4,
-    right: -6,
-    fontSize: 9,
+    top: -6,
+    right: -8,
+    fontSize: fontSize.font9,
     fontWeight: 'bold',
-    color: '#000',
-    backgroundColor: '#fff',
+    color: Colors.hex_000,
+    backgroundColor: Colors.hex_fff,
     borderRadius: 8,
     width: 14,
     height: 14,
     textAlign: 'center',
     lineHeight: 14,
+    overflow: 'hidden',
   },
 });

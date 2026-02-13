@@ -9,6 +9,7 @@ import Numberverify from "./Numberverify";
 import { updateLoaderStatus } from "../../../Redux/Actions/UserAction";
 import { useDispatch } from "react-redux";
 import { callApi } from "../../../Utils/ApiConfig";
+import Colors from "../../../Theme/Colors";
 
 interface country {
   "name": string,
@@ -178,7 +179,7 @@ const MyContactNumberView = (props: any) => {
               style={[
                 styles.mobileView,
                 {
-                  backgroundColor: "#e2e5e4",
+                  backgroundColor: Colors.hex_e2e5e4,
                 },
               ]}
               onPress={handleAddPhoneNumber} // Call the function to add and focus on the second number

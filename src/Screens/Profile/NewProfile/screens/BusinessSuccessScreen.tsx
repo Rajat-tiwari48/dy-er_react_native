@@ -1,6 +1,8 @@
 import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
+import Colors from "../../../../Theme/Colors";
+import { fontSize, fontType } from "../../../../Theme/Fonts";
 
 const BusinessSuccessScreen = () => {
   const navigation = useNavigation<any>();
@@ -44,57 +46,57 @@ export default BusinessSuccessScreen;
 const styles = StyleSheet.create({
   app: {
     flex: 1,
-    backgroundColor: '#bfbfbf', // light gray background
+    backgroundColor: Colors.hex_bfbfbf, // light gray background
     justifyContent: 'center',
     alignItems: 'center',
   },
   card: {
     width: 350,
-    backgroundColor: '#fff',
+    backgroundColor: Colors.hex_fff,
     borderRadius: 20,
     paddingVertical: 25,
     paddingHorizontal: 20,
-    shadowColor: '#000',
+    shadowColor: Colors.hex_000,
     shadowOffset: { width: 0, height: 3 },
     shadowOpacity: 0.15,
     shadowRadius: 6,
     elevation: 4,
   },
   title: {
-    fontSize: 16,
+    fontSize: fontSize.font16,
     fontWeight: '700',
-    color: '#3D3D3D',
+    color: Colors.hex_3D3D3D,
     textAlign: 'left',
     marginBottom: 12,
   },
   highlight: {
-    fontSize: 14,
-    color: '#3D3D3D',
+    fontSize: fontSize.font14,
+    color: Colors.hex_3D3D3D,
     fontWeight: '500',
-    fontFamily: 'Manrope',
+    fontFamily: fontType.Manrope,
     textAlign: 'left',
     marginBottom: 14,
   },
   text: {
-    fontSize: 14,
-    fontFamily: 'Manrope',
+    fontSize: fontSize.font14,
+    fontFamily: fontType.Manrope,
     fontWeight: '400',
-    color: '#3D3D3D',
+    color: Colors.hex_3D3D3D,
     textAlign: 'left',
     lineHeight: 20,
     marginBottom: 10,
   },
   button: {
-    backgroundColor: '#2B2E1E',
+    backgroundColor: Colors.hex_2B2E1E,
     borderRadius: 16,
     paddingVertical: 14,
     alignItems: 'center',
     marginTop: 10,
   },
   buttonText: {
-    color: '#fff',
-    fontSize: 16,
+    color: Colors.hex_fff,
+    fontSize: fontSize.font16,
     fontWeight: '500',
-    fontFamily: 'Manrope',
+    fontFamily: fontType.Manrope,
   },
 });

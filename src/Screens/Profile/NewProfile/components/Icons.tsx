@@ -5,8 +5,8 @@ import ContactActive from "../../../../Assets/icn/contact.svg";
 import ContactInactive from "../../../../Assets/icn/contact1.svg";
 import HomeActive from "../../../../Assets/icn/home.svg";
 import HomeInactive from "../../../../Assets/icn/home1.svg";
-import HypesActive from "../../../../Assets/icn/hypes.svg";
-import HypesInactive from "../../../../Assets/icn/hypes1.svg";
+import HypesActive from "../../../../Assets/icn/MessageIcon.svg";
+import HypesInactive from "../../../../Assets/icn/MessageIcon.svg";
 import FollowupActive from "../../../../Assets/icn/followup.svg";
 import FollowupInactive from "../../../../Assets/icn/followup1.svg";
 

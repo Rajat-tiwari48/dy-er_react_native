@@ -3,6 +3,8 @@ import {View, FlatList, StyleSheet, Text} from 'react-native';
 import HeaderBack from '../components/HeaderBack';
 import SearchBar from '../components/SearchBar';
 import ServiceCard from './ServiceCard';
+import Colors from "../../../../Theme/Colors";
+import { fontSize } from "../../../../Theme/Fonts";
 
 interface Provider {
   id: number;
@@ -69,7 +71,7 @@ export default ServicesListingScreen;
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: Colors.white,
   },
   searchWrapper: {
     paddingHorizontal: 15,
@@ -79,7 +81,7 @@ const styles = StyleSheet.create({
   noData: {
     textAlign: 'center',
     marginTop: 40,
-    fontSize: 14,
-    color: '#949494',
+    fontSize: fontSize.font14,
+    color: Colors.hex_949494,
   },
 });

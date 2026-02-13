@@ -6,6 +6,7 @@ import {CommonActions} from '@react-navigation/native';
 import {Button, Container} from '../../../../../Component';
 import mainStyle from '../../../../../Theme/Styles';
 import Image from '../../../../../Component/Image';
+import Colors from "../../../../../Theme/Colors";
 
 const CongratsBusScreen = (props: any) => {
   const {navigation} = props;
@@ -60,39 +61,39 @@ export default CongratsBusScreen;
 const styles = StyleSheet.create({
   overlay:{
     flex:1,
-    backgroundColor:"rgba(0,0,0,0.5)",
+    backgroundColor:Colors.rgba_0_0_0_05,
     justifyContent:"center",
     alignItems:"center",
   },
 
   card:{
     width:"85%",
-    backgroundColor:"#fff",
+    backgroundColor:Colors.hex_fff,
     borderRadius:20,
     padding:22,
   },
 
   title:{                 // LEFT aligned now
-    fontSize:22,
+    fontSize: fontSize.font22,
     fontWeight:"700",
-    color:"#3D3D3D",
+    color:Colors.hex_3D3D3D,
     marginBottom:12,
-    fontFamily: "Manrope",   // if linked
+    fontFamily: fontType.Manrope,   // if linked
   },
 
   subtitle:{              // your special line
-    fontSize:14,
-    color:"#3D3D3D",
-    fontFamily:"Manrope",
+    fontSize: fontSize.font14,
+    color:Colors.hex_3D3D3D,
+    fontFamily: fontType.Manrope,
     marginBottom:14,
     lineHeight:20,
     textAlign:"left"
   },
 
   para:{
-    fontSize:14,
-    color:"#666666",
-    fontFamily:"Manrope",
+    fontSize: fontSize.font14,
+    color:Colors.hex_666666,
+    fontFamily: fontType.Manrope,
     lineHeight:20,
     marginBottom:12,
     textAlign:"left"
@@ -100,7 +101,7 @@ const styles = StyleSheet.create({
 
   button:{
     width:"100%",
-    backgroundColor:"#2E2D2B",
+    backgroundColor:Colors.hex_2E2D2B,
     borderRadius:16,
     paddingVertical:12,
     marginTop:10,
@@ -108,11 +109,11 @@ const styles = StyleSheet.create({
   },
 
   btnText:{
-    color:"#fff",
+    color:Colors.hex_fff,
     textAlign:"center",
-    fontSize:15,
+    fontSize: fontSize.font15,
     fontWeight:"600",
-    fontFamily:"Manrope"
+    fontFamily: fontType.Manrope
   }
 });
 

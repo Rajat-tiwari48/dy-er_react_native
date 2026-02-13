@@ -7,6 +7,8 @@ import {
   Animated,
   Platform,
 } from 'react-native';
+import { fontSize } from "../Theme/Fonts";
+import Colors from "../Theme/Colors";
 
 const FloatingPlaceholderInput = ({ placeholder, value, onChangeText }) => {
   const [isFocused, setIsFocused] = useState(false);
@@ -45,7 +47,7 @@ const FloatingPlaceholderInput = ({ placeholder, value, onChangeText }) => {
     }),
     color: animatedValue.interpolate({
       inputRange: [0, 1],
-      outputRange: ['#aaa', '#6200ee'], // Change placeholder color on focus
+      outputRange: [Colors.hex_aaa, Colors.hex_6200ee], // Change placeholder color on focus
     }),
   };
 
@@ -58,7 +60,7 @@ const FloatingPlaceholderInput = ({ placeholder, value, onChangeText }) => {
         onFocus={handleFocus}
         onBlur={handleBlur}
         style={styles.input}
-        selectionColor="#6200ee"
+        selectionColor={Colors.hex_6200ee}
       />
     </View>
   );
@@ -69,7 +71,7 @@ const styles = StyleSheet.create({
     position: 'relative',
     marginVertical: 10,
     borderWidth: 1,
-    borderColor: '#ccc',
+    borderColor: Colors.hex_ccc,
     borderRadius: 5,
     paddingHorizontal: 10,
     height: 50,
@@ -77,8 +79,8 @@ const styles = StyleSheet.create({
   },
   input: {
     height: 40,
-    fontSize: 16,
-    color: '#000',
+    fontSize: fontSize.font16,
+    color: Colors.hex_000,
     paddingTop: Platform.OS === 'android' ? 10 : 0, // Adjust padding for platform
   },
 });

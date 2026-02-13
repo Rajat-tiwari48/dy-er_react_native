@@ -6,6 +6,8 @@ import {
   StyleSheet,
   ViewStyle,
 } from 'react-native';
+import { fontSize, fontType } from "../../../../Theme/Fonts";
+import Colors from "../../../../Theme/Colors";
 
 export interface CreateBusinessProfileProps {
   title: string;
@@ -55,12 +57,12 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    backgroundColor: '#FAFAFA',
+    backgroundColor: Colors.hex_fafafa,
     borderRadius: 24,
     paddingVertical: 14,
     paddingHorizontal: 18,
     borderWidth: 1,
-    borderColor: '#EEE',
+    borderColor: Colors.hex_eee,
   },
   content: {
     flexDirection: 'row',
@@ -74,16 +76,16 @@ const styles = StyleSheet.create({
     marginLeft: 10,
   },
   title: {
-    fontFamily: 'Manrope',
-    fontSize: 14,
-    color: '#3D3D3D',
+    fontFamily: fontType.Manrope,
+    fontSize: fontSize.font14,
+    color: Colors.hex_3D3D3D,
     fontWeight: '600',
   },
   subtitle: {
-    fontFamily: 'Manrope',
-    fontSize: 12,
+    fontFamily: fontType.Manrope,
+    fontSize: fontSize.font12,
     fontWeight: '500',
-    color: '#858585',
+    color: Colors.hex_858585,
     marginTop: 2,
   },
 });

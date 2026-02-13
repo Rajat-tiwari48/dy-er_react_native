@@ -79,6 +79,8 @@ import HomeCity from '../../../../Assets/icn/HomeIcon.svg'
 import LivesIcon from '../../../../Assets/icn/LivesIcon.svg'
 import UPIcon from '../../../../Assets/icn/UpiIcon.svg'
 import { TouchableOpacity } from 'react-native-gesture-handler';
+import Colors from "../../../../Theme/Colors";
+import { fontSize, fontType } from "../../../../Theme/Fonts";
 
 interface city {
   cityName: string;
@@ -1070,16 +1072,16 @@ const ui = StyleSheet.create({
     marginBottom: 30,
   },
   saveButton: {
-    backgroundColor: '#111',
+    backgroundColor: Colors.hex_111,
     borderRadius: 14,
     paddingVertical: 14,
     alignItems: 'center',
   },
   saveText: {
-    color: '#fff',
-    fontSize: 16,
+    color: Colors.hex_fff,
+    fontSize: fontSize.font16,
     fontWeight: '600',
-    fontFamily: 'Manrope',
+    fontFamily: fontType.Manrope,
   },
 });
 export default UserProfileTab;

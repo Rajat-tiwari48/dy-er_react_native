@@ -5,9 +5,9 @@ import {
   ScrollView,
   StyleSheet,
   Pressable,
-  StatusBar,
   Platform,
 } from 'react-native';
+import FocusAwareStatusBar from '../../../../../Component/FocusAwareStatusBar';
 import {
   BottomSheet,
   Container,
@@ -24,6 +24,8 @@ import ImageCropPicker from 'react-native-image-crop-picker';
 import {ServicesData,showMessage} from '../../../../../Utils';
 import Image from '../../../../../Component/Image';
 import { TextInput } from 'react-native-gesture-handler';
+import Colors from "../../../../../Theme/Colors";
+import { fontSize, fontType } from "../../../../../Theme/Fonts";
 interface business {
   name: string;
 }
@@ -158,6 +160,7 @@ const Welcome = (props: any) => {
 
  return (
   <View style={styles.screen}>
+    <FocusAwareStatusBar backgroundColor={Colors.hex_0000007A} barStyle="light-content" />
     <View style={styles.card}>
       
       {/* Header */}
@@ -166,7 +169,7 @@ const Welcome = (props: any) => {
 
       {/* Profile Image */}
       <Pressable 
-        style={[styles.dpBox,{borderColor:checkpro?'red':'#ccc'}]} 
+        style={[styles.dpBox,{borderColor:checkpro?'red':Colors.hex_ccc}]} 
         onPress={openGallery}
       >
         <Image
@@ -243,25 +246,25 @@ const styles = StyleSheet.create({
     flex:1,
     justifyContent:"center",
     alignItems:"center",
-    backgroundColor:"#0000007A"
+    backgroundColor:Colors.hex_0000007A
   },
   card:{
     width:"85%",
-    backgroundColor:"#fff",
+    backgroundColor:Colors.hex_fff,
     borderRadius:20,
     padding:20
   },
   title:{
-    fontSize:20,
+    fontSize: fontSize.font20,
     fontWeight:"700",
     marginBottom:4,
-    color:"#3D3D3D"
+    color:Colors.hex_3D3D3D
 
   },
   subtitle:{
-    fontSize:14,
+    fontSize: fontSize.font14,
     marginBottom:18,
-    color:"#3D3D3D"
+    color:Colors.hex_3D3D3D
 
 
   },
@@ -280,17 +283,17 @@ const styles = StyleSheet.create({
   },
   input:{
     borderRadius:16,
-    backgroundColor:"#ffffff",
+    backgroundColor:Colors.white,
     borderWidth:1,
-    borderColor:"#E0E0E0",
-    color:"#666666"
+    borderColor:Colors.hex_e0e0e0,
+    color:Colors.hex_666666
   },
   pickerText:{
-    fontSize:14,
+    fontSize: fontSize.font14,
     paddingVertical:5,
     paddingHorizontal:5,
-    color:"#666666",
-    fontFamily:"manrope"
+    color:Colors.hex_666666,
+    fontFamily: fontType.manrope
   },
   multiInput:{
     height:48,
@@ -299,11 +302,11 @@ const styles = StyleSheet.create({
     borderRadius:16
   },
   note:{
-    fontSize:10,
-    color:"#666666",
+    fontSize: fontSize.font10,
+    color:Colors.hex_666666,
     // marginTop:1,
     marginBottom:10,
-    fontFamily:"manrope",
+    fontFamily: fontType.manrope,
     fontWeight:"400"
 
   },
@@ -319,11 +322,11 @@ const styles = StyleSheet.create({
   },
   nextBtn:{
     width:"48%",padding:12,
-    backgroundColor:"#2E2D2B",
+    backgroundColor:Colors.hex_2E2D2B,
     borderRadius:10,
     alignItems:"center"
   },
-  cancelTxt:{color:"#2E2D2B",fontSize:16},
-  nextTxt:{color:"#fff",fontSize:16,fontWeight:"500"},
+  cancelTxt:{color:Colors.hex_2E2D2B,fontSize: fontSize.font16},
+  nextTxt:{color:Colors.hex_fff,fontSize: fontSize.font16,fontWeight:"500"},
 })
 

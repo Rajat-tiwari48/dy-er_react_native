@@ -75,7 +75,7 @@ const styles = StyleSheet.create({
   },
   tabTitle: {
     fontSize: fontSize.font12,
-    fontFamily: fontType.NunitoRegular,
+    fontFamily: fontType.manrope,
     paddingTop:'2%'
   }
 })

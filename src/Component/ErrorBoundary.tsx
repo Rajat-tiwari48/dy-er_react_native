@@ -1,5 +1,6 @@
 import React, { ReactNode } from 'react';
 import { View, Text, Button, StyleSheet } from 'react-native';
+import { fontSize } from "../Theme/Fonts";
 
 interface Props {
   children: ReactNode;
@@ -47,7 +48,7 @@ class ErrorBoundary extends React.Component<Props, State> {
 
 const styles = StyleSheet.create({
   container: { flex: 1, justifyContent: 'center', alignItems: 'center', padding: 20 },
-  title: { fontSize: 18, fontWeight: 'bold', marginBottom: 10 },
+  title: { fontSize: fontSize.font18, fontWeight: 'bold', marginBottom: 10 },
 });
 
 export default ErrorBoundary;

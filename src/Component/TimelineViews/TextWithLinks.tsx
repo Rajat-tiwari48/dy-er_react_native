@@ -1,6 +1,7 @@
 import { Alert, Linking, StyleSheet, Text } from "react-native";
 import { View } from "react-native";
 import { colors, fontSize, fontType, matrics } from "../../Theme";
+import Colors from "../../Theme/Colors";
 
 const TextWithLinks = ({ text,ifsender}:any) => {
     // Split text into parts where URLs are made clickable
@@ -32,7 +33,7 @@ const TextWithLinks = ({ text,ifsender}:any) => {
             return (
               <Text
                 key={`${index}-${i}`}
-                style={[styles.link, { color: ifsender ? colors.pureBlack : "#cccccc" }]}
+                style={[styles.link, { color: ifsender ? colors.pureBlack : Colors.hex_cccccc }]}
                 onPress={() => openURL(splitPart.startsWith("www.") ? `https://${splitPart}` : splitPart)}
               >
                 {splitPart}
@@ -40,7 +41,7 @@ const TextWithLinks = ({ text,ifsender}:any) => {
             );
           } else {
             return (
-              <Text key={`${index}-${i}`} style={[styles.text, { color: ifsender ? colors.pureBlack : "#cccccc" }]}>
+              <Text key={`${index}-${i}`} style={[styles.text, { color: ifsender ? colors.pureBlack : Colors.hex_cccccc }]}>
                 {splitPart}
               </Text>
             );

@@ -10,6 +10,7 @@ import Animated, {
 } from 'react-native-reanimated';
 import { PanGestureHandler } from 'react-native-gesture-handler';
 import type { SliderProps } from './slider.types';
+import Colors from "../../Theme/Colors";
 
 const calculateValue = (
   position: number,
@@ -34,8 +35,8 @@ const VerticalSlider: React.FC<SliderProps> = ({
   width = 350,
   height = 30,
   borderRadius = 5,
-  maximumTrackTintColor = '#3F2DA5',
-  minimumTrackTintColor = '#77ADE6',
+  maximumTrackTintColor = Colors.hex_3F2DA5,
+  minimumTrackTintColor = Colors.hex_77ADE6,
   disabled = false,
   onChange = () => {},
   onComplete = () => {},

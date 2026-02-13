@@ -37,6 +37,7 @@ import Geolocation from 'react-native-geolocation-service';
 import {useNavigation} from '@react-navigation/native';
 import CallButton from '../Screens/Profile/UserProfileTabs/CallButton';
 import ReminderModal from './ReminderModal';
+import Colors from "../Theme/Colors";
 
 interface city {
   cityName: string;
@@ -577,7 +578,7 @@ const BusinessProfileTab = (props: any) => {
                     styles.mobileText,
                     {
                       marginHorizontal: '3%',
-                      color: '#35628f',
+                      color: Colors.hex_35628f,
                       marginVertical: '5%',
                       textDecorationLine: 'underline',
                     },

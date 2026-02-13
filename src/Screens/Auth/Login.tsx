@@ -56,35 +56,35 @@ const Login = (props: any) => {
   }
 
   const onNext = () => {
-    // navigation.navigate('Welcome');
-    if (validateInput()) {
-      dispatch(updateLoaderStatus(true))
-      let body = {
-        "firstName": firstName.trim(),
-        "lastName": lastName.trim(),
-        "country": country.name,
-        "dial_code": country.dial_code,
-        "phoneNumber": country.dial_code + mobile,
-      }
+    navigation.navigate('Welcome');
+    // if (validateInput()) {
+    //   dispatch(updateLoaderStatus(true))
+    //   let body = {
+    //     "firstName": firstName.trim(),
+    //     "lastName": lastName.trim(),
+    //     "country": country.name,
+    //     "dial_code": country.dial_code,
+    //     "phoneNumber": country.dial_code + mobile,
+    //   }
 
-      callApi("sendSms", "POST", body)
-        .then((response) => {
-          // console.log("response", JSON.stringify(response))
-          dispatch(updateLoaderStatus(false))
-          
-          if (response.status == "success") {
-            dispatch(updateUserData(body))
-            navigation.navigate('Verify');
-          } else {
-            showMessage("Oops, " + response.message)
-          }
+    //   callApi("sendSms", "POST", body)
+    //     .then((response) => {
+    //       // console.log("response", JSON.stringify(response))
+    //       dispatch(updateLoaderStatus(false))
 
-        })
-        .catch((error) => {
-          showMessage("Oops, " + error)
-          dispatch(updateLoaderStatus(false))
-        })
-    }
+    //       if (response.status == "success") {
+    //         dispatch(updateUserData(body))
+    //         navigation.navigate('Verify');
+    //       } else {
+    //         showMessage("Oops, " + response.message)
+    //       }
+
+    //     })
+    //     .catch((error) => {
+    //       showMessage("Oops, " + error)
+    //       dispatch(updateLoaderStatus(false))
+    //     })
+    // }
   };
 
   const openPicker = () => {
@@ -133,7 +133,7 @@ const Login = (props: any) => {
         openPicker={openPicker}
         mainExtStyle={{ width: matrics.screenWidth * 55 / 100 }}
         inputContainerExt={styles.inputContainerExt}
-        pickerTextExt={styles.pickerTextExt}  />
+        pickerTextExt={styles.pickerTextExt} />
       <InputField
         ref={mobileRef}
         label=""
@@ -143,7 +143,7 @@ const Login = (props: any) => {
         inputExtStyle={styles.inputExt}
         inputContainerExt={styles.inputContainerExt}
         prefixText={country.dial_code}
-        prefixTextExt={{ fontSize: fontSize.font18,colors:colors.pureBlack }}
+        prefixTextExt={{ fontSize: fontSize.font18, colors: colors.pureBlack }}
         keyboardType="numeric"
         returnKeyType="done"
         maxLength={10}
@@ -158,22 +158,22 @@ const Login = (props: any) => {
         </Ripple>
       </View>
       <Text style={styles.verifyText}>
-            By Signing In, I agree to{' '}
-            <Text
-              style={styles.linkText}
-              onPress={() => Linking.openURL('https://telephoneapi.testenvapp.com/term-conditions')}
-            >
-              Terms & Condition
-            </Text>{' '}
-            and{' '}
-            <Text
-              style={styles.linkText}
-              onPress={() => Linking.openURL('https://telephoneapi.testenvapp.com/privacy-policy')}
-            >
-              Privacy Policy{"\n"}
-            </Text>
-          </Text>
-         
+        By Signing In, I agree to{' '}
+        <Text
+          style={styles.linkText}
+          onPress={() => Linking.openURL('https://telephoneapi.testenvapp.com/term-conditions')}
+        >
+          Terms & Condition
+        </Text>{' '}
+        and{' '}
+        <Text
+          style={styles.linkText}
+          onPress={() => Linking.openURL('https://telephoneapi.testenvapp.com/privacy-policy')}
+        >
+          Privacy Policy{"\n"}
+        </Text>
+      </Text>
+
       <BottomSheet
         isOpen={isOpen}
         data={countryCodes}
@@ -203,7 +203,7 @@ const styles = StyleSheet.create({
   inputExt: {
     fontSize: fontSize.font18,
     height: matrics.screenWidth * 11 / 100,
-    fontFamily:fontType.NunitoSemiBold,
+    fontFamily: fontType.NunitoSemiBold,
     paddingTop: 0,
     paddingBottom: 0,
     // backgroundColor: "red"
@@ -218,7 +218,7 @@ const styles = StyleSheet.create({
   pickerTextExt: {
     flex: 1,
     fontSize: fontSize.font18,
-    color:colors.baseBlack,
+    color: colors.baseBlack,
     textAlignVertical: "center",
     height: matrics.screenWidth * 11 / 100,
     marginVertical: 0

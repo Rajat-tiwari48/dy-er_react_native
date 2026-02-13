@@ -9,6 +9,8 @@ import {
   SafeAreaView,
 } from 'react-native';
 import HeaderBack from '../components/HeaderBack';
+import Colors from "../../../../Theme/Colors";
+import { fontSize, fontType } from "../../../../Theme/Fonts";
 
 interface Provider {
   id: number;
@@ -48,7 +50,7 @@ const SelectServiceScreen: React.FC<Props> = ({route, navigation}) => {
             <TouchableOpacity
               style={[
                 styles.card,
-                selected === item.id && {borderColor: '#000'},
+                selected === item.id && {borderColor: Colors.hex_000},
               ]}
               onPress={() => setSelected(item.id)}>
               {/* Custom Radio */}
@@ -109,7 +111,7 @@ export default SelectServiceScreen;
 const styles = StyleSheet.create({
   overlay: {
     flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.55)', // Semi blur background
+    backgroundColor: Colors.rgba_0_0_0_055, // Semi blur background
     justifyContent: 'center',
     alignItems: 'center',
     paddingHorizontal: 20,
@@ -117,40 +119,40 @@ const styles = StyleSheet.create({
 
   box: {
     width: '90%',
-    backgroundColor: '#FFFFFF',
+    backgroundColor: Colors.white,
     borderRadius: 20,
     padding: 20,
     elevation: 10,
   },
 
   title: {
-    fontFamily: 'Manrope',
-    fontSize: 15,
-    color: '#3D3D3D',
+    fontFamily: fontType.Manrope,
+    fontSize: fontSize.font15,
+    color: Colors.hex_3D3D3D,
     marginBottom: 6,
   },
 
   highlight: {
-    fontFamily: 'Manrope',
+    fontFamily: fontType.Manrope,
     fontWeight: '700',
-    color: '#000',
+    color: Colors.hex_000,
   },
 
   subTitle: {
-    fontFamily: 'Manrope',
-    fontSize: 14,
-    color: '#6D6D6D',
+    fontFamily: fontType.Manrope,
+    fontSize: fontSize.font14,
+    color: Colors.hex_6D6D6D,
     marginBottom: 14,
   },
 
   card: {
     flexDirection: 'row',
-    backgroundColor: '#FAFAFA',
+    backgroundColor: Colors.hex_fafafa,
     padding: 12,
     borderRadius: 12,
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: '#E5E5E5',
+    borderColor: Colors.hex_E5E5E5,
     marginBottom: 10,
   },
 
@@ -159,20 +161,20 @@ const styles = StyleSheet.create({
     height: 20,
     borderRadius: 10,
     borderWidth: 2,
-    borderColor: '#B8B8B8',
+    borderColor: Colors.hex_B8B8B8,
     justifyContent: 'center',
     alignItems: 'center',
     marginRight: 12,
   },
 
   radioOuterActive: {
-    borderColor: '#000',
+    borderColor: Colors.hex_000,
   },
 
   radioInner: {
     width: 10,
     height: 10,
-    backgroundColor: '#000',
+    backgroundColor: Colors.hex_000,
     borderRadius: 5,
   },
 
@@ -184,22 +186,22 @@ const styles = StyleSheet.create({
   },
 
   name: {
-    fontFamily: 'Manrope',
+    fontFamily: fontType.Manrope,
     fontWeight: '600',
-    fontSize: 14,
-    color: '#333',
+    fontSize: fontSize.font14,
+    color: Colors.hex_333,
   },
 
   detail: {
-    fontFamily: 'Manrope',
-    fontSize: 12,
-    color: '#7B7B7B',
+    fontFamily: fontType.Manrope,
+    fontSize: fontSize.font12,
+    color: Colors.hex_7B7B7B,
     marginTop: 2,
   },
 
   notFoundBtn: {
     borderWidth: 1,
-    borderColor: '#000',
+    borderColor: Colors.hex_000,
     borderRadius: 12,
     paddingVertical: 12,
     alignItems: 'center',
@@ -207,10 +209,10 @@ const styles = StyleSheet.create({
   },
 
   notFoundText: {
-    fontFamily: 'Manrope',
-    fontSize: 14,
+    fontFamily: fontType.Manrope,
+    fontSize: fontSize.font14,
     fontWeight: '500',
-    color: '#000',
+    color: Colors.hex_000,
   },
 
   footer: {
@@ -220,23 +222,23 @@ const styles = StyleSheet.create({
   },
 
   later: {
-    fontFamily: 'Manrope',
-    fontSize: 14,
-    color: '#6D6D6D',
+    fontFamily: fontType.Manrope,
+    fontSize: fontSize.font14,
+    color: Colors.hex_6D6D6D,
     textDecorationLine: 'underline',
   },
 
   nextBtn: {
-    backgroundColor: '#292929',
+    backgroundColor: Colors.hex_292929,
     paddingVertical: 12,
     paddingHorizontal: 70,
     borderRadius: 16,
   },
 
   nextText: {
-    fontFamily: 'Manrope',
-    color: '#fff',
-    fontSize: 14,
+    fontFamily: fontType.Manrope,
+    color: Colors.hex_fff,
+    fontSize: fontSize.font14,
     fontWeight: '600',
   },
 });

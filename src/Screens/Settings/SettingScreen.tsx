@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   View,
   Text,
@@ -13,24 +13,24 @@ import {
   ScrollView,
   Linking,
 } from 'react-native';
-import {useDispatch, useSelector} from 'react-redux';
-import {CommonActions, useNavigation} from '@react-navigation/native';
-import {colors, fontSize, fontType, Images, matrics} from '../../Theme';
+import { useDispatch, useSelector } from 'react-redux';
+import { CommonActions, useNavigation } from '@react-navigation/native';
+import { colors, fontSize, fontType, Images, matrics } from '../../Theme';
 import Settingheader from './Settingheader';
 import Settingpopup from './Settingpopup';
 import DeleteprofilePopup from './DeleteprofilePopup';
-import {deleteAllRecords} from '../../LocalDB/ContactDB';
-import {GET_CONTACTS} from '../../Redux/Constants';
+import { deleteAllRecords } from '../../LocalDB/ContactDB';
+import { GET_CONTACTS } from '../../Redux/Constants';
 import Settingbutton from './Settingbutton';
 import Image from '../../Component/Image';
 import FeedbackPopup from './FeedbackPopup';
-import {callApi} from '../../Utils/ApiConfig';
+import { callApi } from '../../Utils/ApiConfig';
 import {
   updateSwitchProfile,
   updateUserData,
 } from '../../Redux/Actions/UserAction';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import {showMessage} from '../../Utils';
+import { showMessage } from '../../Utils';
 import {
   setContactsLoaded,
   updateGroupNames,
@@ -41,11 +41,12 @@ import NotificationSounds, {
   stopSampleSound,
 } from 'react-native-notification-sounds';
 import SoundModal from '../../Component/SoundModal';
-import {Gifs, Icons} from '../../Theme/Constants';
+import { Gifs, Icons } from '../../Theme/Constants';
 import BloodGroupVisiblityPopUp from '../../Component/BloodGroupVisiblityPopUp';
 // import ToggleSwitch from 'toggle-switch-react-native';
 import CallHistoryClearAlert from '../../Component/PopUp/CallHistoryClearAlert';
 import LogoutPop from '../../Component/PopUp/LogoutPop';
+import Colors from "../../Theme/Colors";
 
 const SettingScreen = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -54,9 +55,9 @@ const SettingScreen = () => {
   const [feedBack, setfeedBack] = useState(false);
   const navigation: any = useNavigation();
   const dispatch = useDispatch();
-  const {CallLogModule} = NativeModules;
+  const { CallLogModule } = NativeModules;
 
-  const {TokenModule} = NativeModules;
+  const { TokenModule } = NativeModules;
   const [soundsList, setSoundsList] = useState({});
   const userData = useSelector((state: any) => state.user.userData);
   const [callHistoryPopup, setCallHistroyPopup] = useState(false);
@@ -164,8 +165,8 @@ const SettingScreen = () => {
       btn: isActive,
       hasLeftIcon: Icons.add,
     },
-    {id: 1, title: 'Sync Contacts', hasIcon: true, icon: Images.reload},
-    {id: 2, title: 'Manage Groups'},
+    { id: 1, title: 'Sync Contacts', hasIcon: true, icon: Images.reload },
+    { id: 2, title: 'Manage Groups' },
     // {
     //   id: 3,
     //   title: 'Personal Profile Visibility',
@@ -208,17 +209,17 @@ const SettingScreen = () => {
     // },
     // {id: 12, title: 'Import Contacts'},
     // {id: 13, title: 'Export Contacts'},
-    {id: 15, title: 'Clear call History'},
+    { id: 15, title: 'Clear call History' },
 
     // {id: 17, title: 'Rate us on play store'},
-    {id: 18, title: 'Write Feedback', onPress: () => setfeedBack(true)},
-    {id: 20, title: 'Share Dylr', onPress: () => onShare()},
+    { id: 18, title: 'Write Feedback', onPress: () => setfeedBack(true) },
+    { id: 20, title: 'Share Dylr', onPress: () => onShare() },
     {
       id: 16,
       title: 'Delete Profile',
       onPress: () => setIsDeleteProfileOpen(true),
     },
-    {id: 19, title: 'Logout', onPress: () => onLogout()},
+    { id: 19, title: 'Logout', onPress: () => onLogout() },
   ];
   const [secondsPassed, setSecondsPassed] = useState(0);
 
@@ -239,7 +240,7 @@ const SettingScreen = () => {
     setIsSyncing(true); // Start showing the GIF
     // deleteAllRecords();
     dispatch(setContactsLoaded(false));
-    dispatch({type: GET_CONTACTS, data: {type: 'RESET'}});
+    dispatch({ type: GET_CONTACTS, data: { type: 'RESET' } });
     // const timeout = setTimeout(() => {
 
     //   setIsSyncing(false);
@@ -303,7 +304,7 @@ const SettingScreen = () => {
   }, [userData.personalProfileVisibility, userData.bloodGroupVisibility]);
 
   const toggleStatus = (type: any) => {
-    let body = {type: type};
+    let body = { type: type };
     console.log('body : ', body);
 
     callApi('updateSettings', 'POST', body)
@@ -322,7 +323,7 @@ const SettingScreen = () => {
   };
 
   const handleSelectedItem = (item: any) => {
-    let body = {type: 4, status: item.id};
+    let body = { type: 4, status: item.id };
     console.log('body : ', body);
 
     callApi('updateSettings', 'POST', body)
@@ -349,7 +350,7 @@ const SettingScreen = () => {
   };
 
   const handleSelectedItemBlood = (item: any) => {
-    let body = {type: 3, status: item.id};
+    let body = { type: 3, status: item.id };
     console.log('body : ', body);
 
     callApi('updateSettings', 'POST', body)
@@ -408,16 +409,16 @@ const SettingScreen = () => {
         setIsOpen(true);
         break;
       case 9:
-        navigation.navigate('Spamlist', {type: 'spam'});
+        navigation.navigate('Spamlist', { type: 'spam' });
         break;
       case 10:
-        navigation.navigate('Spamlist', {type: 'block'});
+        navigation.navigate('Spamlist', { type: 'block' });
         break;
       case 16:
         setIsDeleteProfileOpen(true);
         break;
       case 15:
-          setCallHistroyPopup(true)
+        setCallHistroyPopup(true)
         break;
       case 11:
         toggleButton5(unsavedcontact);
@@ -433,19 +434,19 @@ const SettingScreen = () => {
         break;
       case 19:
         setLogoutPopup(true)
-     
+
         break;
       case 20:
         onShare();
         break;
-        case 21:
-          Linking.openURL('https://telephoneapi.testenvapp.com/term-conditions')
-          break;
+      case 21:
+        Linking.openURL('https://telephoneapi.testenvapp.com/term-conditions')
+        break;
 
-          case 22:
-            Linking.openURL('https://telephoneapi.testenvapp.com/privacy-policy')
-            break;
-    
+      case 22:
+        Linking.openURL('https://telephoneapi.testenvapp.com/privacy-policy')
+        break;
+
 
       default:
         break;
@@ -470,14 +471,14 @@ const SettingScreen = () => {
     // Alert.alert("delete history")
   }
 
-  const renderItem = ({item, index}: any) => (
+  const renderItem = ({ item, index }: any) => (
     <TouchableOpacity onPress={() => _onPress(item)}>
       <View style={styles.box1}>
         {item.hasLeftIcon && (
           <Image
             source={item.hasLeftIcon} // Use the GIF or static icon
             type="1"
-            style={[styles.nextarrow, {marginRight: '4%'}]}
+            style={[styles.nextarrow, { marginRight: '4%' }]}
             resizeMode="contain"
           />
         )}
@@ -491,10 +492,10 @@ const SettingScreen = () => {
         </View>
         {item.hasToggle && (
           <Switch
-            trackColor={{false: '#a6a5a7', true: '#4abc96'}}
-            thumbColor={item.btn ? '#fff' : '#f4f3f4'}
-            ios_backgroundColor="#3e3e3e"
-            style={{transform: [{scaleX: 1.1}, {scaleY: 1.1}]}}
+            trackColor={{ false: Colors.hex_a6a5a7, true: Colors.hex_4abc96 }}
+            thumbColor={item.btn ? Colors.hex_fff : Colors.hex_f4f3f4}
+            ios_backgroundColor={Colors.hex_3e3e3e}
+            style={{ transform: [{ scaleX: 1.1 }, { scaleY: 1.1 }] }}
             onValueChange={() => _onPress(item)}
             value={defaultDialer}
           />
@@ -529,14 +530,14 @@ const SettingScreen = () => {
       {!['Default Calling App', 'Clear call History', 'Logout'].includes(
         item.title,
       ) && (
-        <View
-          style={{
-            borderBottomWidth: 0.22,
-            marginHorizontal: '5%',
-            borderBottomColor: colors.lightGray,
-          }}
-        />
-      )}
+          <View
+            style={{
+              borderBottomWidth: 0.22,
+              marginHorizontal: '5%',
+              borderBottomColor: colors.lightGray,
+            }}
+          />
+        )}
     </TouchableOpacity>
   );
 
@@ -564,7 +565,7 @@ const SettingScreen = () => {
             navigation.dispatch(
               CommonActions.reset({
                 index: 0,
-                routes: [{name: 'Splash'}],
+                routes: [{ name: 'Splash' }],
               }),
             );
           } else {
@@ -579,7 +580,7 @@ const SettingScreen = () => {
         }
       })
 
-      .catch(error => {});
+      .catch(error => { });
   };
 
   const onLogout = () => {
@@ -587,7 +588,7 @@ const SettingScreen = () => {
     navigation.dispatch(
       CommonActions.reset({
         index: 0,
-        routes: [{name: 'Login'}],
+        routes: [{ name: 'Login' }],
       }),
     );
     AsyncStorage.clear();
@@ -625,7 +626,7 @@ const SettingScreen = () => {
 
   return (
     <>
-      <View style={{height: '100%'}}>
+      <View style={{ height: '100%' }}>
         <Text style={styles.header}>{'Settings'}</Text>
 
         <ScrollView>
@@ -655,7 +656,7 @@ const SettingScreen = () => {
                   icon: Images.reload,
                   hasLeftIcon: Icons.dialer,
                 },
-                {id: 2, title: 'Rename Groups', hasLeftIcon: Icons.rename},
+                { id: 2, title: 'Rename Groups', hasLeftIcon: Icons.rename },
                 {
                   id: 4,
                   title: 'Blood Group Visiblity',
@@ -676,7 +677,7 @@ const SettingScreen = () => {
             />
           </View>
           <Text style={[styles.headerText, {}]}>{'Other Settings'}</Text>
-          <View style={[styles.section,{marginBottom:'15%'} ]}>
+          <View style={[styles.section, { marginBottom: '15%' }]}>
             <FlatList
               data={[
                 {
@@ -720,7 +721,7 @@ const SettingScreen = () => {
               scrollEnabled={false}
               keyExtractor={item => item.id.toString()}
             />
-            
+
           </View>
           {/* <View style={{marginVertical: '12%',marginHorizontal:'10%', width: (matrics.screenWidth * 70) / 100,}}>
           <FlatList
@@ -733,7 +734,7 @@ const SettingScreen = () => {
          
         </View> */}
 
-   
+
         </ScrollView>
       </View>
 
@@ -789,7 +790,7 @@ const SettingScreen = () => {
       <LogoutPop
         visible={logoutPop}
         onClosed={() => setLogoutPopup(false)}
-        onPress={() => {      onLogout();     }}
+        onPress={() => { onLogout(); }}
       />
     </>
   );
@@ -804,7 +805,7 @@ const styles = StyleSheet.create({
     marginVertical: 10,
     marginHorizontal: 10,
     paddingRight: 20,
-    backgroundColor: '#fff',
+    backgroundColor: Colors.hex_fff,
     borderRadius: 10,
     padding: 10,
     borderWidth: 1,
@@ -819,19 +820,19 @@ const styles = StyleSheet.create({
     marginBottom: '10%',
     marginHorizontal: 10,
     borderRadius: 10,
-    backgroundColor: '#333', // Customize background color
+    backgroundColor: Colors.hex_333, // Customize background color
   },
   flashTitle: {
-    fontSize: 16, // Customize font size
+    fontSize: fontSize.font16, // Customize font size
     fontWeight: 'bold', // Customize font weight
     textAlign: 'center', // Center text horizontally
-    color: '#fff', // Customize text color
+    color: Colors.hex_fff, // Customize text color
     flex: 1,
   },
   flashDescription: {
-    fontSize: 14, // Customize font size
+    fontSize: fontSize.font14, // Customize font size
     textAlign: 'center', // Center text horizontally
-    color: '#ddd', // Customize text color
+    color: Colors.hex_ddd, // Customize text color
     flex: 1,
   },
 
@@ -857,7 +858,7 @@ const styles = StyleSheet.create({
     width: (matrics.screenHeight * 3) / 100,
     height: (matrics.screenHeight * 3) / 100,
     resizeMode: 'contain',
-    tintColor: '#999999',
+    tintColor: Colors.hex_999999,
   },
   nextarrow: {
     width: (matrics.screenHeight * 2.5) / 100,
@@ -872,7 +873,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'flex-start',
     borderWidth: 2,
-    borderColor: '#737373',
+    borderColor: Colors.lightBlack,
   },
   activeButton: {
     alignItems: 'flex-end',
@@ -883,7 +884,7 @@ const styles = StyleSheet.create({
     width: (matrics.screenHeight * 1.2) / 100,
     height: (matrics.screenHeight * 1.2) / 100,
     borderRadius: (matrics.screenHeight * 5) / 100,
-    backgroundColor: '#737373',
+    backgroundColor: Colors.lightBlack,
     margin: 2,
   },
 
@@ -896,7 +897,7 @@ const styles = StyleSheet.create({
     paddingLeft: '5%',
     marginBottom: '3%',
   },
-  box2: {alignSelf: 'flex-start', flex: 1},
+  box2: { alignSelf: 'flex-start', flex: 1 },
   textstyle: {
     color: colors.pureBlack,
     fontSize: fontSize.font18,
@@ -910,11 +911,11 @@ const styles = StyleSheet.create({
     paddingTop: '3%',
     paddingBottom: '1%',
   },
-  privacy_policy:{
+  privacy_policy: {
     color: colors.pureBlack,
     fontSize: fontSize.font18,
     fontFamily: fontType.NunitoRegular,
-    textAlign:'center',
+    textAlign: 'center',
     paddingTop: '3%',
     paddingBottom: '1%',
   },
@@ -933,7 +934,7 @@ const styles = StyleSheet.create({
     color: 'black',
     paddingLeft: (matrics.screenHeight * 8) / 100,
     paddingTop: (matrics.screenHeight * 10) / 100,
-    fontSize: 22,
+    fontSize: fontSize.font22,
     fontWeight: 'bold',
     paddingBottom: 5,
   },

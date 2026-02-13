@@ -56,6 +56,7 @@ import PhoneList, { PhoneItem } from './profileComponents/PhoneList';
 import ReminderIcon from '../../../Assets/icn/reminderIcon.svg';
 import CallerIcon from '../../../Assets/icn/caller.svg';
 import { UPDATE_DEFAULT_NUMBER } from '../../../Redux/Constants';
+import Colors from "../../../Theme/Colors";
 // import { TouchableOpacity } from 'react-native-gesture-handler';
 
 interface city {
@@ -797,7 +798,7 @@ const newStyles = StyleSheet.create({
     paddingHorizontal: 16,
   },
   title: {
-    fontSize: 16,
+    fontSize: fontSize.font16,
     fontFamily: fontType.NunitoBold,
     marginBottom: 12,
     color: colors.pureBlack,
@@ -807,7 +808,7 @@ const newStyles = StyleSheet.create({
     alignItems: 'center',
     paddingVertical: 12,
     borderBottomWidth: 1,
-    borderBottomColor: '#EEE',
+    borderBottomColor: Colors.hex_eee,
   },
   // icon: {
   //   marginRight: 12,
@@ -816,23 +817,23 @@ const newStyles = StyleSheet.create({
     flex: 1,
   },
   label: {
-    fontSize: 13,
-    color: '#F5F5F5',
+    fontSize: fontSize.font13,
+    color: Colors.f5,
     fontFamily: fontType.NunitoRegular,
   },
   value: {
-    fontSize: 14,
+    fontSize: fontSize.font14,
     color: colors.pureBlack,
     fontFamily: fontType.NunitoSemiBold,
     marginTop: 2,
   },
   link: {
-    color: '#35628f',
+    color: Colors.hex_35628f,
     textDecorationLine: 'underline',
   },
   copy: {
-    fontSize: 13,
-    color: '#35628f',
+    fontSize: fontSize.font13,
+    color: Colors.hex_35628f,
     fontFamily: fontType.NunitoSemiBold,
   },
   
@@ -851,7 +852,7 @@ const newStyles = StyleSheet.create({
   },
 
   cardDanger: {
-    borderColor: '#FF4D4D',
+    borderColor: Colors.hex_ff4d4d,
   },
   containers: {
     flexDirection: 'row',
@@ -865,8 +866,8 @@ const newStyles = StyleSheet.create({
     height: 54,
     borderRadius: 14,
     borderWidth: 1,
-    borderColor: '#EFEFEF',
-    backgroundColor: '#FFFFFF',
+    borderColor: Colors.grayDark,
+    backgroundColor: Colors.white,
     flexDirection: 'row',
     alignItems: 'center',
     paddingHorizontal: 16,
@@ -875,14 +876,14 @@ const newStyles = StyleSheet.create({
   icon: {
     width: 20,
     height: 20,
-    tintColor: '#2E2E2E',
+    tintColor: Colors.hex_2E2E2E,
     marginRight: 10,
   },
   text: {
-    fontSize: 14,
+    fontSize: fontSize.font14,
     fontWeight: '500',
-    color: '#2E2E2E',
-    fontFamily: 'Manrope',
+    color: Colors.hex_2E2E2E,
+    fontFamily: fontType.Manrope,
     marginLeft: 15,
   },
     containerAbout: {
@@ -892,16 +893,16 @@ const newStyles = StyleSheet.create({
   },
 
   titleAbout: {
-    fontSize: 16,
-    color: '#7A7A7A',
-    fontFamily: 'Manrope',
+    fontSize: fontSize.font16,
+    color: Colors.hex_7A7A7A,
+    fontFamily: fontType.Manrope,
     marginBottom: 4,
   },
 
   valueAbout: {
-    fontSize: 16,
-    color: '#2E2E2E',
-    fontFamily: 'Manrope',
+    fontSize: fontSize.font16,
+    color: Colors.hex_2E2E2E,
+    fontFamily: fontType.Manrope,
     fontWeight: '600',
   },
   

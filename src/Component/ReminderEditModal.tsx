@@ -23,6 +23,7 @@ import InputField from './InputField';
 import { showMessage } from '../Utils';
 import DatePicker from 'react-native-date-picker';
 import moment from 'moment';
+import Colors from "../Theme/Colors";
 
 const ReminderEditModal = (props: any) => {
   const {isOpen, onClosed, onPress,data} = props;
@@ -151,7 +152,7 @@ const stylesSheet = StyleSheet.create({
    
   },
   setButton:{
-    color: "#f8f8f8",
+    color: Colors.hex_f8f8f8,
     fontSize: fontSize.font20,
     fontFamily: fontType.NunitoBold,
     paddingHorizontal: (matrics.screenWidth * 5) / 100,

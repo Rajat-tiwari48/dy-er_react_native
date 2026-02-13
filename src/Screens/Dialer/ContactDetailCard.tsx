@@ -12,6 +12,7 @@ import {
 } from '../../Theme';
 import Image from '../../Component/Image';
 import {processAlternateNumber} from '../../Utils';
+import Colors from "../../Theme/Colors";
 
 const ContactDetailCard = ({
   visible,
@@ -23,16 +24,15 @@ const ContactDetailCard = ({
   setitem,
 }: any) => {
   // console.log("item dd",JSON.stringify(item));
-    
+
   const alternateNumbers = processAlternateNumber(item.alternateNumber);
   // console.log("cardCalling",cardCalling);
-  
+
   useEffect(() => {
     setCallingNumber(item.defaultNumber);
     setitem(item);
   }, [item]);
   const shouldShowInviteButton = !item.userId && item.isAlreadyRegistered === 0;
-
 
   const onShare = async () => {
     try {
@@ -113,7 +113,7 @@ const ContactDetailCard = ({
           <Text style={styles.valueText}>{item.homeCity.cityName}</Text>
         </View>
         }
-        
+
         <TouchableOpacity
           onPress={() => setCallingNumber(item.defaultNumber)}
           style={[
@@ -127,7 +127,6 @@ const ContactDetailCard = ({
           <Text style={styles.phoneText}>{item.defaultNumber}</Text>
         </TouchableOpacity>
 
-      
         {alternateNumbers.length > 1 ? (
           <TouchableOpacity
             onPress={() => setCallingNumber(alternateNumbers[1])}
@@ -153,10 +152,10 @@ const ContactDetailCard = ({
 
 const styles = StyleSheet.create({
   cardContainer: {
-    backgroundColor: '#fff',
+    backgroundColor: Colors.hex_fff,
     borderRadius: 30,
     padding: matrics.screenWidth*8/100,
-    shadowColor: '#000',
+    shadowColor: Colors.hex_000,
     shadowOffset: {width: 0, height: 2},
     shadowOpacity: 0.1,
     shadowRadius: 8,
@@ -172,7 +171,7 @@ const styles = StyleSheet.create({
     marginRight:'5%',
     alignSelf:'center'
   },
-  
+
   saveTitle: {
     fontSize: fontSize.font14,
       color: colors.white,
@@ -252,7 +251,7 @@ const styles = StyleSheet.create({
     height: 10,
     width: 10,
     borderRadius: 10,
-   
+
   },
   radioButtonContainernon: {
     height: (matrics.screenWidth * 4) / 100,

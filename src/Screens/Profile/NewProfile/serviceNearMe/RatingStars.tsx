@@ -1,6 +1,7 @@
 import React from 'react';
 import {View, TouchableOpacity, StyleSheet, Animated} from 'react-native';
 import Icon from 'react-native-vector-icons/FontAwesome';
+import Colors from "../../../../Theme/Colors";
 
 interface RatingProps {
   rating: number;
@@ -40,7 +41,7 @@ const RatingStars: React.FC<RatingProps> = ({rating, setRating, size = 30}) => {
             <Icon
               name={star <= rating ? 'star' : 'star-o'}
               size={size}
-              color={star <= rating ? '#FFC107' : '#C7C7C7'}
+              color={star <= rating ? Colors.hex_FFC107 : Colors.hex_C7C7C7}
             />
           </Animated.View>
         </TouchableOpacity>

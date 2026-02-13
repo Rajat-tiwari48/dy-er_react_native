@@ -23,6 +23,7 @@ import {  UPDATE_AVAILABLITY_STATUS, UPDATE_AVAILABLITY_STATUS_LIVE } from '../R
 import socket from '../Utils/socket';
 import moment from 'moment';
 import { getContactsShort } from '../Redux/Actions/DeviceDataAction';
+import Colors from "../Theme/Colors";
 const { ContactsModule } = NativeModules;
 
 const SavedContactList = React.memo((props: any) => {
@@ -382,7 +383,7 @@ const styles = StyleSheet.create({
     borderRadius: (matrics.screenWidth * 6) / 100,
     textAlign: 'center',
     textAlignVertical: 'center',
-    backgroundColor: '#8CA06E',
+    backgroundColor: Colors.hex_8CA06E,
   },
   profileTextWithStatus: {
     color: colors.white,
@@ -393,7 +394,7 @@ const styles = StyleSheet.create({
     borderRadius: (matrics.screenWidth * 6) / 100,
     textAlign: 'center',
     textAlignVertical: 'center',
-    backgroundColor: '#8CA06E',
+    backgroundColor: Colors.hex_8CA06E,
   },
   itemContainer: {
     width: '90%',

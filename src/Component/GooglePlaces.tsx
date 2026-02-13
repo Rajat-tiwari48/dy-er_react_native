@@ -4,6 +4,7 @@ import {colors, fontSize, fontType, matrics} from '../Theme';
 import {GooglePlacesAutocomplete} from 'react-native-google-places-autocomplete';
 import styles from './Styles';
 import PopupContainer from './PopupContainer';
+import Colors from "../Theme/Colors";
 
 const GooglePlaces = (props: any) => {
   const {
@@ -77,7 +78,7 @@ const GooglePlaces = (props: any) => {
                 color: colors.baseBlack,
               },
               predefinedPlacesDescription: {
-                color: '#1faadb',
+                color: Colors.hex_1faadb,
               },
             }}
             nearbyPlacesAPI="GooglePlacesSearch" // Which API to use: GoogleReverseGeocoding or GooglePlacesSearch

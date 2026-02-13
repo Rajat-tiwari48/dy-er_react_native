@@ -11,6 +11,8 @@ import { Picker } from '@react-native-picker/picker';
 import { useForm, Controller } from 'react-hook-form';
 import { useNavigation } from '@react-navigation/native';
 import LocationIcon from '../../../../Assets/icn/LocationIcon.svg';
+import Colors from "../../../../Theme/Colors";
+import { fontSize, fontType } from "../../../../Theme/Fonts";
 
 const CreateBusinessStep2 = () => {
   const navigation = useNavigation<any>();
@@ -77,7 +79,7 @@ const CreateBusinessStep2 = () => {
             render={({ field: { value, onChange } }) => (
               <TextInput
                 placeholder="Type your office address"
-                placeholderTextColor="#999"
+                placeholderTextColor={Colors.hex_999}
                 style={styles.input}
                 value={value}
                 onChangeText={onChange}
@@ -97,7 +99,7 @@ const CreateBusinessStep2 = () => {
                 <View style={styles.dropdownBox}>
                   <Picker
                     selectedValue={value}
-                    dropdownIconColor="#111"
+                    dropdownIconColor={Colors.hex_111}
                     style={styles.picker}
                     onValueChange={(value) => {
                       setSelectedCode(value);
@@ -123,7 +125,7 @@ const CreateBusinessStep2 = () => {
                 <TextInput
                   style={styles.numberInput}
                   placeholder="0 0 0 0 0 0 0 0 0 0"
-                  placeholderTextColor="#999"
+                  placeholderTextColor={Colors.hex_999}
                   keyboardType="phone-pad"
                   value={value}
                   onChangeText={onChange}
@@ -150,17 +152,17 @@ export default CreateBusinessStep2;
 const styles = StyleSheet.create({
   app: {
     flex: 1,
-    backgroundColor: '#bfbfbf',
+    backgroundColor: Colors.hex_bfbfbf,
     justifyContent: 'center',
     alignItems: 'center',
   },
   card: {
     width: '90%',
-    backgroundColor: '#fff',
+    backgroundColor: Colors.hex_fff,
     borderRadius: 20,
     paddingVertical: 20,
     paddingHorizontal: 10,
-    shadowColor: '#000',
+    shadowColor: Colors.hex_000,
     shadowOffset: { width: 0, height: 3 },
     shadowOpacity: 0.2,
     shadowRadius: 6,
@@ -173,34 +175,34 @@ const styles = StyleSheet.create({
     marginBottom: 20,
   },
   welcomeText: {
-    fontFamily: 'Manrope',
-    fontSize: 16,
+    fontFamily: fontType.Manrope,
+    fontSize: fontSize.font16,
     fontWeight: '700',
-    color: '#3D3D3D',
+    color: Colors.hex_3D3D3D,
   },
   subText: {
-    fontSize: 14,
+    fontSize: fontSize.font14,
     fontWeight: '500',
-    fontFamily: 'Manrope',
-    color: '#3D3D3D',
+    fontFamily: fontType.Manrope,
+    color: Colors.hex_3D3D3D,
     marginTop: 1,
   },
   inputLabel: {
-    fontSize: 14,
-    color: '#3D3D3D',
+    fontSize: fontSize.font14,
+    color: Colors.hex_3D3D3D,
     marginBottom: 8,
     marginHorizontal: 16,
     fontWeight: '400',
-    fontFamily: 'Manrope',
+    fontFamily: fontType.Manrope,
   },
   input: {
     borderWidth: 1,
-    borderColor: '#ddd',
+    borderColor: Colors.hex_ddd,
     borderRadius: 16,
     padding: 12,
-    fontSize: 14,
-    color: '#333',
-    fontFamily: 'Manrope',
+    fontSize: fontSize.font14,
+    color: Colors.hex_333,
+    fontFamily: fontType.Manrope,
     marginHorizontal: 16,
     marginBottom: 14,
   },
@@ -209,20 +211,20 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: '#ddd',
+    borderColor: Colors.hex_ddd,
     borderRadius: 16,
     padding: 12,
     marginHorizontal: 16,
     marginBottom: 14,
   },
   placeholderText: {
-    color: '#999',
-    fontSize: 14,
+    color: Colors.hex_999,
+    fontSize: fontSize.font14,
   },
   locationText: {
-    color: '#111',
-    fontSize: 14,
-    fontFamily: 'Manrope',
+    color: Colors.hex_111,
+    fontSize: fontSize.font14,
+    fontFamily: fontType.Manrope,
   },
   phoneContainer: {
     flexDirection: 'row',
@@ -233,44 +235,44 @@ const styles = StyleSheet.create({
   },
 dropdownBox: {
   borderWidth: 1,
-  borderColor: '#ddd',
+  borderColor: Colors.hex_ddd,
   borderRadius: 16,
   width: 110, // ⬅️ increased
   height: 50,
   justifyContent: 'center',
-  backgroundColor: '#f9f9f9',
+  backgroundColor: Colors.hex_f9f9f9,
 },
 
   picker: {
     height: 50,
     width: '100%',
-    color: '#3D3D3D',
-    fontFamily: 'Manrope',
-    fontSize: 15,
+    color: Colors.hex_3D3D3D,
+    fontFamily: fontType.Manrope,
+    fontSize: fontSize.font15,
     fontWeight: '500',
     textAlign: 'center',
   },
   numberInput: {
     flex: 1,
     borderWidth: 1,
-    borderColor: '#ddd',
+    borderColor: Colors.hex_ddd,
     borderRadius: 16,
     height: 50,
     paddingHorizontal: 12,
-    fontSize: 14,
-    color: '#333',
-    fontFamily: 'Manrope',
+    fontSize: fontSize.font14,
+    color: Colors.hex_333,
+    fontFamily: fontType.Manrope,
   },
   submitButton: {
-    backgroundColor: '#111',
+    backgroundColor: Colors.hex_111,
     marginHorizontal: 16,
     borderRadius: 12,
     paddingVertical: 16,
     alignItems: 'center',
   },
   submitText: {
-    color: '#fff',
-    fontSize: 15,
+    color: Colors.hex_fff,
+    fontSize: fontSize.font15,
     fontWeight: '500',
   },
 });

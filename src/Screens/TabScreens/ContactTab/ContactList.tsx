@@ -19,6 +19,7 @@ import { colors, fontSize, fontType, matrics, url } from '../../../Theme';
 import ContactItem from '../../../Component/SavedContactListItem';
 import { CustomButton } from '../../../Component';
 import mainStyle from '../../../Theme/Styles';
+import Colors from "../../../Theme/Colors";
 
 const ContactList = React.memo((props: any) => {
   const navigation: any = useNavigation();
@@ -328,12 +329,12 @@ const styles = StyleSheet.create({
   myStatusText: {
     color: colors.lightBlack,
     fontSize: fontSize.font12,
-    fontFamily: fontType.NunitoBold,
+    fontFamily: fontType.manrope_bold,
   },
   contactName: {
     color: colors.pureBlack,
     fontSize: fontSize.font18,
-    fontFamily: fontType.NunitoBold,
+    fontFamily: fontType.manrope_bold,
   },
   profileImageView: {
     height: (matrics.screenWidth * 12) / 100,
@@ -360,24 +361,24 @@ const styles = StyleSheet.create({
   profileText: {
     color: colors.white,
     fontSize: fontSize.font14,
-    fontFamily: fontType.NunitoBold,
+    fontFamily: fontType.manrope_bold,
     height: (matrics.screenWidth * 12) / 100,
     width: (matrics.screenWidth * 12) / 100,
     borderRadius: (matrics.screenWidth * 6) / 100,
     textAlign: 'center',
     textAlignVertical: 'center',
-    backgroundColor: '#8CA06E',
+    backgroundColor: Colors.hex_8CA06E,
   },
   profileTextWithStatus: {
     color: colors.white,
     fontSize: fontSize.font14,
-    fontFamily: fontType.NunitoBold,
+    fontFamily: fontType.manrope_bold,
     height: (matrics.screenWidth * 10) / 100,
     width: (matrics.screenWidth * 10) / 100,
     borderRadius: (matrics.screenWidth * 6) / 100,
     textAlign: 'center',
     textAlignVertical: 'center',
-    backgroundColor: '#8CA06E',
+    backgroundColor: Colors.hex_8CA06E,
   },
   itemContainer: {
     width: '90%',

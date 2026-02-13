@@ -18,6 +18,7 @@ import LivesIcon from '../../../../Assets/icn/LivesIcon.svg';
 import UPIcon from '../../../../Assets/icn/UpiIcon.svg';
 import BusinessBagIcon from '../../../../Assets/icn/BusinessbagIcon.svg';
 import SwitchBusinessProfileIcon from '../../../../Assets/icn/SwitchBusinessProfileIcon.svg';
+import Colors from "../../../../Theme/Colors";
 
 const AVATAR_SOURCE = require('../../../../Assets/Images/photo1.png');
 
@@ -116,7 +117,7 @@ const MyProfileScreenwithBusiness: React.FC = () => {
 
   return (
     <View style={styles.container}>
-      <HeaderBack title="My Profile" backgroundColor='#f5f5f5' />
+      <HeaderBack title="My Profile" backgroundColor={Colors.f5} />
 
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollContent}>
         {/* ✅ Profile Header */}
@@ -171,7 +172,7 @@ export default MyProfileScreenwithBusiness;
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#fff',
+    backgroundColor: Colors.hex_fff,
   },
   scrollContent: {
     paddingBottom: 40,

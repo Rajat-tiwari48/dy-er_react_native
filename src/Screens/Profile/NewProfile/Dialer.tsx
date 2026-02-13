@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+import Colors from "../../../Theme/Colors";
+import { fontSize } from "../../../Theme/Fonts";
 
 const DialerScreen = () => {
   const [number, setNumber] = useState('');
@@ -40,24 +42,24 @@ const DialerScreen = () => {
 
 const styles = StyleSheet.create({
   container: { flex: 1, justifyContent: 'center', alignItems: 'center' },
-  numberText: { fontSize: 36, marginBottom: 30 },
+  numberText: { fontSize: fontSize.font36, marginBottom: 30 },
   dialerGrid: { flexDirection: 'row', flexWrap: 'wrap', width: 250, justifyContent: 'center' },
   button: {
     width: 70,
     height: 70,
     margin: 5,
     borderRadius: 35,
-    backgroundColor: '#e0e0e0',
+    backgroundColor: Colors.hex_e0e0e0,
     justifyContent: 'center',
     alignItems: 'center',
   },
-  buttonText: { fontSize: 24 },
+  buttonText: { fontSize: fontSize.font24 },
   backspaceButton: {
     marginTop: 20,
     width: 70,
     height: 70,
     borderRadius: 35,
-    backgroundColor: '#ff4d4d',
+    backgroundColor: Colors.hex_ff4d4d,
     justifyContent: 'center',
     alignItems: 'center',
   },

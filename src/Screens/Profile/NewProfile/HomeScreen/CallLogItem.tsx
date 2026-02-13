@@ -10,6 +10,8 @@ import Animated, {
 import { Icons, colors, fontType } from '../../../../Theme';
 import SmsIcon from '../../../../Assets/icn/message.svg';
 import CloseIcon from '../../../../Assets/icn/close.svg';
+import Colors from "../../../../Theme/Colors";
+import { fontSize } from "../../../../Theme/Fonts";
 
 const ACTION_BTN_WIDTH = 46;
 
@@ -152,48 +154,48 @@ const styles = StyleSheet.create({
     width: 46,
     height: 46,
     borderRadius: 16,
-    backgroundColor: '#F0F0F0',
+    backgroundColor: Colors.hex_f0f0f0,
     marginRight: 12,
   },
   infoWrapper: { flex: 1, justifyContent: 'center' },
-  nameText: { fontSize: 16, fontFamily: fontType.NunitoBold, color: '#111', marginBottom: 4 },
-  timeText: { fontSize: 12, fontFamily: fontType.NunitoRegular, color: '#888' },
+  nameText: { fontSize: fontSize.font16, fontFamily: fontType.NunitoBold, color: Colors.hex_111, marginBottom: 4 },
+  timeText: { fontSize: fontSize.font12, fontFamily: fontType.NunitoRegular, color: Colors.hex_888 },
   statusRow: { flexDirection: 'row', alignItems: 'center' },
-  smallIcon: { width: 12, height: 12, tintColor: '#888', marginRight: 4 },
+  smallIcon: { width: 12, height: 12, tintColor: Colors.hex_888, marginRight: 4 },
 
   // Buttons
   toggleBtn: {
     width: 46,
     height: 46,
-    backgroundColor: '#F7F8FA',
+    backgroundColor: Colors.hex_F7F8FA,
     borderRadius: 14,
     alignItems: 'center',
     justifyContent: 'center',
     marginRight: 15,
   },
-  toggleIcon: { width: 22, height: 22, tintColor: '#111' },
+  toggleIcon: { width: 22, height: 22, tintColor: Colors.hex_111 },
 
   // Action Buttons (Hidden)
   actionBtn: {
     width: 40,
     height: 40,
-    backgroundColor: '#F7F8FA',
+    backgroundColor: Colors.hex_F7F8FA,
     borderRadius: 12,
     alignItems: 'center',
     justifyContent: 'center',
     marginLeft: 6,
   },
   closeBtn: {
-      backgroundColor: '#FFF',
+      backgroundColor: Colors.hex_fff,
       borderWidth: 1,
-      borderColor: '#EEE'
+      borderColor: Colors.hex_eee
   },
   actionIcon: { width: 20, height: 20, tintColor: colors.baseBlack },
   simBadge: {
     position: 'absolute',
     top: 4,
     right: 4,
-    fontSize: 8,
+    fontSize: fontSize.font8,
     fontWeight: 'bold',
   },
 });

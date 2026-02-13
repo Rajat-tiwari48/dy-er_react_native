@@ -3,6 +3,8 @@ import {View, Text, Image, TouchableOpacity, StyleSheet} from 'react-native';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 import {useNavigation} from '@react-navigation/native';
 import {SERVICE_PROVIDERS} from '../data/serviceProviders';
+import Colors from "../../../../Theme/Colors";
+import { fontSize, fontType } from "../../../../Theme/Fonts";
 
 interface Props {
   item: {
@@ -34,7 +36,12 @@ const ServiceCard: React.FC<Props> = ({item}) => {
       activeOpacity={0.8}
       style={styles.card}>
       {/* Image */}
-      <Image source={{uri: item.image}} style={styles.icon} />
+      <Image
+        source={
+          typeof item.image === 'string' ? {uri: item.image} : item.image
+        }
+        style={styles.icon}
+      />
 
       {/* Content */}
       <View style={styles.content}>
@@ -44,7 +51,7 @@ const ServiceCard: React.FC<Props> = ({item}) => {
           {/* ⭐ Rating pill */}
           <View style={styles.ratingBadge}>
             <Text style={styles.ratingValue}>{item.rating.toFixed(1)}</Text>
-            <Icon name="star" size={12} color="#fff" style={{marginLeft: 3}} />
+            <Icon name="star" size={12} color={Colors.hex_fff} style={{marginLeft: 3}} />
           </View>
 
           <Text style={styles.reviewCount}>({item.reviews})</Text>
@@ -66,7 +73,7 @@ export default ServiceCard;
 
 const styles = StyleSheet.create({
   card: {
-    backgroundColor: '#FAFAFA',
+    backgroundColor: Colors.hex_fafafa,
     padding: 14, // Original padding
     borderRadius: 10,
     flexDirection: 'row',
@@ -74,7 +81,7 @@ const styles = StyleSheet.create({
     marginHorizontal: 15,
     marginBottom: 12,
     borderWidth: 1,
-    borderColor: '#EFEFEF',
+    borderColor: Colors.grayDark,
   },
 
   icon: {
@@ -94,16 +101,16 @@ const styles = StyleSheet.create({
   },
 
   title: {
-    fontFamily: 'Manrope',
+    fontFamily: fontType.Manrope,
     fontWeight: '700',
-    fontSize: 15,
+    fontSize: fontSize.font15,
     flex: 1,
-    color: '#3D3D3D',
+    color: Colors.hex_3D3D3D,
   },
 
   ratingBadge: {
     flexDirection: 'row',
-    backgroundColor: '#3D3D3D',
+    backgroundColor: Colors.hex_3D3D3D,
     paddingHorizontal: 8,
     paddingVertical: 3,
     borderRadius: 12,
@@ -113,30 +120,30 @@ const styles = StyleSheet.create({
   },
 
   ratingValue: {
-    color: '#fff',
-    fontFamily: 'Manrope',
-    fontSize: 11,
+    color: Colors.hex_fff,
+    fontFamily: fontType.Manrope,
+    fontSize: fontSize.font11,
     fontWeight: '700',
   },
 
   reviewCount: {
-    fontFamily: 'Manrope',
-    fontSize: 11,
-    color: '#3D3D3D',
+    fontFamily: fontType.Manrope,
+    fontSize: fontSize.font11,
+    color: Colors.hex_3D3D3D,
     marginLeft: 6,
   },
 
   sub: {
-    fontFamily: 'Manrope',
-    fontSize: 12,
-    color: '#292929',
+    fontFamily: fontType.Manrope,
+    fontSize: fontSize.font12,
+    color: Colors.hex_292929,
     marginTop: 4,
   },
 
   desc: {
-    fontFamily: 'Manrope',
-    fontSize: 12,
-    color: '#292929',
+    fontFamily: fontType.Manrope,
+    fontSize: fontSize.font12,
+    color: Colors.hex_292929,
     marginTop: 2,
   },
 });

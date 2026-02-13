@@ -119,29 +119,29 @@
 // const styles = StyleSheet.create({
 //   container: {marginBottom: hp('2%')},
 //   sectionTitle: {
-//     fontFamily: 'Manrope',
+//     fontFamily: fontType.Manrope,
 //     fontWeight: '600',
 //     fontSize: wp('4.2%'),
 //     marginBottom: hp('1%'),
-//     color: '#292929',
+//     color: Colors.hex_292929,
 //   },
 //   filterContainer: {marginBottom: hp('1.5%')},
 //   filterButton: {
-//     backgroundColor: '#f5f5f5',
+//     backgroundColor: Colors.f5,
 //     borderRadius: wp('6%'),
 //     paddingVertical: hp('0.9%'),
 //     width: wp('27%'),
 //     alignItems: 'center',
 //     marginRight: wp('2%'),
 //   },
-//   activeFilterButton: {backgroundColor: '#000'},
-//   filterText: {fontSize: wp('3.3%'), color: '#4E4E4E'},
-//   activeFilterText: {color: '#fff'},
+//   activeFilterButton: {backgroundColor: Colors.hex_000},
+//   filterText: {fontSize: wp('3.3%'), color: Colors.hex_4E4E4E},
+//   activeFilterText: {color: Colors.hex_fff},
 //   sectionDay: {
-//     fontFamily: 'Manrope',
+//     fontFamily: fontType.Manrope,
 //     fontWeight: '500',
 //     fontSize: wp('3.2%'),
-//     color: '#4A4A4A',
+//     color: Colors.hex_4A4A4A,
 //     marginBottom: hp('0.5%'),
 //   },
 // });
@@ -517,7 +517,7 @@
 //         rightOpenValue={75} // Set the swipe distance when swiped to the right
 //       >
 //         <View style={{backgroundColor: 'white', padding: 20}}>
-//           <Text style={{color: '#000'}}>{'demo'}</Text>
+//           <Text style={{color: Colors.hex_000}}>{'demo'}</Text>
 //         </View>
 //         <View
 //           style={{backgroundColor: 'red', flex: 1, justifyContent: 'center'}}>
@@ -1065,7 +1065,7 @@
 //     fontSize: fontSize.font16,
 //   },
 //   leftView: {
-//     backgroundColor: 'rgba(0, 119, 12, 0.3)', // Set background color with opacity
+//     backgroundColor: Colors.rgba_0_119_12_03, // Set background color with opacity
 //     flex: 1,
 //     justifyContent: 'center', // Centers content vertically
 //     alignItems: 'flex-end', // Aligns content to the right
@@ -1171,7 +1171,7 @@
 //     justifyContent: 'center',
 //     flex: 1,
 //     marginHorizontal: '3%',
-//     backgroundColor: '#1f1f1f',
+//     backgroundColor: Colors.hex_1f1f1f,
 //     borderRadius: 20,
 //     paddingVertical: '2%',
 //     paddingBottom: '3%',
@@ -1223,7 +1223,7 @@
 //     backgroundColor: 'red',
 //   },
 //   cardTitle: {
-//     color: '#fff',
+//     color: Colors.hex_fff,
 //     fontSize: fontSize.font14,
 //     fontFamily: fontType.Proxima_reg,
 //     marginBottom: 8,
@@ -1244,7 +1244,7 @@
 //   },
 //   inputContainer: {
 //     flexDirection: 'row',
-//     backgroundColor: '#fff',
+//     backgroundColor: Colors.hex_fff,
 //     paddingHorizontal: '20%',
 //     paddingLeft: '5%',
 //     fontFamily: fontType.Proxima_reg,
@@ -1260,7 +1260,7 @@
 //   },
 //   input: {
 //     flexDirection: 'row',
-//     backgroundColor: '#fff',
+//     backgroundColor: Colors.hex_fff,
 //     fontFamily: fontType.Proxima_reg,
 //     fontSize: fontSize.font12,
 //     textAlignVertical: 'center',
@@ -1268,18 +1268,18 @@
 //     height: (matrics.screenWidth * 4) / 100,
 //   },
 //   followUpText: {
-//     color: '#ccc',
-//     fontSize: 14,
+//     color: Colors.hex_ccc,
+//     fontSize: fontSize.font14,
 //   },
 //   time2: {
-//     color: '#fff',
-//     fontSize: 12,
+//     color: Colors.hex_fff,
+//     fontSize: fontSize.font12,
 //     fontWeight: 'bold',
 //     marginTop: 4,
 //   },
 //   date: {
-//     color: '#ccc',
-//     fontSize: 14,
+//     color: Colors.hex_ccc,
+//     fontSize: fontSize.font14,
 //     marginTop: 4,
 //   },
 // });
@@ -1295,7 +1295,7 @@
 //     marginLeft: '10%',
 //   },
 //   followUpText: {
-//     color: '#ccc',
+//     color: Colors.hex_ccc,
 //     fontFamily: fontType.NunitoRegular,
 //     fontSize: fontSize.font12,
 //   },
@@ -1303,14 +1303,14 @@
 //     alignItems: 'flex-end',
 //   },
 //   time2: {
-//     color: '#fff',
+//     color: Colors.hex_fff,
 //     marginLeft: '23%',
 //     fontFamily: fontType.NunitoRegular,
 //     fontSize: fontSize.font12,
 //     textAlignVertical: 'center',
 //   },
 //   date: {
-//     color: '#fff',
+//     color: Colors.hex_fff,
 //     fontFamily: fontType.NunitoRegular,
 //     fontSize: fontSize.font12,
 
@@ -1957,7 +1957,7 @@
 //     screenContainer: {flex: 1, backgroundColor: colors.white},
 //     topHeader: {paddingTop: 10, backgroundColor: colors.white},
 //     topTitle: {
-//       fontSize: 22,
+//       fontSize: fontSize.font22,
 //       fontFamily: fontType.NunitoBold,
 //       color: colors.baseBlack,
 //     },
@@ -1968,15 +1968,15 @@
 //       borderRadius: 20,
 //       marginRight: 10,
 //     },
-//     tabActive: {backgroundColor: '#1A1A1A'},
-//     tabInactive: {backgroundColor: '#F5F5F5'},
-//     tabText: {fontSize: 13, fontFamily: fontType.NunitoSemiBold},
+//     tabActive: {backgroundColor: Colors.hex_1A1A1A},
+//     tabInactive: {backgroundColor: Colors.f5},
+//     tabText: {fontSize: fontSize.font13, fontFamily: fontType.NunitoSemiBold},
 //     tabTextActive: {color: colors.white},
-//     tabTextInactive: {color: '#666'},
+//     tabTextInactive: {color: Colors.hex_666},
 //     headerContainer: {paddingVertical: 8, backgroundColor: colors.white},
 //     headerText: {
-//       fontSize: 14,
-//       color: '#666',
+//       fontSize: fontSize.font14,
+//       color: Colors.hex_666,
 //       fontFamily: fontType.NunitoRegular,
 //     },
 
@@ -1985,18 +1985,18 @@
 //       width: 40,
 //       height: 40,
 //       borderRadius: 12,
-//       backgroundColor: '#F7F8FA',
+//       backgroundColor: Colors.hex_F7F8FA,
 //       alignItems: 'center',
 //       justifyContent: 'center',
 //       marginHorizontal: 3,
 //     },
-//     closeBtn: {borderWidth: 1, borderColor: '#EEE'},
+//     closeBtn: {borderWidth: 1, borderColor: Colors.hex_eee},
 //     actionIcon: {width: 20, height: 20},
 //     simBadgeText: {
 //       position: 'absolute',
 //       top: 5,
 //       right: 8,
-//       fontSize: 9,
+//       fontSize: fontSize.font9,
 //       fontWeight: 'bold',
 //       color: colors.baseBlack,
 //     },
@@ -2015,30 +2015,30 @@
 //       width: 48,
 //       height: 48,
 //       borderRadius: 16,
-//       backgroundColor: '#EEE',
+//       backgroundColor: Colors.hex_eee,
 //     },
 //     // Flex: 1 is crucial here. 
 //     // It tells the Name/Info to take available space.
 //     // If we add paddingRight (shrink), this Flex view will compress automatically.
 //     infoWrapper: {flex: 1, justifyContent: 'center'},
 //     nameText: {
-//       fontSize: 16,
-//       color: '#111',
+//       fontSize: fontSize.font16,
+//       color: Colors.hex_111,
 //       fontFamily: fontType.NunitoBold,
 //       marginBottom: 4,
 //     },
 //     statusRow: {flexDirection: 'row', alignItems: 'center'},
-//     statusIcon: {width: 12, height: 12, marginRight: 5, tintColor: '#888'},
-//     timeText: {fontSize: 13, color: '#888', fontFamily: fontType.NunitoRegular},
+//     statusIcon: {width: 12, height: 12, marginRight: 5, tintColor: Colors.hex_888},
+//     timeText: {fontSize: fontSize.font13, color: Colors.hex_888, fontFamily: fontType.NunitoRegular},
 //     singleCallBtn: {
 //       width: 48,
 //       height: 48,
 //       borderRadius: 16,
-//       backgroundColor: '#F7F8FA',
+//       backgroundColor: Colors.hex_F7F8FA,
 //       alignItems: 'center',
 //       justifyContent: 'center',
 //     },
-//     singleCallIcon: {width: 22, height: 22, tintColor: '#111'},
+//     singleCallIcon: {width: 22, height: 22, tintColor: Colors.hex_111},
 //     expandViewWrapper: {
 //       backgroundColor: colors.white,
 //       paddingHorizontal: 5,
@@ -2199,7 +2199,7 @@
 // const styles = StyleSheet.create({
 //   screenContainer: { flex: 1, backgroundColor: colors.white },
 //   topHeader: { padding: 15, backgroundColor: colors.white },
-//   topTitle: { fontSize: 22, fontFamily: fontType.NunitoBold, color: colors.baseBlack },
+//   topTitle: { fontSize: fontSize.font22, fontFamily: fontType.NunitoBold, color: colors.baseBlack },
 // });
 
 import React, {useCallback, useEffect, useMemo, useRef, useState} from 'react';
@@ -2243,6 +2243,7 @@ import {
 // Icons
 import SmsIcon from '../../../../Assets/icn/message.svg';
 import CloseIcon from '../../../../Assets/icn/close.svg';
+import Colors from "../../../../Theme/Colors";
 
 // Enable LayoutAnimation for Android
 if (
@@ -2284,6 +2285,7 @@ const RecentCalls = React.memo(() => {
   const [count, setCount] = useState(1);
   const [selectedTab, setSelectedTab] = useState('ALL');
   const [isLoading, setIsLoading] = useState(false);
+ 
 
   // NEW: Track which row is open to hide/show icons
   const [openRowKey, setOpenRowKey] = useState<string | null>(null);
@@ -2744,9 +2746,9 @@ const styles = StyleSheet.create({
   topHeader: {paddingTop: 10, backgroundColor: colors.white},
   topTitle: {
     fontSize: wp('4.2%'),
-    fontFamily: 'Manrope',
+    fontFamily: fontType.Manrope,
     fontWeight: '600',
-    color: '#292929',
+    color: Colors.hex_292929,
   },
   tabContainer: {flexDirection: 'row', marginVertical: 15},
   tabPill: {
@@ -2755,16 +2757,16 @@ const styles = StyleSheet.create({
     borderRadius: wp('6%'),
     marginRight: 10,
   },
-  tabActive: {backgroundColor: '#1A1A1A'},
-  tabInactive: {backgroundColor: '#F5F5F5'},
-  tabText: {fontSize: wp('3.3%'), fontFamily: 'Manrope'},
+  tabActive: {backgroundColor: Colors.hex_1A1A1A},
+  tabInactive: {backgroundColor: Colors.f5},
+  tabText: {fontSize: wp('3.3%'), fontFamily: fontType.Manrope},
   tabTextActive: {color: colors.white},
-  tabTextInactive: {color: '#666'},
+  tabTextInactive: {color: Colors.hex_666},
   headerContainer: {paddingVertical: 8, backgroundColor: colors.white},
   headerText: {
     fontSize: wp('3.2%'),
-    color: '#4A4A4A',
-    fontFamily: 'Manrope',
+    color: Colors.hex_4A4A4A,
+    fontFamily: fontType.Manrope,
     fontWeight: '500',
   },
 
@@ -2773,18 +2775,18 @@ const styles = StyleSheet.create({
     width: 40,
     height: 40,
     borderRadius: 12,
-    backgroundColor: '#F7F8FA',
+    backgroundColor: Colors.hex_F7F8FA,
     alignItems: 'center',
     justifyContent: 'center',
     marginHorizontal: 3,
   },
-  closeBtn: {borderWidth: 1, borderColor: '#EEE'},
+  closeBtn: {borderWidth: 1, borderColor: Colors.hex_eee},
   actionIcon: {width: 20, height: 20},
   simBadgeText: {
     position: 'absolute',
     top: 5,
     right: 8,
-    fontSize: 9,
+    fontSize: fontSize.font9,
     fontWeight: 'bold',
     color: colors.baseBlack,
   },
@@ -2802,32 +2804,32 @@ const styles = StyleSheet.create({
     width: 48,
     height: 48,
     borderRadius: 16,
-    backgroundColor: '#EEE',
+    backgroundColor: Colors.hex_eee,
   },
   infoWrapper: {flex: 1, justifyContent: 'center'},
   nameText: {
     fontSize: wp('3.9%'),
-    color: '#111',
-    fontFamily: 'Manrope',
+    color: Colors.hex_111,
+    fontFamily: fontType.Manrope,
     fontWeight: '600',
     marginBottom: 4,
   },
   statusRow: {flexDirection: 'row', alignItems: 'center'},
-  statusIcon: {width: 12, height: 12, marginRight: 5, tintColor: '#888'},
+  statusIcon: {width: 12, height: 12, marginRight: 5, tintColor: Colors.hex_888},
   timeText: {
     fontSize: wp('3%'),
-    color: '#888',
-    fontFamily: 'Manrope',
+    color: Colors.hex_888,
+    fontFamily: fontType.Manrope,
   },
   singleCallBtn: {
     width: 48,
     height: 48,
     borderRadius: 16,
-    backgroundColor: '#F7F8FA',
+    backgroundColor: Colors.hex_F7F8FA,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  singleCallIcon: {width: 22, height: 22, tintColor: '#111'},
+  singleCallIcon: {width: 22, height: 22, tintColor: Colors.hex_111},
   expandViewWrapper: {
     backgroundColor: colors.white,
     paddingHorizontal: 5,

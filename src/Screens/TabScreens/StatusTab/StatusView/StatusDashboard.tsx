@@ -16,6 +16,7 @@ import {
   getContactInLocalDBWithNumber,
 } from '../../../../LocalDB/ContactDB';
 import {normalizePhoneNumber} from '../../../../Utils';
+import Colors from "../../../../Theme/Colors";
 export default function StatusDashboard({
   onBack,
   currentIndex,
@@ -272,7 +273,7 @@ export default function StatusDashboard({
                         flex: current == key ? progress : content[key].finish,
                         height: 3,
                         borderRadius:20,
-                        backgroundColor: 'rgba(255, 255, 255, 1)',
+                        backgroundColor: Colors.rgba_255_255_255_1,
                       }}
                     />
                   </View>
@@ -329,7 +330,7 @@ const styles = StyleSheet.create({
     height: 2,
     flex: 1,
     flexDirection: 'row',
-    backgroundColor: 'rgba(117, 117, 117, 0.5)',
+    backgroundColor: Colors.rgba_117_117_117_05,
     marginHorizontal: 2,
   },
 });

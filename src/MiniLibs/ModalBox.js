@@ -13,6 +13,7 @@ import {
   Modal,
   Keyboard
 } from 'react-native';
+import Colors from "../Theme/Colors";
 
 const {height: SCREEN_HEIGHT, width: SCREEN_WIDTH} = Dimensions.get('window');
 const styles = StyleSheet.create({
@@ -21,7 +22,7 @@ const styles = StyleSheet.create({
   },
   transparent: {
     zIndex: 2,
-    backgroundColor: 'rgba(0,0,0,0)'
+    backgroundColor: Colors.rgba_0_0_0_0
   },
   absolute: {
     position: 'absolute',

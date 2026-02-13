@@ -91,7 +91,7 @@ const CallButton = (props:any) => {
             <Animated.Text style={[styles.callCount, animatedStyle]}>
                 {displaySim}
             </Animated.Text>
-            <Text style={styles.tabLabel}>Call</Text>
+            {/* <Text style={styles.tabLabel}>Call</Text> */}
         </View>
     );
 };

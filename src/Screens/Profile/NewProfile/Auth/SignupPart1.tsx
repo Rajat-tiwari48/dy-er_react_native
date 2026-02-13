@@ -8,6 +8,7 @@ import {
   TouchableOpacity,
   Pressable,
 } from "react-native";
+import FocusAwareStatusBar from "../../../../Component/FocusAwareStatusBar";
 import { Icons, Images } from "../../../../Theme";
 import { GooglePlaces } from "../../../../Component";
 import ImageCropPicker from "react-native-image-crop-picker";
@@ -15,6 +16,8 @@ import { useDispatch, useSelector } from "react-redux";
 import { updateUserData } from "../../../../Redux/Actions/UserAction";
 import { showMessage } from "../../../../Utils";
 import Image from "../../../../Component/Image";
+import Colors from "../../../../Theme/Colors";
+import { fontSize, fontType } from "../../../../Theme/Fonts";
 
 const SignupPart1 = ({ navigation }: any) => {
 
@@ -101,13 +104,14 @@ const SignupPart1 = ({ navigation }: any) => {
 
   return (
     <SafeAreaView style={styles.container}>
+      <FocusAwareStatusBar backgroundColor={Colors.f5} barStyle="dark-content" />
 
       <Text style={styles.title}>Hi! {userData.firstName} {userData.lastName}</Text>
       <Text style={styles.subtitle}>Welcome to DylerApp</Text>
 
       {/* Profile Image Square */}
       <Pressable
-        style={[styles.profileBox, { borderColor: checkPro ? "red" : "#000" }]}
+        style={[styles.profileBox, { borderColor: checkPro ? "red" : Colors.hex_000 }]}
         onPress={openGallery}
       >
         <Image
@@ -123,7 +127,7 @@ const SignupPart1 = ({ navigation }: any) => {
         <TextInput
           style={styles.input}
           placeholder="Enter your post"
-          placeholderTextColor="#999"
+          placeholderTextColor={Colors.hex_999}
           onChangeText={setDesignation}
         />
       </View>
@@ -133,7 +137,7 @@ const SignupPart1 = ({ navigation }: any) => {
         <TextInput
           style={styles.input}
           placeholder="Enter your organization name"
-          placeholderTextColor="#999"
+          placeholderTextColor={Colors.hex_999}
           onChangeText={setCompany}
           ref={companyRef}
         />
@@ -148,7 +152,7 @@ const SignupPart1 = ({ navigation }: any) => {
             setOpen(true);
           }}
         >
-          <Text style={[styles.inputText, { color: currentCity.cityName ? "#000" : "#999" }]}>
+          <Text style={[styles.inputText, { color: currentCity.cityName ? Colors.hex_000 : Colors.hex_999 }]}>
             {currentCity.cityName || "Where do you currently live?"}
           </Text>
         </Pressable>
@@ -163,7 +167,7 @@ const SignupPart1 = ({ navigation }: any) => {
             setOpen(true);
           }}
         >
-          <Text style={[styles.inputText, { color: homeCity.cityName ? "#000" : "#999" }]}>
+          <Text style={[styles.inputText, { color: homeCity.cityName ? Colors.hex_000 : Colors.hex_999 }]}>
             {homeCity.cityName || "What's your home town?"}
           </Text>
         </Pressable>
@@ -198,24 +202,24 @@ export default SignupPart1;
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#F5F5F5",
+    backgroundColor: Colors.f5,
     paddingHorizontal: 24,
     justifyContent: "center",
   },
 
   title: {
-    fontSize: 20,
-    fontFamily: "Manrope-Bold",
-    color: "#3D3D3D",
+    fontSize: fontSize.font20,
+    fontFamily: fontType.manrope_bold,
+    color: Colors.hex_3D3D3D,
     marginBottom: 4,
     fontWeight: "700",
     
   },
 
   subtitle: {
-    fontSize: 14,
-    fontFamily: "Manrope-Regular",
-    color: "#3D3D3D",
+    fontSize: fontSize.font14,
+    fontFamily: fontType.manrope_regular,
+    color: Colors.hex_3D3D3D,
     marginBottom: 20,
     fontWeight: "500",
   },
@@ -228,7 +232,7 @@ const styles = StyleSheet.create({
     alignSelf: "flex-start",
     justifyContent: "center",
     alignItems: "center",
-    backgroundColor: "#FFF",
+    backgroundColor: Colors.hex_fff,
     marginBottom: 20,
   },
 
@@ -241,24 +245,24 @@ const styles = StyleSheet.create({
   fieldBox: { marginBottom: 8 },
 
   label: {
-    fontSize: 14,
+    fontSize: fontSize.font14,
     marginBottom: 4,
-    color: "#666666",
-    fontFamily: "Manrope-SemiBold",
+    color: Colors.hex_666666,
+    fontFamily: fontType.manrope_semibold,
   },
 
   input: {
-    backgroundColor: "#FFFFFF",
+    backgroundColor: Colors.white,
     paddingVertical: 14,
     paddingHorizontal: 14,
     borderRadius: 16,
-    fontSize: 15,
-    fontFamily: "Manrope-Regular",
+    fontSize: fontSize.font15,
+    fontFamily: fontType.manrope_regular,
   },
 
   inputText: {
-    fontSize: 15,
-    fontFamily: "Manrope-Regular",
+    fontSize: fontSize.font15,
+    fontFamily: fontType.manrope_regular,
   },
 
   buttonRow: {
@@ -270,31 +274,31 @@ const styles = StyleSheet.create({
   cancelBtn: {
     flex: 1,
     borderWidth: 1,
-    borderColor: "#000",
+    borderColor: Colors.hex_000,
     paddingVertical: 14,
     borderRadius: 16,
-    backgroundColor: "#FFF",
+    backgroundColor: Colors.hex_fff,
     alignItems: "center",
     marginRight: 10,
   },
 
   cancelText: {
-    fontSize: 15,
-    fontFamily: "Manrope-Medium",
-    color: "#000",
+    fontSize: fontSize.font15,
+    fontFamily: fontType.manrope_medium,
+    color: Colors.hex_000,
   },
 
   nextBtn: {
     flex: 1.2,
-    backgroundColor: "#2E2D2B",
+    backgroundColor: Colors.hex_2E2D2B,
     paddingVertical: 14,
     borderRadius: 16,
     alignItems: "center",
   },
 
   nextText: {
-    color: "#FFF",
-    fontSize: 15,
-    fontFamily: "Manrope-SemiBold",
+    color: Colors.hex_fff,
+    fontSize: fontSize.font15,
+    fontFamily: fontType.manrope_semibold,
   },
 });

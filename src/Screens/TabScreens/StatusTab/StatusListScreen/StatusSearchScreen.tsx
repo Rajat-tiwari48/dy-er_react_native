@@ -25,6 +25,7 @@ import {filterStatus, formatStatusDate} from '../StatusRedux/StatusUtils';
 import {CustomButton, CustomImage} from '../../../../Component';
 import { checkContactInLocalDBNum, getContactInLocalDBWithNumber } from '../../../../LocalDB/ContactDB';
 import { normalizePhoneNumber } from '../../../../Utils';
+import Colors from "../../../../Theme/Colors";
 
 const StatusSearchScreen = () => {
   const navigation = useNavigation();
@@ -35,7 +36,6 @@ const StatusSearchScreen = () => {
   const viewedStatusData = useSelector((state: any) => state.StatusReducer.viewedStatusData);
   const [mainArray , setMainArray ] = useState([])
 
-
   const checkAllNumbersInDB = (data: any) => {
     const normalizedNumber = normalizePhoneNumber(data);
     // Only normalize once
@@ -44,7 +44,7 @@ const StatusSearchScreen = () => {
         `+91${normalizedNumber}`, 
         `0${normalizedNumber}`
     ];
-    
+
     // Check if any of the numbers exist in the local DB
     for (const number of numbersToCheck) {
         if (checkContactInLocalDBNum(number)) {
@@ -57,9 +57,9 @@ const StatusSearchScreen = () => {
 
   const getNameforContact = (item: any) => {
     let numbr = checkAllNumbersInDB(item.phoneNumber);
-    
+
     let data = getContactInLocalDBWithNumber(numbr);
-    
+
     if (data != undefined) {
         if (data.firstName && data.firstName.length > 0) {
             return data.lastName ? `${data.firstName} ${data.lastName}` : data.firstName;
@@ -94,7 +94,6 @@ const StatusSearchScreen = () => {
 
     console.log("mainArray", JSON.stringify(mainArray));  // For debugging
 }, [statusData, viewedStatusData]);
-
 
   const renderItem = ({item, index}: any) => {
     return (
@@ -166,7 +165,6 @@ const StatusSearchScreen = () => {
         </CustomButton>
       </View>
 
-      
       <StatusBar backgroundColor={'white'} barStyle={'dark-content'} />
       <View style={[styles.container,{marginTop:'5%'}]}>
         <FlatList
@@ -201,11 +199,11 @@ const styles = StyleSheet.create({
   },
 
   searchHeader: {
-   
+
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent:'center',
-   
+
   },
 
   backButton: {
@@ -257,8 +255,8 @@ const styles = StyleSheet.create({
     marginHorizontal: matrics.screenAverage*4/100,
     paddingHorizontal: matrics.screenAverage*2/100,
     paddingVertical: matrics.screenAverage*2/100,
-    backgroundColor: "#F5F7F6",
-   
+    backgroundColor: Colors.hex_F5F7F6,
+
     marginVertical: matrics.screenAverage*1/100
   },
   searchInputStyle: {

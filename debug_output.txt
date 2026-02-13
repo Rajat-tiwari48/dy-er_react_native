@@ -1,0 +1,11 @@
+Scanning d:\dyler_github\new_copy_090226\src\Screens\Other\MasterSearch\MasterSearch.tsx...
+Block STARTED at Line 457: import {
+Line 458 (in block): View,
+Line 459 (in block): TextInput,
+Line 460 (in block): Platform,
+Line 461 (in block): PermissionsAndroid,
+Line 462 (in block): Pressable,
+Line 463 (in block): SafeAreaView,
+Line 464 (in block): StyleSheet,
+Line 465 (in block): } from 'react-native';
+Block ENDED at Line 465: } from 'react-native';

@@ -42,6 +42,7 @@ import {formatDateTimeline, normalizePhoneNumber} from '../../Utils';
 import CustomImage from '../CustomImage';
 import socket from '../../Utils/socket';
 import ProfileImage from '../ProfileImage';
+import Colors from "../../Theme/Colors";
 
 const BriefsComponent = ({searchText}:any) => {
   const globalTimelineData = useSelector(
@@ -76,17 +77,15 @@ const BriefsComponent = ({searchText}:any) => {
     setFilteredData(updatedData);
 }, [globalTimelineData]);
 
-
-
   useEffect(() => {
     // Ensure the socket is connected
     console.log('Connecting to socket...');
     socket.connect();
-  
+
     socket.on('connect', () => {
       console.log('Socket connected with ID:', socket.id);
     });
-  
+
     socket.on('timelineActivityUpdate', (data) => {
       console.log('Received timelineActivityUpdate event:', data);
       // alert("timelineActivityUpdate: " + JSON.stringify(data));
@@ -99,7 +98,7 @@ const BriefsComponent = ({searchText}:any) => {
         })
       );
     });
-  
+
     // Cleanup the socket listener when the component unmounts
     return () => {
       console.log('Disconnecting socket...');
@@ -107,7 +106,6 @@ const BriefsComponent = ({searchText}:any) => {
       // socket.disconnect();
     };
   }, [dispatch]);
-
 
   useFocusEffect(
     useCallback(() => {
@@ -141,22 +139,22 @@ const BriefsComponent = ({searchText}:any) => {
           `+91${normalizedNumber}`, 
           `0${normalizedNumber}`
       ];
-      
+
       // Check if any of the numbers exist in the local DB
       for (const number of numbersToCheck) {
           if (checkContactInLocalDBNum(number)) {
               return number;
           }
       }
-  
+
       return false;
     };
-  
+
     const getNameforContact = (item: any) => {
       let numbr = checkAllNumbersInDB(item.otherUserDetails.phoneNumber);
 
       let data = getContactInLocalDBWithNumber(numbr);
-      
+
       if (data != undefined) {
           if (data.firstName && data.firstName.length > 0) {
               return data.lastName ? `${data.firstName} ${data.lastName}` : data.firstName;
@@ -168,25 +166,24 @@ const BriefsComponent = ({searchText}:any) => {
   };
 
   useEffect(() => {
-   
+
     const hasData =
       (Array.isArray(globalTimelineData) && globalTimelineData.length > 0) ||
       (suggestion && typeof suggestion === "object" && Object.keys(suggestion).length > 0) ||
       (location && typeof location === "object" && Object.keys(location).length > 0);
-  
+
     // console.log("✅ Has Data:", hasData);
-  
+
     if (hasData) {
-     
+
       setIsLoading(false);
     } else {
-    
 
       const timer = setTimeout(() => {
         // console.log("⏳ Timeout Over! Stopping Loader");
         setIsLoading(false);
       }, 2000);
-  
+
       return () => clearTimeout(timer);
 
     }
@@ -216,8 +213,6 @@ const BriefsComponent = ({searchText}:any) => {
     }
 }, [searchText, globalTimelineData]);  // Run when searchText or globalTimelineData changes
 
-  
-
   const getLocation = async () => {
     const hasPermission = await hasLocationPermission();
 
@@ -237,7 +232,7 @@ const BriefsComponent = ({searchText}:any) => {
             long: position.coords.longitude,
             // lat:28.7041,
             // long:77.1025
-            
+
           }),
         );
       },
@@ -360,7 +355,7 @@ const BriefsComponent = ({searchText}:any) => {
   //             Hey 👋,{"\n"}I am in your city.
   //           </Text>
   //         </View>
-  
+
   //         {/* Call Button */}
   //         <TouchableOpacity style={styles.callButton}>
   //           <Image
@@ -373,7 +368,7 @@ const BriefsComponent = ({searchText}:any) => {
   //           </View>
   //         </TouchableOpacity>
   //       </View>
-  
+
   //       {/* Timestamp */}
   //       <Text style={styles.timestamp}>2:34 AM</Text>
   //     </View>
@@ -403,7 +398,6 @@ const BriefsComponent = ({searchText}:any) => {
         userId: item.otherUserDetails._id, // Add _id as userId
       };
 
-
       navigation.push('CompleteProfile', {
         key: Date.now().toString(),
         data: updatedUserDetails,
@@ -415,7 +409,6 @@ const BriefsComponent = ({searchText}:any) => {
 
   const getContactNameFromLocalDB = (item: any) => {
     // Step 1: Normalize the phone number
-  
 
     let numbr = checkAllNumbersInDB( item.otherUserDetails.phoneNumber);
 
@@ -474,7 +467,7 @@ const BriefsComponent = ({searchText}:any) => {
       style={{flexDirection: 'column'}}
       onPress={() => viewDetails(item)}>
       <View style={[styles.card, styles.locationCard]}>
-       
+
         <Image
           source={
             item.otherUserDetails.profile
@@ -528,7 +521,7 @@ const BriefsComponent = ({searchText}:any) => {
           </View>
 
           <Text style={styles.content}>
-        
+
             <Text style={styles.content}>{(item.sender !== userData?.id)?'Contact Received':'Contact Sent'}{": "}</Text>
             {item.eventData.firstName}
           </Text>
@@ -706,18 +699,18 @@ const BriefsComponent = ({searchText}:any) => {
               <View style={[styles.containsContainer,{paddingLeft:'5%',paddingTop:'3%'}]}>
                   <Text style={styles.containsText}>Contains:</Text>
                   <Image source={Icons.status_icon} style={styles.status_icon} 
-                  tintColor={"#4d4d4d"} />
+                  tintColor={Colors.hex_4d4d4d} />
               </View>
               </View>
             </View>
-            
+
             {/* Date and Counter Container */}
             <View style={styles.timeContainer}>
               <Text style={styles.time}>
                 {formatDateTimeline(item.createdAt)}
               </Text>
             </View>
-            
+
           </View>
 
           <TouchableOpacity
@@ -731,12 +724,12 @@ const BriefsComponent = ({searchText}:any) => {
                   flexDirection: 'row',
                   alignContent: 'center',
                   padding: '2%',
-                 
+
                 }}>
                 <CustomImage
                   source={Icons.forward}
                   style={styles.reply_icon}
-                  tintColor={"#a6a6a6"}
+                  tintColor={Colors.hex_a6a6a6}
                 />
                 <Text style={styles.reply_text}>{'Reply'}</Text>
               </View>
@@ -750,7 +743,7 @@ const BriefsComponent = ({searchText}:any) => {
               />
               <Text
                 style={{
-                  color: "#a6a6a6",
+                  color: Colors.hex_a6a6a6,
                   fontSize: fontSize.font12,
                   fontFamily: fontType.NunitoRegular,
                   alignSelf:'center'
@@ -864,8 +857,8 @@ const styles = StyleSheet.create({
     paddingVertical: 15,
     paddingHorizontal: 20,
     borderBottomWidth: 0.5,
-    borderBottomColor: '#f0f0f0', // Light separator line
-    backgroundColor: '#fff',
+    borderBottomColor: Colors.hex_f0f0f0, // Light separator line
+    backgroundColor: Colors.hex_fff,
   },
 
   // LEFT: AVATAR
@@ -877,7 +870,7 @@ const styles = StyleSheet.create({
     width: 50,
     height: 50,
     borderRadius: 16, // Squircle shape like screenshot
-    backgroundColor: '#eee',
+    backgroundColor: Colors.hex_eee,
   },
   onlineDot: {
     position: 'absolute',
@@ -886,9 +879,9 @@ const styles = StyleSheet.create({
     width: 12,
     height: 12,
     borderRadius: 6,
-    backgroundColor: '#2ecc71', // Green color
+    backgroundColor: Colors.hex_2ecc71, // Green color
     borderWidth: 2,
-    borderColor: '#fff',
+    borderColor: Colors.hex_fff,
   },
 
   // MIDDLE: TEXT
@@ -897,15 +890,15 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   nameText: {
-    fontSize: 16,
+    fontSize: fontSize.font16,
     fontWeight: 'bold',
-    color: '#000',
+    color: Colors.hex_000,
     marginBottom: 4,
     fontFamily: fontType.NunitoBold,
   },
   msgText: {
-    fontSize: 14,
-    color: '#888',
+    fontSize: fontSize.font14,
+    color: Colors.hex_888,
     fontFamily: fontType.NunitoRegular,
   },
 
@@ -916,13 +909,13 @@ const styles = StyleSheet.create({
     marginLeft: 10,
   },
   dateText: {
-    fontSize: 12,
-    color: '#aaa',
+    fontSize: fontSize.font12,
+    color: Colors.hex_aaa,
     marginBottom: 8,
     fontFamily: fontType.NunitoRegular,
   },
   badgeContainer: {
-    backgroundColor: '#333', // Dark badge like screenshot
+    backgroundColor: Colors.hex_333, // Dark badge like screenshot
     borderRadius: 10,
     minWidth: 20,
     height: 20,
@@ -931,8 +924,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: 5,
   },
   badgeText: {
-    color: '#fff',
-    fontSize: 11,
+    color: Colors.hex_fff,
+    fontSize: fontSize.font11,
     fontWeight: 'bold',
   },
   loaderContainer: {
@@ -954,14 +947,14 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   reply_text: {
-    color: "#a6a6a6",
+    color: Colors.hex_a6a6a6,
     fontSize: fontSize.font12,
     fontFamily: fontType.NunitoBold,
-    
+
   },
   reminderText2: {
     fontSize: fontSize.font12,
-    color: '#a0a0a0', 
+    color: Colors.hex_a0a0a0, 
     fontFamily: fontType.NunitoRegular,
   },
   reply_icon: {
@@ -1003,8 +996,8 @@ const styles = StyleSheet.create({
     marginVertical: '3%',
   },
   counterText: {
-    color: '#fff',
-    fontSize: 12,
+    color: Colors.hex_fff,
+    fontSize: fontSize.font12,
     padding: 20,
     borderRadius: 20, // half of width and height for a perfect circle
     backgroundColor: colors.baseBlack, // Tomato color (or any color of choice)
@@ -1026,7 +1019,7 @@ const styles = StyleSheet.create({
     fontSize: fontSize.font14,
     fontFamily: fontType.NunitoRegular,
     fontWeight: 'bold',
-    color: '#666',
+    color: Colors.hex_666,
     marginRight: 5,
   },
   icon: {
@@ -1069,8 +1062,8 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   notificationText: {
-    color: '#a0a0a0',
-    fontSize: 16,
+    color: Colors.hex_a0a0a0,
+    fontSize: fontSize.font16,
     textAlign: 'center',
   },
   activeTab: {
@@ -1086,8 +1079,8 @@ const styles = StyleSheet.create({
     height: 20,
     marginRight: '4%',
     borderRadius: 10, // Half of width and height for a perfect circle
-    backgroundColor: '#000', // Dark black background color
-    color: '#fff', // White text color
+    backgroundColor: Colors.hex_000, // Dark black background color
+    color: Colors.hex_fff, // White text color
     textAlign: 'center',
     fontSize: fontSize.font12,
     fontFamily: fontType.NunitoRegular,
@@ -1109,7 +1102,7 @@ const styles = StyleSheet.create({
     padding: '5%',
     paddingTop: '2%',
     borderRadius: 25,
-    backgroundColor: '#f8f8f8',
+    backgroundColor: Colors.hex_f8f8f8,
   },
   messageCard: {
     marginHorizontal: '5%',
@@ -1151,8 +1144,7 @@ const styles = StyleSheet.create({
     fontSize: fontSize.font10,
     color: colors.dimBlack,
     fontFamily: fontType.NunitoBold,
-  
-   
+
   },
   time: {
     color: 'gray',

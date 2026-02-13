@@ -7,10 +7,11 @@ const imagePath = "../Assets/Images/"
 const gifPath ="../Assets/Gif/"
 
 export const url = {
-    MainURL: "http://ecs-1155495374.ap-south-1.elb.amazonaws.com:3001/user/",
-    ImageURL: "https://telephone-dev-bucket-new.s3.ap-south-1.amazonaws.com/",
+    MainURL: "https://api.dylrhunt.com/user/",
+    ImageURL: "https://dyler-app.s3.ap-south-1.amazonaws.com/",
     OnesignalAppid: "9a62cd13-c060-45d9-980b-5a181c43eb97",
-    SocketURL: "https://telephonesocket.testenvapp.com/",
+    // SocketURL: "https://telephonesocket.testenvapp.com/",
+    SocketURL: "https://socket.dylrhunt.com/",
     // SocketURL: "https://7fc8-2405-201-5800-8215-50bd-80f3-463d-fdd5.ngrok-free.app",
     SocketURL2:"https://e2d9-49-43-130-231.ngrok-free.app"
 };
@@ -27,6 +28,7 @@ export const matrics = {
 
 export const Icons = {
   rightArrow: require(iconPath+"rightArrow.png"),
+  calende:require(iconPath+"calendar.png"),
   dropDown: require(iconPath+"dropDown.png"),
   resend: require(iconPath+"resend.png"), 
   magicsearch: require(iconPath+"magicsearch.png"),
@@ -164,6 +166,7 @@ export const Icons = {
   call2:require(iconPath+"call2.png"),
   terms:require(iconPath+"terms.png"),
   insurance:require(iconPath+"insurance.png"),
+  minIcon:require(iconPath+"15minIcon.png"),
 
 }
 export const Images = {

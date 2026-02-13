@@ -1,5 +1,5 @@
-import {Alert, Pressable, StyleSheet, Text, View} from 'react-native';
-import React, {useEffect, useState} from 'react';
+import { Alert, Linking, PermissionsAndroid, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+import React, { useEffect, useState } from 'react';
 import {
   Icons,
   Images,
@@ -9,28 +9,35 @@ import {
   matrics,
   url,
 } from '../../../Theme';
-import {ProfileImage} from '../../../Component';
-import {useSelector} from 'react-redux';
-import {useNavigation} from '@react-navigation/native';
+import { ProfileImage } from '../../../Component';
+import { useSelector } from 'react-redux';
+import { useNavigation } from '@react-navigation/native';
 import Image from '../../../Component/Image';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { isEmpty } from '../../../Utils';
 import moment from 'moment';
-const TopProfileHeader = React.memo(({onPressOpen}: any) => {
+
+import QRICON from '../../../Assets/icn/qr.svg'
+import SettingICON from '../../../Assets/icn/SettingIcon.svg'
+import HypesIcon from '../../../Assets/icn/hypes1.svg';
+import { requestPermission } from 'react-native-contacts';
+import Colors from "../../../Theme/Colors";
+
+const TopProfileHeader = React.memo(({ onPressOpen }: any) => {
   console.log("========== TopProfileHeader =======");
 
   const userData = useSelector((state: any) => state.user.userData);
   const checkProfilee = useSelector((state: any) => state.user.checkProfile);
   const [isBusinessUser, setBusiness] = useState('user');
   const navigation: any = useNavigation();
-  const [uri,SetUri] = useState('')
+  const [uri, SetUri] = useState('')
 
   const [profile, setProfile] = useState('');
 
   useEffect(() => {
     // console.log("checkProfilee",checkProfilee);
     // console.log("userData",JSON.stringify(userData));
-      SetUri(userData.profile ? url.ImageURL + userData.profile : '');
+    SetUri(userData.profile ? url.ImageURL + userData.profile : '');
 
     setBusiness(checkProfilee);
   }, []);
@@ -43,14 +50,14 @@ const TopProfileHeader = React.memo(({onPressOpen}: any) => {
       AsyncStorage.getItem('profile', (err, value) => {
 
         if (err) {
-            console.log(err)
+          console.log(err)
         } else {
           //  console.log("topprofle profile==>",value);
-           if(value!=null)
+          if (value != null)
             setBusiness(value)
         }
-    })
-    // console.log("userData",userData);
+      })
+      // console.log("userData",userData);
 
     });
 
@@ -58,11 +65,11 @@ const TopProfileHeader = React.memo(({onPressOpen}: any) => {
     });
 
     return () => {
-      if(focusSubscription.remove){
-      focusSubscription.remove();
-      blurSubscription.remove();
+      if (focusSubscription.remove) {
+        focusSubscription.remove();
+        blurSubscription.remove();
 
-    }
+      }
 
     };
   }, [navigation]);
@@ -76,40 +83,85 @@ const TopProfileHeader = React.memo(({onPressOpen}: any) => {
         if (value != null) {
           if (value === 'user') {
             navigation.navigate('CompleteProfile', {
-              data: {...userData, userId: userData.id},
+              data: { ...userData, userId: userData.id },
               comingFrom: 'myContact',
-              timeline:false
+              timeline: false
             });
           } else {
             navigation.navigate('MyBusinessProfile', {
-              data: {...userData, userId: userData.id},
+              data: { ...userData, userId: userData.id },
               comingFrom: 'profile',
             });
           }
         } else {
           navigation.navigate('CompleteProfile', {
-            data: {...userData, userId: userData.id},
+            data: { ...userData, userId: userData.id },
             comingFrom: 'myContact',
-            timeline:false
+            timeline: false
           });
         }
       }
     });
   };
+  const requestPermission = async () => {
+    if (Platform.OS === 'android') {
+      try {
+        const granted = await PermissionsAndroid.request(
+          PermissionsAndroid.PERMISSIONS.CAMERA,
+          {
+            title: 'Camera Permission',
+            message: 'App needs access to your camera to scan QR codes.',
+            buttonNeutral: 'Ask Me Later',
+            buttonNegative: 'Cancel',
+            buttonPositive: 'OK',
+          },
+        );
+        return granted === PermissionsAndroid.RESULTS.GRANTED;
+      } catch (err) {
+        console.warn(err);
+        return false;
+      }
+    }
+    return true; // Handle iOS permissions separately if needed
+  };
+  const openScanner = async () => {
+    const hasPermission = await PermissionsAndroid.check(PermissionsAndroid.PERMISSIONS.CAMERA);
+
+    if (hasPermission) {
+
+      navigation.navigate('ScanScreen');
+
+    } else {
+
+      const res = await requestPermission();
+
+      if (res) {
+
+        navigation.navigate('ScanScreen');
+
+      } else {
+
+        Linking.openSettings();
+
+      }
+
+    }
+
+  };
 
   const getStatus = (item: any) => {
     // console.log("item",JSON.stringify(item));
-    
+
     if (isBusinessUser === 'user') {
       if (!isEmpty(item.availabilityStatus)) {
         let date = item.availabilityStatus.time;
-       
+
         const currentDateTime = moment.tz('Asia/Kolkata');
         const inputDateTime = moment.tz(date, 'YYYY-MM-DD HH:mm:ss', 'Asia/Kolkata');
         // Calculate if it's today or tomorrow
         const localTime = inputDateTime.format('hh:mm A');
         const daysDiff = inputDateTime.diff(currentDateTime, 'days');
-  
+
         let dayIndicator = '';
         if (daysDiff === 0) {
           dayIndicator = 'today';
@@ -118,8 +170,8 @@ const TopProfileHeader = React.memo(({onPressOpen}: any) => {
         }
         // console.log("inputDateTime",inputDateTime);
         // console.log("currentDateTime",currentDateTime);
-        
-        
+
+
         if (inputDateTime.isAfter(currentDateTime)) {
           // If time is in the future
           return `${item.availabilityStatus.reason.trim()} till ${dayIndicator} ${localTime} `;
@@ -134,31 +186,31 @@ const TopProfileHeader = React.memo(({onPressOpen}: any) => {
       return userData.businessUser.speciality;
     }
   };
-  
-  
-  const profileSource = isBusinessUser === 'user' 
-  ? userData?.profile 
-    ? { uri: url.ImageURL + userData.profile } 
-    : Images.dummy1 
-  : userData?.businessUser?.profile 
-    ? { uri: url.ImageURL + userData.businessUser.profile } 
-    : Images.dummy1;
+
+
+  const profileSource = isBusinessUser === 'user'
+    ? userData?.profile
+      ? { uri: url.ImageURL + userData.profile }
+      : Images.dummy1
+    : userData?.businessUser?.profile
+      ? { uri: url.ImageURL + userData.businessUser.profile }
+      : Images.dummy1;
   return (
     <View style={styles.contactCard}>
       <Pressable
         onPress={() =>
           isBusinessUser === 'user'
             ? userData?.profile
-              ? navigation.navigate('ImageViewer', {data: uri})
+              ? navigation.navigate('ImageViewer', { data: uri })
               : ''
             : navigation.navigate('ImageViewer', {
-                data: url.ImageURL + userData.businessUser.profile,
-              })
+              data: url.ImageURL + userData.businessUser.profile,
+            })
         }>
-       <ProfileImage source={profileSource} 
-        profileImageExt={styles.dialerProfileViewExt}
-        profileViewExt={styles.dialerProfileViewExt}
-                   />
+        <ProfileImage source={profileSource}
+          profileImageExt={styles.dialerProfileViewExt}
+          profileViewExt={styles.dialerProfileViewExt}
+        />
 
       </Pressable>
       <Pressable
@@ -166,8 +218,8 @@ const TopProfileHeader = React.memo(({onPressOpen}: any) => {
         onPress={() => {
           checkProfile();
         }}>
-        <Text style={[styles.myNameText,{fontFamily:fontType.NunitoSemiBold}]}>
-        <Text style={[styles.myNameText,]}>{"Hi, "}</Text>
+        <Text style={[styles.myNameText, { fontFamily: fontType.NunitoSemiBold }]}>
+          {/* <Text style={[styles.myNameText,]}>{"Hi, "}</Text> */}
           {isBusinessUser === 'user'
             ? userData.firstName + ' ' + userData.lastName
             : userData.businessUser.buisnessname}
@@ -175,9 +227,19 @@ const TopProfileHeader = React.memo(({onPressOpen}: any) => {
         <Text style={styles.myStatusText}>{getStatus(userData)}</Text>
       </Pressable>
       <Pressable
-        onPress={() => navigation.navigate('SettingScreen')}
+        onPress={() => navigation.navigate('HypesScreen')}
         style={styles.qrCodeView}>
-        <Image source={Icons.settings_home} style={styles.qrCode} type="1"  />
+        <HypesIcon width={24} height={24} />
+      </Pressable>
+      {/* <Pressable
+        onPress={() => openScanner()}
+        style={styles.qrCodeView}>
+        <QRICON   width={24} height={24}/>
+      </Pressable> */}
+      <Pressable
+        onPress={() => navigation.navigate('Settings')}
+        style={styles.qrCodeView}>
+        <SettingICON width={24} height={24} />
       </Pressable>
     </View>
   );
@@ -190,14 +252,14 @@ const styles = StyleSheet.create({
   contactCard: {
     flexDirection: 'row',
     backgroundColor: colors.white,
-    borderBottomWidth:0.5,
-    borderColor:colors.lightGray,
+    borderBottomWidth: 0.5,
+    borderColor: colors.white,
     alignItems: 'center',
-    paddingBottom:'1%',
-    paddingTop:'3%',
-  
+    paddingBottom: '1%',
+    paddingTop: '3%',
+
   },
-  
+
   dialerProfileViewExt: {
     height: (matrics.screenAverage * 7) / 100,
     width: (matrics.screenAverage * 7) / 100,
@@ -217,7 +279,7 @@ const styles = StyleSheet.create({
   profileImage: {
     height: (matrics.screenWidth * 12) / 100,
     width: (matrics.screenWidth * 12) / 100,
-    borderRadius: (matrics.screenWidth * 6) / 100,
+    borderRadius: 16,
   },
 
   centerView: {
@@ -228,29 +290,29 @@ const styles = StyleSheet.create({
   myNameText: {
     color: colors.baseBlack,
     fontSize: fontSize.font18,
-    fontFamily: fontType.NunitoRegular,
+    fontFamily: fontType.manrope,
     marginBottom: (matrics.screenWidth * 0.8) / 100,
   },
 
   myStatusText: {
-    color: "#3ea884",
+    color: Colors.hex_3ea884,
     fontSize: fontSize.font13,
-    fontFamily: fontType.NunitoBold,
+    fontFamily: fontType.manrope_bold,
   },
 
   qrCodeView: {
     padding: '2%',
-    backgroundColor:colors.backColor,
-    borderRadius:15,
-    marginRight:'5%',
+    backgroundColor: Colors.f5,
+    borderRadius: 15,
+    marginRight: '4%',
     height: (matrics.screenWidth * 10) / 100,
     width: (matrics.screenWidth * 10) / 100,
-    alignItems:'center',
-    justifyContent:'center'
+    alignItems: 'center',
+    justifyContent: 'center'
   },
 
   qrCode: {
-    height: (matrics.screenWidth *4) / 100,
+    height: (matrics.screenWidth * 4) / 100,
     width: (matrics.screenWidth * 4) / 100,
     // marginHorizontal: matrics.screenWidth * 4 / 100,
   },

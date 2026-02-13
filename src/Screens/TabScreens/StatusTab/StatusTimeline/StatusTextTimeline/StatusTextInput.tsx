@@ -1,5 +1,6 @@
 import { StyleSheet, Text, TextInput, View } from 'react-native'
 import React from 'react'
+import { fontSize } from "../../../../../Theme/Fonts";
 
 const StatusTextInput = ({fontFamily , onChangeText , text , fontSize , maxCharacters }:any) => {
   return (
@@ -37,7 +38,7 @@ const styles = StyleSheet.create({
         textAlign:"center",
         paddingTop:0,
         paddingBottom:0,
-        fontSize:26,
+        fontSize: fontSize.font26,
         color:"white",
       },
 

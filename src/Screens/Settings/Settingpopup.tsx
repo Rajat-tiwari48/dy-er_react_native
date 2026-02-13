@@ -1,22 +1,28 @@
-import {View, Text, StyleSheet, FlatList, TextInput, Modal, Alert} from 'react-native';
-import React, {useEffect, useRef, useState} from 'react';
-import {InputField, PopupContainer} from '../../Component';
-import mainStyle from '../../Theme/Styles';
-import {colors, fontSize, fontType, matrics} from '../../Theme';
+import {
+  View,
+  Text,
+  StyleSheet,
+  FlatList,
+  TextInput,
+  Modal,
+  TouchableOpacity,
+  Dimensions,
+} from 'react-native';
+import React, { useEffect, useState } from 'react';
+import { useDispatch } from 'react-redux';
+import { colors, fontSize, fontType } from '../../Theme';
+import Colors from "../../Theme/Colors";
 
-import {useDispatch, useSelector} from 'react-redux';
-import Settingbutton from './Settingbutton';
-import {useNavigation} from '@react-navigation/native';
-import {updateGroupNames} from '../../Redux/Actions/DeviceDataAction';
-import { showMessage } from '../../Utils';
+const { width } = Dimensions.get('window');
 
 const Settingpopup = (props: any) => {
+  // --- Existing Logic Start ---
   const dispatch = useDispatch();
 
   const [dataArray, setGroups] = useState<any>(
     JSON.parse(JSON.stringify(props.groups)),
   );
-  const [error,setError]=useState(false)
+  const [error, setError] = useState(false);
 
   useEffect(() => {
     if (props.isOpen) {
@@ -25,7 +31,7 @@ const Settingpopup = (props: any) => {
   }, [props.groups, props.isOpen]);
 
   const _onChangeText = (text: string, item: any, index: number) => {
-    setError(false)
+    setError(false);
     const find_index = dataArray.findIndex((v: any, i: any) => {
       return v.id === item.id;
     });
@@ -36,172 +42,177 @@ const Settingpopup = (props: any) => {
     }
   };
 
-  // const onSave = (isCanceled: boolean) => {
-  //   props.onPress(dataArray, isCanceled);
-  // };
-
   const onSave = (isCanceled: boolean) => {
-    // Check if any input field is blank before proceeding
-    if(!isCanceled){
+    if (!isCanceled) {
       const isAnyBlank = dataArray.some((item: any) => item.name.trim() === '');
 
       if (isAnyBlank) {
-        // Alert.alert('Validation', 'Please fill in all fields before submitting.');
-        // showMessage("Please fill all group")
-        setError(true)
+        setError(true);
         return;
       }
-  
-      // If all fields are filled, call the onPress function passed as a prop
       props.onPress(dataArray, isCanceled);
-    }else{
-  
-      // If all fields are filled, call the onPress function passed as a prop
+    } else {
       props.onPress(dataArray, isCanceled);
     }
-   
   };
+  // --- Existing Logic End ---
 
-  const _renderInputs = ({item, index}: any) => {
+  // Updated Render Item to match Screenshot (Label top, Input bottom)
+  const _renderInputs = ({ item, index }: any) => {
     return (
-      <View style={styles.inputView}>
-        <Text style={styles.box1text}>Group {index + 1}</Text>
+      <View style={styles.inputContainer}>
+        <Text style={styles.inputLabel}>Group {index + 1}</Text>
         <TextInput
-          style={styles.inputStyle}
+          style={styles.textInput}
           maxLength={20}
           value={item.name}
           onChangeText={(text: string) => _onChangeText(text, item, index)}
+          placeholder={`Enter Group ${index + 1} Name`}
+          placeholderTextColor={Colors.hex_a0a0a0}
         />
       </View>
     );
   };
 
   return (
-
     <Modal
-    visible={props.isOpen}
-    onRequestClose={props.onClosed}
-    transparent={true}
-  >
-    <View style={styles.mainView}>
-      <View style={styles.subView}>
-      <Text
-        style={[styles.contactName]}>
-        {'Rename Groups'}
-      </Text>
-      <View style={styles.listView}>
-        <FlatList
-          data={dataArray.slice(4, 8)}
-          keyboardShouldPersistTaps="always"
-          renderItem={_renderInputs}
-        />
-      </View>
-      {error && 
-      <Text style={styles.errorMsg}>Enter all group names </Text>
-    }
-      <View
-        style={{
-          flexDirection: 'row',
-          justifyContent: 'center',
-          marginTop: '5%',
-        }}>
-       
-        <Settingbutton
-          title="Cancel"
-          style={[styles.btn]}
-          onPress={() => onSave(true)}
-        />
-         <Settingbutton
-          title="Submit"
-          style={styles.btn}
-          onPress={() => onSave(false)}
-        />
-      </View>
-      </View>
-    </View>
-  </Modal>
+      visible={props.isOpen}
+      onRequestClose={props.onClosed}
+      transparent={true}
+      animationType="fade">
+      <View style={styles.overlay}>
+        <View style={styles.popupContainer}>
+          {/* Header */}
+          <Text style={styles.headerTitle}>Rename Groups</Text>
 
+          {/* List of Inputs */}
+          <View style={styles.listContainer}>
+            <FlatList
+              data={dataArray.slice(4, 8)} // Keeping your existing slice logic
+              keyboardShouldPersistTaps="always"
+              renderItem={_renderInputs}
+              keyExtractor={(item, index) => index.toString()}
+              showsVerticalScrollIndicator={false}
+            />
+          </View>
+
+          {/* Error Message */}
+          {error && (
+            <Text style={styles.errorMsg}>Please enter all group names</Text>
+          )}
+
+          {/* Buttons */}
+          <View style={styles.buttonContainer}>
+            {/* Cancel Button (Outlined) */}
+            <TouchableOpacity
+              style={styles.cancelButton}
+              onPress={() => onSave(true)}>
+              <Text style={styles.cancelButtonText}>Cancel</Text>
+            </TouchableOpacity>
+
+            {/* Submit Button (Filled) */}
+            <TouchableOpacity
+              style={styles.submitButton}
+              onPress={() => onSave(false)}>
+              <Text style={styles.submitButtonText}>Submit</Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+      </View>
+    </Modal>
   );
 };
 
 const styles = StyleSheet.create({
-  btn: {
-    backgroundColor:colors.baseBlack,
-    width: (matrics.screenWidth * 25) / 100,
-    height: (matrics.screenWidth * 9) / 100,
-    alignItems: 'center',
-    marginLeft: '3%',
-    marginRight: '3%',
-    paddingBottom:'1%',
-    justifyContent: 'center',
-    alignContent:'center',
-    borderRadius: 55,
-    alignSelf: 'center',
-  },
-
-  mainView: {
+  overlay: {
     flex: 1,
+    backgroundColor: Colors.rgba_0_0_0_05,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: colors.inputBgOpacity,
   },
-  subView: {
+  popupContainer: {
     backgroundColor: colors.white,
-    width: (matrics.screenWidth * 75) / 100,
-    borderRadius: (matrics.screenWidth * 5) / 100,
-    paddingBottom:'10%'
-    // marginTop: matrics.screenWidth*50/100
+    width: width * 0.9, // 90% width
+    borderRadius: 20,
+    paddingVertical: 20,
+    paddingHorizontal: 20,
+    elevation: 5,
+    shadowColor: Colors.hex_000,
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.25,
+    shadowRadius: 3.84,
   },
-  contactName: {
-    color:"#000",
+  headerTitle: {
     fontSize: fontSize.font18,
     fontFamily: fontType.NunitoBold,
-    textAlign: 'center',
-    padding: '5%',
-    marginTop:'5%'
+    color: Colors.hex_333,
+    marginBottom: 20,
+    fontWeight: '700',
+    textAlign: 'left',
   },
-
-  box1: {
-    flexDirection: 'row',
-    gap: (matrics.screenWidth * 5) / 100,
+  listContainer: {
+    maxHeight: width * 1.2, // Prevent list from taking up too much space
   },
-
-  box1text: {
-    color: 'black',
-    alignSelf: 'center',
+  inputContainer: {
+    marginBottom: 15,
+  },
+  inputLabel: {
     fontSize: fontSize.font14,
-    fontWeight: 'bold',
-    marginLeft:'5%'
+    fontFamily: fontType.NunitoRegular,
+    color: Colors.hex_888, // Gray label color
+    marginBottom: 8,
+  },
+  textInput: {
+    borderWidth: 1,
+    borderColor: Colors.hex_e0e0e0, // Light gray border
+    borderRadius: 12,
+    paddingHorizontal: 15,
+    height: 50,
+    fontSize: fontSize.font16,
+    color: Colors.hex_333,
+    fontFamily: fontType.NunitoRegular,
+    backgroundColor: Colors.hex_fff,
   },
   errorMsg: {
     color: 'red',
-    alignSelf: 'center',
-    fontSize: fontSize.font14,
-    fontWeight: 'bold',
-    marginLeft:'5%'
-  },
-
-  inputView: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-around',
-    marginBottom: '5%',
-  },
-
-  inputStyle: {
-    width: matrics.screenWidth * 0.4,
-    backgroundColor: colors.inputBg,
-    borderRadius: 25,
-    height:(matrics.screenWidth * 10) / 100,
-    paddingLeft: 20,
-    marginRight:'7%',
-    fontSize: fontSize.font15,
-    color: colors.gray,
+    fontSize: fontSize.font12,
     fontFamily: fontType.NunitoRegular,
+    marginBottom: 10,
+    alignSelf: 'flex-start',
   },
-
-  listView: {
-    paddingTop: '5%',
+  buttonContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginTop: 20,
+    gap: 15,
+  },
+  cancelButton: {
+    flex: 1,
+    backgroundColor: Colors.hex_fff,
+    borderWidth: 1,
+    borderColor: Colors.hex_333,
+    borderRadius: 16,
+    paddingVertical: 12,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  cancelButtonText: {
+    color: Colors.hex_333,
+    fontSize: fontSize.font16,
+    fontFamily: fontType.NunitoBold,
+  },
+  submitButton: {
+    flex: 1,
+    backgroundColor: Colors.hex_333, // Dark background
+    borderRadius: 16,
+    paddingVertical: 12,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  submitButtonText: {
+    color: Colors.hex_fff,
+    fontSize: fontSize.font16,
+    fontFamily: fontType.NunitoBold,
   },
 });
 

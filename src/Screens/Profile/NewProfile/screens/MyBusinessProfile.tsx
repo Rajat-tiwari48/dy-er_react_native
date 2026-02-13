@@ -133,7 +133,7 @@
 
 //   return (
 //     <View style={styles.container}>
-//       <HeaderBack title="My Business Profile" backgroundColor='#f5f5f5'/>
+//       <HeaderBack title="My Business Profile" backgroundColor={Colors.f5}/>
 
 //       <ScrollView
 //         showsVerticalScrollIndicator={false}
@@ -187,7 +187,7 @@
 // const styles = StyleSheet.create({
 //   container: {
 //     flex: 1,
-//     backgroundColor: '#fff',
+//     backgroundColor: Colors.hex_fff,
 //   },
 //   scrollContent: {
 //     paddingBottom: 40,
@@ -197,25 +197,25 @@
 //     justifyContent: 'space-around',
 //     marginVertical: 12,
 //     borderBottomWidth: 1,
-//     borderColor: '#EDEDED',
+//     borderColor: Colors.hex_ededed,
 //   },
 //   tabButton: {
 //     paddingVertical: 8,
 //   },
 //   tabText: {
-//     fontSize: 15,
+//     fontSize: fontSize.font15,
 //     fontWeight: '500',
-//     color: '#999999',
-//     fontFamily: 'Manrope',
+//     color: Colors.hex_999999,
+//     fontFamily: fontType.Manrope,
 //   },
 //   activeTabButton: {
 //     borderBottomWidth: 2,
-//     borderColor: '#3D3D3D',
+//     borderColor: Colors.hex_3D3D3D,
 //   },
 //   activeTabText: {
-//     color: '#3D3D3D',
+//     color: Colors.hex_3D3D3D,
 //     fontWeight: '700',
-//     fontFamily: 'Manrope',
+//     fontFamily: fontType.Manrope,
 //   },
 // });
 
@@ -269,6 +269,8 @@ import HumanIcon from '../../../../Assets/icn/HumanBusinessProfileIcon.svg';
 import SwitchIcon from '../../../../Assets/icn/SwitchIcon.svg'; // Icon for switch button
 import HeaderBack from '../components/HeaderBack';
 import ProfileHeader from '../profileComponents/ProfileHeader';
+import Colors from "../../../../Theme/Colors";
+import { fontSize } from "../../../../Theme/Fonts";
 // import { ScrollView } from 'react-native-gesture-handler';
 
 interface business {
@@ -579,7 +581,7 @@ const MyBusinessProfile = (props: any) => {
   };
 
   return (
-    <SafeAreaView style={{flex: 1, backgroundColor: '#f5f5f5'}}>
+    <SafeAreaView style={{flex: 1, backgroundColor: Colors.f5}}>
       <HeaderBack title="My Business Profile" />
       <View style={{flex: 1}}>{renderContent()}</View>
 
@@ -599,57 +601,57 @@ const styles = StyleSheet.create({
   // Switch Profile Card Styles
   // Switch Profile Styles (Matching Reference UI)
   businessTitle: {
-    fontSize: 15,
-    fontFamily: 'Manrope-SemiBold',
-    color: '#3D3D3D',
+    fontSize: fontSize.font15,
+    fontFamily: fontType.manrope_semibold,
+    color: Colors.hex_3D3D3D,
   },
   businessWrapper: {
     paddingHorizontal: 16,
     // marginTop: 1,
-    backgroundColor: '#fff',
+    backgroundColor: Colors.hex_fff,
   },
   businessCard: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#FAFAFA',
-    // backgroundColor: '#fff',
+    backgroundColor: Colors.hex_fafafa,
+    // backgroundColor: Colors.hex_fff,
     padding: 14,
     borderRadius: 24,
     borderWidth: 1,
-    borderColor: '#F0F0F0',
+    borderColor: Colors.hex_f0f0f0,
     marginBottom: 16,
   },
   businessSubtitle: {
-    fontSize: 13,
+    fontSize: fontSize.font13,
     marginTop: 4,
-    color: '#7A7A7A',
-    fontFamily: 'Manrope-Regular',
+    color: Colors.hex_7A7A7A,
+    fontFamily: fontType.manrope_regular,
   },
   switchWrapper: {
     paddingHorizontal: 16,
     paddingVertical: 10,
     marginTop: 10,
-    // backgroundColor: '#fff',
+    // backgroundColor: Colors.hex_fff,
   },
   switchCard: {
     flexDirection: 'row',
     alignItems: 'center',
-    // backgroundColor: '#F9F9F9', // Light grey background like screenshot
+    // backgroundColor: Colors.hex_f9f9f9, // Light grey background like screenshot
     borderRadius: 30, // Pill shape
     paddingVertical: 12,
     paddingHorizontal: 16,
     borderWidth: 1,
-    // borderColor: '#F0F0F0',
+    // borderColor: Colors.hex_f0f0f0,
   },
   iconCircle: {
     width: 38,
     height: 38,
     borderRadius: 19,
-    backgroundColor: '#fff', // White circle behind icon
+    backgroundColor: Colors.hex_fff, // White circle behind icon
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 1,
-    borderColor: '#EFEFEF',
+    borderColor: Colors.grayDark,
   },
 
   switchLeft: {
@@ -661,17 +663,17 @@ const styles = StyleSheet.create({
     width: 36,
     height: 36,
     borderRadius: 18,
-    backgroundColor: '#fff',
+    backgroundColor: Colors.hex_fff,
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 1,
-    borderColor: '#eee',
+    borderColor: Colors.hex_eee,
   },
   switchName: {
-    fontSize: 14,
+    fontSize: fontSize.font14,
     fontWeight: '700',
-    color: '#333',
-    fontFamily: 'Manrope',
+    color: Colors.hex_333,
+    fontFamily: fontType.Manrope,
   },
 
   switchIconRight: {

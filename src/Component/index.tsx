@@ -9,7 +9,7 @@ import CustomImage from "./CustomImage"
 import SavedContactList from "./SavedContactList";
 import CallsTab from "./CallsTab";
 import CallsList from "./CallsList";
-import {AlphabetList} from "./SectionAlphabetList"
+import { AlphabetList } from "./SectionAlphabetList"
 import TabView from "./TabView";
 import ProfileTab from "./ProfileTab";
 import TimelineTab from "./TimelineTab";
@@ -23,6 +23,7 @@ import { Numberkeypad, ContactSnapView } from "./DialerViews";
 import PopupContainer from "./PopupContainer";
 import TimelineList from "./TimelineViews/TimelineList";
 import EmptyListView from "./EmptyListView";
+import FocusAwareStatusBar from "./FocusAwareStatusBar";
 
 export {
   InputField,
@@ -49,5 +50,6 @@ export {
   ContactSnapView,
   PopupContainer,
   TimelineList,
-  EmptyListView
+  EmptyListView,
+  FocusAwareStatusBar
 }

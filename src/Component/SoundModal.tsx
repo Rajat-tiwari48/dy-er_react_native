@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, { useState } from 'react';
 import {
   StyleSheet,
   Text,
@@ -7,11 +7,12 @@ import {
   Modal,
   FlatList,
 } from 'react-native';
-import {colors, fontSize, fontType} from '../Theme';
+import { colors, fontSize, fontType } from '../Theme';
 import NotificationSounds, {
   playSampleSound,
   stopSampleSound,
 } from 'react-native-notification-sounds';
+import Colors from "../Theme/Colors";
 
 const SoundModal = (props: any) => {
   const itemHeight = 40;
@@ -26,7 +27,7 @@ const SoundModal = (props: any) => {
   } = props;
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
 
-  const renderItem = ({item, index}: {item: any; index: number}) => (
+  const renderItem = ({ item, index }: { item: any; index: number }) => (
     <TouchableOpacity
       style={styles.itemContainer}
       onPress={() => {
@@ -59,7 +60,7 @@ const SoundModal = (props: any) => {
       }}>
       <View style={styles.overlay}>
         <View style={styles.popup}>
-          <Text style={[styles.buttonText, {marginVertical: '4%'}]}>
+          <Text style={[styles.buttonText, { marginVertical: '4%' }]}>
             {'Follow-up Ringtone'}
           </Text>
           <FlatList
@@ -75,12 +76,12 @@ const SoundModal = (props: any) => {
                 setVisible(false);
                 stopSampleSound()
               }}>
-              <Text style={[styles.buttonText, {fontSize: fontSize.font16}]}>
+              <Text style={[styles.buttonText, { fontSize: fontSize.font16 }]}>
                 {cancelButtonText || 'Cancel'}
               </Text>
             </TouchableOpacity>
             <TouchableOpacity style={[styles.button]} onPress={onSavePress}>
-              <Text style={[styles.buttonText, {fontSize: fontSize.font16}]}>
+              <Text style={[styles.buttonText, { fontSize: fontSize.font16 }]}>
                 {saveButtonText || 'Save'}
               </Text>
             </TouchableOpacity>
@@ -98,15 +99,15 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: 'rgba(0,0,0,0.5)',
+    backgroundColor: Colors.rgba_0_0_0_05,
   },
   popup: {
-    backgroundColor: '#fff',
+    backgroundColor: Colors.hex_fff,
     borderRadius: 10,
     width: '80%',
     maxHeight: '80%',
     padding: 20,
-    shadowColor: '#000',
+    shadowColor: Colors.hex_000,
     shadowOffset: {
       width: 0,
       height: 2,
@@ -144,7 +145,7 @@ const styles = StyleSheet.create({
     fontFamily: fontType.NunitoRegular,
     fontWeight: '700',
     textAlign: 'left',
-    color: '#000',
+    color: Colors.hex_000,
   },
   radioButtonContainer: {
     height: 20,

@@ -15,6 +15,8 @@ import Image from '../../Component/Image';
 import {defaultStyles as styles} from './styles';
 import type {Dimensions, SliderProps, SliderState} from './types';
 import { colors } from '../../Theme';
+import Colors from "../../Theme/Colors";
+import { fontSize } from "../../Theme/Fonts";
 
 export type {SliderProps} from './types';
 
@@ -181,12 +183,12 @@ export class Slider extends PureComponent<SliderProps, SliderState> {
         animationType: 'timing',
         debugTouchArea: false,
         trackMarks: [],
-        maximumTrackTintColor: '#b3b3b3',
+        maximumTrackTintColor: Colors.hex_b3b3b3,
         maximumValue: 1,
-        minimumTrackTintColor: '#3f3f3f',
+        minimumTrackTintColor: Colors.hex_3f3f3f,
         minimumValue: 0,
         step: 0,
-        thumbTintColor: '#343434',
+        thumbTintColor: Colors.hex_343434,
         trackClickable: true,
         value: 0,
         vertical: true,
@@ -908,8 +910,8 @@ export class Slider extends PureComponent<SliderProps, SliderState> {
 //     justifyContent: 'center',
 //   },
 //   txt: {
-//     fontSize: 10,
-//     color: '#000',
+//     fontSize: fontSize.font10,
+//     color: Colors.hex_000,
 //     padding: 0,
 //     textAlign: 'center',
 //   },

@@ -2,6 +2,8 @@ import React from 'react';
 import { View, Text, FlatList, StyleSheet, TouchableOpacity } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import HeaderBack from '../components/HeaderBack';
+import Colors from "../../../../Theme/Colors";
+import { fontSize } from "../../../../Theme/Fonts";
 
 const MyBusinessClients = () => {
   const navigation = useNavigation<any>();
@@ -41,24 +43,24 @@ const MyBusinessClients = () => {
 export default MyBusinessClients;
 
 const styles = StyleSheet.create({
-  app: { flex: 1, backgroundColor: '#fff' },
+  app: { flex: 1, backgroundColor: Colors.hex_fff },
   list: { padding: 16 },
   card: {
-    backgroundColor: '#fafafa',
+    backgroundColor: Colors.hex_fafafa,
     padding: 16,
     borderRadius: 8,
     marginBottom: 12,
     borderWidth: 1,
-    borderColor: '#eee',
+    borderColor: Colors.hex_eee,
   },
-  name: { fontSize: 16, fontWeight: '600', color: '#333' },
-  phone: { fontSize: 14, color: '#666', marginTop: 4 },
+  name: { fontSize: fontSize.font16, fontWeight: '600', color: Colors.hex_333 },
+  phone: { fontSize: fontSize.font14, color: Colors.hex_666, marginTop: 4 },
   addButton: {
-    backgroundColor: '#333',
+    backgroundColor: Colors.hex_333,
     margin: 16,
     paddingVertical: 14,
     borderRadius: 8,
     alignItems: 'center',
   },
-  addButtonText: { color: '#fff', fontSize: 14, fontWeight: '500' },
+  addButtonText: { color: Colors.hex_fff, fontSize: fontSize.font14, fontWeight: '500' },
 });

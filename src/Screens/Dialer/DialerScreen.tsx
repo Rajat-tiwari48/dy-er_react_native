@@ -19,6 +19,9 @@ import { useNavigation } from "@react-navigation/native";
 import Geolocation from 'react-native-geolocation-service';
 import { matrics } from "../../Theme";
 import { CustomImage } from "../../Component";
+import FocusAwareStatusBar from "../../Component/FocusAwareStatusBar";
+import Colors from "../../Theme/Colors";
+import { fontSize } from "../../Theme/Fonts";
 
 let typeCh=''
 const DialerScreen = (props: any) => {
@@ -389,7 +392,7 @@ const DialerScreen = (props: any) => {
         : `sms:/open?addresses=${item.phoneNumber}&body=${text}`;
 
     Linking.openURL(url);
-    setCallNote({...callNote, isOpen: false, selectedContact: null});
+    setCallNote({...callnote, isOpen: false, selectedContact: null});
   };
 
 
@@ -492,7 +495,7 @@ const DialerScreen = (props: any) => {
 
   return (
     // <View style={[mainStyle.screenContainer,{paddingBottom:'15%'}]}>
-    //   <View style={[mainStyle.screenContainer, {backgroundColor: '#F5F5F5'}]}>
+    //   <View style={[mainStyle.screenContainer, {backgroundColor: Colors.f5}]}>
     // <View style={styles.header}>
     //   <TouchableOpacity onPress={() => navigation.goBack()}>
     //     <CustomImage source={Icons.back} style={styles.backIcon} />
@@ -538,7 +541,9 @@ const DialerScreen = (props: any) => {
     //     onPress={(note:any,type:any)=>onSendCallNote(note,type)}
     //   /> 
     // </View>
-    <View></View>
+    <View>
+      <FocusAwareStatusBar backgroundColor={Colors.white} barStyle="dark-content" />
+    </View>
   );
 }
 
@@ -556,7 +561,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingTop: matrics.screenAverage * 3/100,
     paddingBottom: 16,
-    backgroundColor: '#ffffff',
+    backgroundColor: Colors.white,
   },
   backIcon: {
     width: 24,
@@ -564,8 +569,8 @@ const styles = StyleSheet.create({
     marginRight: 16,
   },
   headerTitle: {
-    fontSize: 20,
+    fontSize: fontSize.font20,
     fontWeight: '600',
-    color: '#262626',
+    color: Colors.hex_262626,
   },
 })

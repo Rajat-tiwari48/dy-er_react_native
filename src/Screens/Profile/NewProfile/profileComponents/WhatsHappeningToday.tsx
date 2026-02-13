@@ -8,6 +8,8 @@ import {
 } from 'react-native';
 import Icon from 'react-native-vector-icons/Ionicons';
 import InfoIcon from '../../../../Assets/icn/InfoIcon.svg';
+import Colors from "../../../../Theme/Colors";
+import { fontSize, fontType } from "../../../../Theme/Fonts";
 
 export interface WhatsHappeningTodayProps {
   title?: string;
@@ -46,7 +48,7 @@ const WhatsHappeningToday: React.FC<WhatsHappeningTodayProps> = ({
       <View style={styles.container}>
         {showInfoBox && (
           <View style={styles.infoBox}>
-            <InfoIcon width={20} height={20} fill="#000" />
+            <InfoIcon width={20} height={20} fill={Colors.hex_000} />
 
             <Text style={styles.infoText}>{infoText}</Text>
           </View>
@@ -56,7 +58,7 @@ const WhatsHappeningToday: React.FC<WhatsHappeningTodayProps> = ({
           placeholder={placeholder}
           style={styles.input}
           multiline
-          placeholderTextColor="#999"
+          placeholderTextColor={Colors.hex_999}
           value={status}
           onChangeText={setStatus}
         />
@@ -88,20 +90,20 @@ const styles = StyleSheet.create({
   },
   sectionTitle: {
     fontWeight: '500',
-    fontSize: 16,
-    color: '#7A7A7A',
+    fontSize: fontSize.font16,
+    color: Colors.hex_7A7A7A,
     marginBottom: 10,
   },
   container: {
-    backgroundColor: '#f5f5f5',
+    backgroundColor: Colors.f5,
     borderRadius: 12,
     padding: 14,
     borderWidth: 1,
-    borderColor: '#ececec',
+    borderColor: Colors.smokeWhite,
   },
   infoBox: {
     flexDirection: 'row',
-    backgroundColor: '#f5f5f5',
+    backgroundColor: Colors.f5,
     padding: 5,
     marginBottom: 12,
   },
@@ -110,22 +112,22 @@ const styles = StyleSheet.create({
     marginTop: 2,
   },
   infoText: {
-    fontFamily: 'Manrope',
+    fontFamily: fontType.Manrope,
     flex: 1,
-    fontSize: 14,
-    color: '#666666',
+    fontSize: fontSize.font14,
+    color: Colors.hex_666666,
     lineHeight: 18,
     fontWeight: '400',
     marginLeft: 8,
   },
   input: {
-    backgroundColor: '#fff',
+    backgroundColor: Colors.hex_fff,
     borderWidth: 1,
-    borderColor: '#9999',
+    borderColor: Colors.hex_9999,
     borderRadius: 10,
     padding: 12,
-    fontSize: 13,
-    color: '#333',
+    fontSize: fontSize.font13,
+    color: Colors.hex_333,
     minHeight: 60,
     textAlignVertical: 'top',
     marginTop: 6,
@@ -137,32 +139,32 @@ const styles = StyleSheet.create({
   resetBtn: {
     flex: 1,
     borderWidth: 1,
-    borderColor: '#bfbfbf',
+    borderColor: Colors.hex_bfbfbf,
     borderRadius: 12,
     paddingVertical: 12,
     alignItems: 'center',
     marginRight: 8,
-    backgroundColor: '#fff',
+    backgroundColor: Colors.hex_fff,
   },
   submitBtn: {
     flex: 1,
-    backgroundColor: '#333',
+    backgroundColor: Colors.hex_333,
     borderRadius: 12,
     paddingVertical: 12,
     alignItems: 'center',
     marginLeft: 8,
   },
   resetText: {
-    color: '#111',
+    color: Colors.hex_111,
     fontWeight: '500',
-    fontSize: 15,
-    fontFamily: 'Manrope',
+    fontSize: fontSize.font15,
+    fontFamily: fontType.Manrope,
   },
   submitText: {
-    color: '#fff',
+    color: Colors.hex_fff,
     fontWeight: '500',
-    fontSize: 15,
-    fontFamily: 'Manrope',
+    fontSize: fontSize.font15,
+    fontFamily: fontType.Manrope,
   },
 });
 

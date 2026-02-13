@@ -1,0 +1,4 @@
+    font4 : matrics.screenWidth * 1.07 / 100,
+    font9 : matrics.screenWidth * 2.40 / 100,
+    font17 : matrics.screenWidth * 4.53 / 100,
+    font38 : matrics.screenWidth * 10.13 / 100,

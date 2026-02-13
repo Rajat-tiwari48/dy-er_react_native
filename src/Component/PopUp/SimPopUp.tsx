@@ -7,6 +7,7 @@ import {
   Text,
 } from 'react-native';
 import { colors, fontSize, fontType } from '../../Theme';
+import Colors from "../../Theme/Colors";
 
 const SimPopUp = (props: any) => {
   const { visible, onClosed, onSim1Press, onSim2Press } = props;
@@ -44,14 +45,14 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: 'rgba(0,0,0,0.5)',
+    backgroundColor: Colors.rgba_0_0_0_05,
   },
   popup: {
-    backgroundColor: '#fff',
+    backgroundColor: Colors.hex_fff,
     borderRadius: 10,
     width: '80%',
     padding: 20,
-    shadowColor: '#000',
+    shadowColor: Colors.hex_000,
     shadowOffset: {
       width: 0,
       height: 2,

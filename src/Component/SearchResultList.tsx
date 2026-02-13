@@ -6,8 +6,9 @@ import {
   ActivityIndicator,
   Alert,
   Pressable,
+  StyleSheet, // Added StyleSheet
 } from 'react-native';
-import styles from './Styles';
+import styles from './Styles'; // Keeping original styles for fallback
 import ProfileImage from './ProfileImage';
 import {Icons, Images, colors, fontSize, matrics, url} from '../Theme';
 import CustomImage from './CustomImage';
@@ -22,6 +23,9 @@ import {
   checkContactInLocalDBOldFriend,
 } from '../LocalDB/ContactDB';
 import moment from 'moment';
+import Colors from "../Theme/Colors";
+import { fontType } from "../Theme/Fonts";
+import { getServiceImage } from '../Utils/ServiceImageMapping';
 
 const SearchResultList = (props: any) => {
   const {
@@ -35,7 +39,6 @@ const SearchResultList = (props: any) => {
     onDataChange,
   } = props;
 
-  // console.log('mydata',data)
   const navigation: any = useNavigation();
   const [list, setList] = useState(data);
   const userData = useSelector((state: any) => state.user.userData);
@@ -43,32 +46,21 @@ const SearchResultList = (props: any) => {
   const dispatch = useDispatch();
 
   const isContactSelected = (item: any) => {
-    console.log('selectedArray' + JSON.stringify(selectedContact));
     const i = selectedContact.findIndex((v: {phoneNumber: any}, i: any) => {
       return v.phoneNumber === item.phoneNumber;
     });
-
     return i !== -1;
   };
 
   const AddInsights = (item: any) => {
-    console.log('item', JSON.stringify(item));
+    if (!socket.connected) return;
 
-    if (!socket.connected) {
-      // showMessage('Oops!, Socket not connected');
-      return;
-    }
-    // setIsasked(true);
     const body = {
       type: 'click',
       receiverId: item.businessUser._id,
       token: userData.token,
     };
-
-    console.log('body clickc', JSON.stringify(body));
-
     socket.emit('updateInsights', body, confirmInsights);
-
     suggestionArray(item, filter);
     navigation.navigate('BusinessProfile', {
       data: item,
@@ -76,14 +68,13 @@ const SearchResultList = (props: any) => {
       comingFrom: 'services',
     });
   };
+
   const confirmInsights = (response: any) => {
     console.log('res click', JSON.stringify(response));
   };
-  const onPressItem = (item: any, index: any) => {
-    console.log('item', JSON.stringify(item));
 
+  const onPressItem = (item: any, index: any) => {
     if (type === 'option') {
-      console.log(type + '==>', item);
       onSelectContact(item, index);
     } else {
       if (filter === 10) {
@@ -105,10 +96,7 @@ const SearchResultList = (props: any) => {
           });
         }
       } else {
-        // console.log("savedContact friend",item.firstName+" filter "+filter);
-
         suggestionArray(item, filter);
-
         if (item.profileType == 2) {
           navigation.navigate('BusinessProfile', {
             data: item,
@@ -135,17 +123,15 @@ const SearchResultList = (props: any) => {
     if (filter === 12 || filter === 10) return true;
     else false;
   };
+
   const openProfileImage = (item: any) => {
     if (item.profile) {
       let uri = url.ImageURL + item.profile;
       navigation.navigate('ImageViewer', {data: uri});
-    } else {
     }
   };
 
   const getStatus = (item: any) => {
-    // console.log("<<<<<<item>>>",JSON.stringify(item));
-    // Further check if the profile should be taken from the business user
     if (
       item.fromBusinessUser &&
       item.businessUser &&
@@ -162,9 +148,6 @@ const SearchResultList = (props: any) => {
             'YYYY-MM-DD HH:mm:ss',
             'Asia/Kolkata',
           );
-
-          // console.log("current time ",currentDateTime);
-          // console.log("coming tiome",inputDateTime);
           const localTime = moment
             .utc(date)
             .tz('Asia/Kolkata')
@@ -185,21 +168,19 @@ const SearchResultList = (props: any) => {
   };
 
   const profilePic = (item: any) => {
-    // Check if the item has a profile picture
-    if (item.profile && item.profile.length > 0) {
-      console.log('1');
+    // If it's a service, try to get local image first or as override
+    if (filter === 10 && item.businessUser?.category) {
+      const localImg = getServiceImage(item.businessUser.category);
+      if (localImg) return localImg;
+    }
 
-      // Further check if the profile should be taken from the business user
+    if (item.profile && item.profile.length > 0) {
       if (item.businessUser && item.businessUser.profile) {
-        console.log('2');
         return {uri: url.ImageURL + item.businessUser.profile};
       } else {
-        console.log('3');
         return {uri: url.ImageURL + item.profile};
       }
     } else {
-      // If no profile, return the first letter of the firstName or a placeholder
-      console.log('4');
       return Images.dummy1;
     }
   };
@@ -230,70 +211,95 @@ const SearchResultList = (props: any) => {
     }
   };
 
+  // --- RENDER ITEM ---
   const renderItem = ({item, index}: any) => {
-    console.log('Business itemm==> ', JSON.stringify(item));
+    
+    // Check if this is a "Service" item (Filter 10)
+    const isService = filter === 10; 
 
     return (
       <CustomButton
-        style={styles.resultCard}
+        style={[styles.resultCard, isService && localStyles.serviceCard]} // Apply specific card style for services
         onPress={() => {
           onPressItem(item, index);
         }}>
+        
+        {/* Profile Image */}
         <Pressable onPress={() => openProfileImage(item)}>
           <ProfileImage
-            source={profilePic(item)} // Directly use the profilePic function return value
+            source={profilePic(item)}
+            // Force rounded square for services
+            style={isService ? localStyles.serviceImage : undefined} 
+            imageStyle={isService ? localStyles.serviceImage : undefined}
           />
         </Pressable>
-        <View style={styles.resultCenterView}>
-          <Text style={styles.resultUsername}>
-            {filter === 10
-              ? item.businessUser.buisnessname
-              : item.firstName + ' ' + item.lastName}
-          </Text>
 
+        {/* Center Content */}
+        <View style={styles.resultCenterView}>
+          
+          {/* Header Row: Name & Rating (For Services) */}
+          <View style={isService ? localStyles.headerRow : null}>
+            
+            {/* NAME */}
+            <Text 
+              style={[styles.resultUsername, isService && { flex: 1, marginRight: 5 }]} 
+              numberOfLines={1}
+            >
+              {filter === 10
+                ? item.businessUser.buisnessname
+                : item.firstName + ' ' + item.lastName}
+            </Text>
+
+            {/* RATING PILL (Only for Services) */}
+            {isService && item.averageRating !== undefined && (
+               <View style={localStyles.ratingContainerTopRight}>
+                  <View style={localStyles.ratingPill}>
+                      <Text style={localStyles.ratingText}>
+                        {Number(item.averageRating).toFixed(1)} ★
+                      </Text>
+                  </View>
+                  <Text style={localStyles.ratingCountText}>
+                      ({item.ratingsCount})
+                  </Text>
+               </View>
+            )}
+          </View>
+
+          {/* Subtitle / Phone */}
           {!isFilter4or2() && (
             <Text style={styles.resultUserCompany}>{getPhoneNumber(item)}</Text>
           )}
 
+          {/* Content Specific to Services (Filter 10) */}
           {filter === 10 ? (
             <>
-              <Text style={styles.categoryText}>
+              {/* Category • Distance */}
+              <Text style={localStyles.categoryText}>
                 {item.businessUser.category} • {((item.businessUser.distance / 1000).toFixed(2))}{' km away'}
               </Text>
+
+              {/* Description */}
               <Text
-                style={[
-                  styles.categoryText,
-                  {
-                    fontSize: fontSize.font13,
-                    color: colors.gray,
-                    marginVertical: '1%',
-                    marginBottom: '4%',
-                  },
-                ]}
+                style={localStyles.descriptionText}
                 numberOfLines={2}>
-                {
-                  item.businessUser.description 
-                }
+                {item.businessUser.description || "All services available"}
               </Text>
-              <View style={styles.ratingContainer}>
-                <Text style={styles.rating}>
-                  {/* {item.averageRating} ★ */}
-                  {item.averageRating.toFixed(1)} ★
-                </Text>
-                <Text style={styles.reviews}>({item.ratingsCount})</Text>
-              </View>
+              
+              {/* REMOVED: Old Rating Container from bottom */}
             </>
           ) : (
+            // Logic for Non-Service items (Old Friend, etc.)
             <>
               {getAddress(item) && (
                 <Text style={styles.resultCity}>{getAddress(item)}</Text>
               )}
-
               {getStatus(item).length > 0 && (
                 <Text style={styles.resultCity}>{getStatus(item)}</Text>
               )}
             </>
           )}
+
+          {/* Logic for "Old Friend" (Filter 12) Buttons */}
           {!checkContactInLocalDBOldFriend(item) && (
             <>
               {filter === 12 && (
@@ -332,17 +338,21 @@ const SearchResultList = (props: any) => {
           )}
         </View>
 
-        <CustomImage
-          source={
-            type === 'option'
-              ? isContactSelected(item)
-                ? Icons.selectedRadio
-                : Icons.emptyRadio
-              : Icons.rightArrowGray
-          }
-          style={styles.resultNextIcon}
-          tintColor={colors.color6}
-        />
+        {/* Right Arrow / Radio Icon */}
+        {/* HIDE arrow for Services to match screenshot */}
+        {!isService && (
+            <CustomImage
+            source={
+                type === 'option'
+                ? isContactSelected(item)
+                    ? Icons.selectedRadio
+                    : Icons.emptyRadio
+                : Icons.rightArrowGray
+            }
+            style={styles.resultNextIcon}
+            tintColor={colors.color6}
+            />
+        )}
       </CustomButton>
     );
   };
@@ -369,17 +379,13 @@ const SearchResultList = (props: any) => {
       token: userData.token,
     };
     socket.emit('ShareContacts', body, confirmSingleShared);
-
-    // item.connection = "pending"
-    const modifiedObject = {...item, connection: 'pending'}; // Change 'value' to the new value
+    const modifiedObject = {...item, connection: 'pending'}; 
     onDataChange(modifiedObject, index);
   };
+
   const confirmSingleShared = (response: any) => {
-    //
     setIsasked(true);
     showMessage('Connection Request send successfully');
-
-    // dispatch(updateProfileTimeline(response.data))
   };
 
   const separator = () => {
@@ -401,7 +407,7 @@ const SearchResultList = (props: any) => {
   };
 
   return (
-    <View style={{marginTop: '5%', flex: 1, marginHorizontal: '2%'}}>
+    <View style={{marginTop: '5%', flex: 1, marginHorizontal: '1'}}>
       <FlashList
         data={data}
         extraData={selectedContact}
@@ -417,3 +423,55 @@ const SearchResultList = (props: any) => {
 };
 
 export default SearchResultList;
+
+// --- Local Styles to override/add to existing styles ---
+const localStyles = StyleSheet.create({
+  serviceCard: {
+     alignItems: 'flex-start',
+    //  paddingVertical: 6,
+  },
+  serviceImage: {
+    width: 40,
+    height: 40,
+    borderRadius: 12, // Rounded Square
+  },
+  headerRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'flex-start',
+    marginBottom: 2
+  },
+  ratingContainerTopRight: {
+      flexDirection: 'row',
+      alignItems: 'center',
+  },
+  ratingPill: {
+      backgroundColor: Colors.hex_000, // Black background
+      borderRadius: 12,
+      paddingHorizontal: 8,
+      paddingVertical: 2,
+      marginRight: 4,
+  },
+  ratingText: {
+      color: Colors.hex_fff,
+      fontSize: fontSize.font11,
+      fontWeight: 'bold',
+      fontFamily: fontType.manrope,
+  },
+  ratingCountText: {
+      color: Colors.hex_888,
+      fontSize: fontSize.font12,
+      fontFamily: fontType.manrope,
+  },
+  categoryText: {
+    color: Colors.hex_666,
+    fontSize: fontSize.font13,
+    fontFamily: fontType.manrope,
+    marginBottom: 4,
+  },
+  descriptionText: {
+    color: Colors.hex_999,
+    fontSize: fontSize.font12,
+    fontFamily: fontType.manrope,
+  }
+});

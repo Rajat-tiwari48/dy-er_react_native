@@ -2,6 +2,8 @@ import React from "react";
 import { View, Text, TouchableOpacity, StyleSheet } from "react-native";
 import MultiRingAvatar from "./MultiRingAvatar";
 import { widthPercentageToDP as wp } from "react-native-responsive-screen";
+import Colors from "../../../../Theme/Colors";
+import { fontType } from "../../../../Theme/Fonts";
 
 interface HypeCardProps {
   image: string;
@@ -50,14 +52,14 @@ const styles = StyleSheet.create({
   nameText: {
     fontSize: wp("4.2%"),
     fontWeight: "700",
-    fontFamily: "Manrope",
-    color: "#3D3D3D",
+    fontFamily: fontType.Manrope,
+    color: Colors.hex_3D3D3D,
     marginBottom: wp("1%"),
   },
   timeText: {
     fontSize: wp("3.7%"),
     color: "gray",
-    fontFamily: "Manrope",
+    fontFamily: fontType.Manrope,
     fontWeight: "400",
   },
 });

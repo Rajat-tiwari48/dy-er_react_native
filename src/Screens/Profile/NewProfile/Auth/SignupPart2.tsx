@@ -7,6 +7,7 @@ import {
   TextInput,
   TouchableOpacity,
 } from "react-native";
+import FocusAwareStatusBar from "../../../../Component/FocusAwareStatusBar";
 import { BottomSheet } from "../../../../Component";
 import { useDispatch, useSelector } from "react-redux";
 import { bloodGroups, checkEmail, showMessage } from "../../../../Utils";
@@ -14,6 +15,8 @@ import { callApiFormdata } from "../../../../Utils/ApiConfig";
 import { updateLoaderStatus, updateUserData } from "../../../../Redux/Actions/UserAction";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { CommonActions } from "@react-navigation/native";
+import Colors from "../../../../Theme/Colors";
+import { fontSize, fontType } from "../../../../Theme/Fonts";
 
 const SignupPart2 = ({ navigation }: any) => {
   const dispatch = useDispatch();
@@ -45,6 +48,8 @@ const SignupPart2 = ({ navigation }: any) => {
 
   // ---------------- SAVE BUTTON ----------------
   const onNext = () => {
+    console.log("userData", userData);
+    console.log("save pressed");
     if (!validate()) return;
 
     dispatch(updateLoaderStatus(true));
@@ -113,11 +118,13 @@ const SignupPart2 = ({ navigation }: any) => {
       .catch((err) => {
         dispatch(updateLoaderStatus(false));
         showMessage("Oops " + err);
+        console.log("error", err);
       });
   };
 
   return (
     <SafeAreaView style={styles.container}>
+      <FocusAwareStatusBar backgroundColor={Colors.f5} barStyle="dark-content" />
 
       <Text style={styles.title}>
         Hi! {userData.firstName} {userData.lastName}
@@ -134,7 +141,7 @@ const SignupPart2 = ({ navigation }: any) => {
       <Text style={styles.label}>Email Id</Text>
       <TextInput
         placeholder="john.doe@example.com"
-        placeholderTextColor="#9B9B9B"
+        placeholderTextColor={Colors.hex_9B9B9B}
         keyboardType="email-address"
         style={styles.input}
         onChangeText={setEmail}
@@ -145,7 +152,7 @@ const SignupPart2 = ({ navigation }: any) => {
       <Text style={styles.label}>UPI Id (optional)</Text>
       <TextInput
         placeholder="Enter your UPI Id"
-        placeholderTextColor="#9B9B9B"
+        placeholderTextColor={Colors.hex_9B9B9B}
         style={styles.input}
         onChangeText={setUpi}
         ref={upiRef}
@@ -222,60 +229,60 @@ export default SignupPart2;
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#F5F5F5",
+    backgroundColor: Colors.f5,
     paddingHorizontal: 24,
     justifyContent: "center",
   },
 
   title: {
-    fontSize: 16,
-    fontFamily: "Manrope-Bold",
-    color: "#3D3D3D",
+    fontSize: fontSize.font16,
+    fontFamily: fontType.manrope_bold,
+    color: Colors.hex_3D3D3D,
     marginBottom: 4,
     fontWeight: "700",
   },
 
   subtitle: {
-    fontSize: 14,
-    fontFamily: "Manrope-Regular",
-    color: "#3D3D3D",
+    fontSize: fontSize.font14,
+    fontFamily: fontType.manrope_regular,
+    color: Colors.hex_3D3D3D,
     marginBottom: 10,
     fontWeight: "500",
   },
 
   label: {
-    fontSize: 14,
-    color: "#666666",
+    fontSize: fontSize.font14,
+    color: Colors.hex_666666,
     marginBottom: 6,
     marginTop: 14,
-    fontFamily: "Manrope-SemiBold",
+    fontFamily: fontType.manrope_semibold,
   },
 
   input: {
     height: 48,
-    backgroundColor: "#FFFFFF",
+    backgroundColor: Colors.white,
     borderRadius: 14,
     paddingHorizontal: 14,
-    fontSize: 15,
+    fontSize: fontSize.font15,
     borderWidth: 1.3,
-    borderColor: "#D9D9D9",
-    fontFamily: "Manrope-Regular",
+    borderColor: Colors.hex_d9d9d9,
+    fontFamily: fontType.manrope_regular,
   },
 
   inputReadonly: {
     height: 48,
-    backgroundColor: "#FFFFFF",
+    backgroundColor: Colors.white,
     borderRadius: 14,
     paddingHorizontal: 14,
     justifyContent: "center",
     borderWidth: 1.3,
-    borderColor: "#D9D9D9",
+    borderColor: Colors.hex_d9d9d9,
   },
 
   readonly: {
-    fontSize: 15,
-    fontFamily: "Manrope-SemiBold",
-    color: "#000",
+    fontSize: fontSize.font15,
+    fontFamily: fontType.manrope_semibold,
+    color: Colors.hex_000,
   },
 
   radioContainer: {
@@ -297,16 +304,16 @@ const styles = StyleSheet.create({
     height: 18,
     borderRadius: 9,
     borderWidth: 2,
-    borderColor: "#666666",
+    borderColor: Colors.hex_666666,
     marginRight: 8,
   },
 
-  circleFilled: { backgroundColor: "#000" , borderColor: "#0000",borderWidth: 1 },
+  circleFilled: { backgroundColor: Colors.hex_000, borderColor: Colors.hex_0000, borderWidth: 1 },
 
   radioText: {
-    fontSize: 14,
-    fontFamily: "Manrope-Regular",
-    color: "#666666",
+    fontSize: fontSize.font14,
+    fontFamily: fontType.manrope_regular,
+    color: Colors.hex_666666,
   },
 
   buttonRow: {
@@ -318,30 +325,30 @@ const styles = StyleSheet.create({
   cancelBtn: {
     width: "47%",
     borderWidth: 1.3,
-    borderColor: "#3D3E3B",
+    borderColor: Colors.hex_3D3E3B,
     paddingVertical: 14,
     borderRadius: 16,
     alignItems: "center",
-    backgroundColor: "#FFFFFF",
+    backgroundColor: Colors.white,
   },
 
   saveBtn: {
     width: "47%",
-    backgroundColor: "#3D3E3B",
+    backgroundColor: Colors.hex_3D3E3B,
     paddingVertical: 14,
     borderRadius: 16,
     alignItems: "center",
   },
 
   cancelText: {
-    fontSize: 15,
-    fontFamily: "Manrope-SemiBold",
-    color: "#3D3E3B",
+    fontSize: fontSize.font15,
+    fontFamily: fontType.manrope_semibold,
+    color: Colors.hex_3D3E3B,
   },
 
   saveText: {
-    fontSize: 15,
-    fontFamily: "Manrope-SemiBold",
-    color: "#FFFFFF",
+    fontSize: fontSize.font15,
+    fontFamily: fontType.manrope_semibold,
+    color: Colors.white,
   },
 });

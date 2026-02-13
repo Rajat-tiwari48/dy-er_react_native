@@ -8,6 +8,7 @@ import {
 } from 'react-native';
 import {widthPercentageToDP as wp} from 'react-native-responsive-screen';
 import AddIcon from '../../../../Assets/icn/add1.svg';
+import Colors from "../../../../Theme/Colors";
 
 interface FloatingActionMenuProps {
   buttons: {icon: any; onPress: () => void}[];
@@ -18,7 +19,7 @@ interface FloatingActionMenuProps {
 
 const FloatingActionMenu: React.FC<FloatingActionMenuProps> = ({
   buttons,
-  color = '#3D3D3D',
+  color = Colors.hex_3D3D3D,
   bottomOffset = 30,
 }) => {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -92,7 +93,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
   },
-  icon: {width: wp('6.5%'), height: wp('6.5%'), tintColor: '#ffff'},
+  icon: {width: wp('6.5%'), height: wp('6.5%'), tintColor: Colors.hex_ffff},
 });
 
 export default FloatingActionMenu;

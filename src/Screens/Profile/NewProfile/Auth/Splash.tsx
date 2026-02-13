@@ -9,16 +9,16 @@ import {
   Platform,
   NativeModules,
 } from 'react-native';
-// import mainStyle from '../../Theme/Styles';
+import mainStyle from '../../Theme/Styles';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {useDispatch, useSelector} from 'react-redux';
-// import {
-//   updateLinkData,
-//   updateSwitchProfile,
-//   updateUserData,
-// } from '../../Redux/Actions/UserAction';
+import {
+  updateLinkData,
+  updateSwitchProfile,
+  updateUserData,
+} from '../../Redux/Actions/UserAction';
 import {CommonActions} from '@react-navigation/native';
-// import {colors, url} from '../../Theme';
+import {colors, url} from '../../Theme';
 import {
   PERMISSIONS,
   RESULTS,
@@ -27,54 +27,33 @@ import {
   request,
   requestMultiple,
 } from 'react-native-permissions';
-// import {
-//   getCallLogs,
-//   getContactsAction,
-//   getContactsShort,
-//   LOAD_JSON_CONTACTS,
-//   updateGroupNames,
-// } from '../../Redux/Actions/DeviceDataAction';
+import {
+  getCallLogs,
+  getContactsAction,
+  getContactsShort,
+  updateGroupNames,
+} from '../../Redux/Actions/DeviceDataAction';
 import {LogLevel, OneSignal} from 'react-native-onesignal';
-// import {UPDATE_FREQUENT_STATUS} from '../../Redux/Constants';
+import {UPDATE_FREQUENT_STATUS} from '../../Redux/Constants';
 import branch from 'react-native-branch';
-// import store from '../../Redux/Store';
-// import {
-//   checkContactInLocalDBNum,
-//   getContactInLocalDBWithNumber,
-// } from '../../LocalDB/ContactDB';
-// import {normalizePhoneNumber} from '../../Utils';
+import store from '../../Redux/Store';
+import {
+  checkContactInLocalDBNum,
+  getContactInLocalDBWithNumber,
+} from '../../LocalDB/ContactDB';
+import {normalizePhoneNumber} from '../../Utils';
 const {ContactsModule} = NativeModules;
-// import {GLOBAL_VARIABLE} from '../../Navigation/StackNavigator';
+import {GLOBAL_VARIABLE} from '../../Navigation/StackNavigator';
 import * as Sentry from '@sentry/react-native';
-import store from '../../../../Redux/Store';
-import { getCallLogs, normalizePhoneNumber } from '../../../../Utils';
-import { checkContactInLocalDBNum, getContactInLocalDBWithNumber } from '../../../../LocalDB/ContactDB';
-import { LOAD_JSON_CONTACTS, UPDATE_FREQUENT_STATUS } from '../../../../Redux/Constants';
-import { GLOBAL_VARIABLE } from '../../../../Navigation/StackNavigator';
-import { updateLinkData, updateSwitchProfile, updateUserData } from '../../../../Redux/Actions/UserAction';
-import { updateGroupNames } from '../../../../Redux/Actions/DeviceDataAction';
-import mainStyle from '../../../../Theme/Styles';
-import { colors } from '../../../../Theme';
 
 const Splash = (props: any) => {
   const {navigation} = props;
   const dispatch = useDispatch();
   const [navigateBool, setNavigateBool] = useState(false);
-  // const isLoaded = useSelector((state: any) => state.deviceData.isContactsLoaded);
-
 
   let linkData: any = null;
-//   useEffect(() => {
-//   if (!isLoaded) return;   // ⛔ अभी load नहीं हुआ → navigate मत करो
-
-//   console.log("✅ Contacts loaded in Splash → Now navigating...");
-
- 
-//   // getLocalData(); a
-// }, [isLoaded]);
 
   useEffect(() => {
-    // if (!isLoaded) return;
     branch.subscribe({
       onOpenStart: ({uri, cachedInitialEvent}: any) => {},
       onOpenComplete: ({error, params, uri}: any) => {
@@ -152,7 +131,7 @@ const Splash = (props: any) => {
     return false;
   };
 
-  const handleNotificationClick = (event: any) => {
+  const handleNotificationClick = event => {
     console.log('Notification clicked:', event);
     setNavigateBool(true);
 
@@ -214,13 +193,6 @@ const Splash = (props: any) => {
     checkDialer();
     // checkPermission();
   }, []);
-//   useEffect(() => {
-//     console.log("🔵 Dispatching JSON Load at App Start");
-//     dispatch({ type: LOAD_JSON_CONTACTS });   // ← सबसे पहले
-
-//     checkDialer();   // permissions, login logic बाद में
-// }, []);
-
 
   const checkDialer = async () => {
     try {
@@ -287,40 +259,8 @@ const Splash = (props: any) => {
             ) {
               getLocalData();
               console.log('1', '1');
-              // console.log("📌 Permissions granted → Checking JSON...");
 
-              // handleJSONLoad();
-
-              // dispatch(getContactsAction({type: 'SET'}));
-              // dispatch({ type: LOAD_JSON_CONTACTS });
-    //           ContactsModule.getContacts(() => {
-    // console.log("📁 contacts.json created, now loading JSON...");
-    // dispatch({ type: LOAD_JSON_CONTACTS });  // अब file exist करेगी
-    // dispatch(getCallLogs({ limit: 200 }));
-// });
-// 🔥 Background contact loading start
-console.log("Background me contact loading start.");
-
-// Redux flag ON
-dispatch({ type: "SET_CONTACTS_LOADED", payload: true });
-
-// Background async load (Splash wait नहीं करेगा)
-setTimeout(() => {
-  ContactsModule.getContacts(() => {
-
-    console.log("✔ Contacts Loaded Successfully in Background");
-
-    // JSON load (instant)
-    dispatch({ type: LOAD_JSON_CONTACTS });
-
-    // Redux flag OFF
-    dispatch({ type: "SET_CONTACTS_LOADED", payload: false });
-
-    // call logs bhi load kar do
-    // dispatch(getCallLogs({ limit: 200 }));
-  });
-}, 100);
-
+              dispatch(getContactsAction({type: 'SET'}));
               // dispatch(getCallLogs({ limit: 200 }))
             } else {
               Alert.alert(
@@ -345,41 +285,8 @@ setTimeout(() => {
         } else {
           getLocalData();
           console.log('2', navigateBool);
-          // console.log("📌 Permissions granted → Checking JSON...");
-
-              // handleJSONLoad();
-          // dispatch(getContactsAction({type: 'SET'}));
-          // dispatch({ type: LOAD_JSON_CONTACTS });
-  //          ContactsModule.getContacts(() => {
-  //    console.log("📁 contacts.json created (existing case)");
-  //    dispatch({ type: LOAD_JSON_CONTACTS });
-  //    dispatch(getCallLogs({ limit: 200 }));
-  //  });
-  // 🔥 Background contact loading start
-console.log("Background me contact loading start.");
-
-// Redux flag ON
-dispatch({ type: "SET_CONTACTS_LOADED", payload: true });
-
-// Background async load (Splash wait नहीं करेगा)
-setTimeout(() => {
-  ContactsModule.getContacts(() => {
-
-    console.log("✔ Contacts Loaded Successfully in Background");
-
-    // JSON load (instant)
-    dispatch({ type: LOAD_JSON_CONTACTS });
-
-    // Redux flag OFF
-    dispatch({ type: "SET_CONTACTS_LOADED", payload: false });
-
-    // call logs bhi load kar do
-    // dispatch(getCallLogs({ limit: 200 }));
-  });
-}, 100);
-
-
-          // dispatch(getCallLogs({limit: 200}));
+          dispatch(getContactsAction({type: 'SET'}));
+          dispatch(getCallLogs({limit: 200}));
         }
       });
     } else {
@@ -389,30 +296,9 @@ setTimeout(() => {
             if (res[PERMISSIONS.IOS.CONTACTS] == RESULTS.GRANTED) {
               getLocalData();
               console.log('3', '3');
-              // dispatch(getContactsAction({type: 'SET'}));
-              // dispatch({ type: LOAD_JSON_CONTACTS });
-              // dispatch(getCallLogs({limit: 200}));
-              // console.log("📌 Permissions granted → Checking JSON...");
-
-              // handleJSONLoad();
-//               ContactsModule.getContacts(() => {
-//     console.log("📁 contacts.json created (OR updated), now loading JSON...");
-//     dispatch({ type: LOAD_JSON_CONTACTS });
-//     dispatch({ type: "SET_CONTACTS_LOADED", payload: false });
-//     dispatch(getCallLogs({ limit: 200 }));
-// });
-console.log("Background me contact loading start.");
-dispatch({ type: "SET_CONTACTS_LOADING", payload: true });
-
-setTimeout(() => {
-  ContactsModule.getContacts(() => {
-    console.log("✔ Contacts Loaded Successfully");
-    dispatch({ type: LOAD_JSON_CONTACTS });
-    dispatch({ type: "SET_CONTACTS_LOADING", payload: false });
-    // dispatch(getCallLogs({ limit: 200 }));
-  });
-}, 100);
-//             } else {
+              dispatch(getContactsAction({type: 'SET'}));
+              dispatch(getCallLogs({limit: 200}));
+            } else {
               Alert.alert(
                 'Dear User,',
                 "You can't use this app without contact & call logs permission. Go to setting and allow required permission & restart the app.",
@@ -435,58 +321,12 @@ setTimeout(() => {
         } else {
           console.log('4', '4');
           getLocalData();
-          // dispatch(getContactsAction({type: 'SET'}));
-          // dispatch({ type: LOAD_JSON_CONTACTS });
-          // console.log("📌 Permissions granted → Checking JSON...");
-
-          //     // handleJSONLoad();
-
-          // dispatch(getCallLogs({limit: 200}));
-          // 🔥 Background contact loading start
-console.log("Background me contact loading start.");
-
-// Redux flag ON
-dispatch({ type: "SET_CONTACTS_LOADING", payload: true });
-
-// Background async load (Splash wait नहीं करेगा)
-setTimeout(() => {
-  ContactsModule.getContacts(() => {
-
-    console.log("✔ Contacts Loaded Successfully in Background");
-
-    // JSON load (instant)
-    dispatch({ type: LOAD_JSON_CONTACTS });
-
-    // Redux flag OFF
-    dispatch({ type: "SET_CONTACTS_LOADING", payload: false });
-
-    // call logs bhi load kar do
-    // dispatch(getCallLogs({ limit: 200 }));
-  });
-}, 100);
-
+          dispatch(getContactsAction({type: 'SET'}));
+          dispatch(getCallLogs({limit: 200}));
         }
       });
     }
   };
-    /* --------------------------------------------------------------
-        🔥 MOST IMPORTANT PART → JSON LOAD WITHOUT RECREATING FILE
-  ----------------------------------------------------------------*/
-  // const handleJSONLoad = () => {
-  //   ContactsModule.checkFileExists("contacts.json", (exists) => {
-  //     if (exists) {
-  //       console.log("✔ contacts.json found → loading instantly...");
-  //       dispatch({ type: LOAD_JSON_CONTACTS });
-  //       dispatch(getCallLogs({ limit: 200 }));
-  //     } else {
-  //       console.log("📁 Not found → creating contacts.json...");
-  //       ContactsModule.getContacts(() => {
-  //         dispatch({ type: LOAD_JSON_CONTACTS });
-  //         dispatch(getCallLogs({ limit: 200 }));
-  //       });
-  //     }
-  //   });
-  // };
 
   const getLocalData = async () => {
     console.log('GLOBAL_VARIABLE', GLOBAL_VARIABLE);

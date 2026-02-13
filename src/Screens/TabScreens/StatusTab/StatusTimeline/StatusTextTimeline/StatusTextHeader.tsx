@@ -5,6 +5,7 @@ import {CustomButton, CustomImage} from '../../../../../Component';
 import {useDispatch} from 'react-redux';
 import {CROP_STATUS_IMAGE} from '../../StatusRedux/StatusContants';
 import {useNavigation} from '@react-navigation/native';
+import Colors from "../../../../../Theme/Colors";
 
 const StatusTextHeader = ({onPressBackground,onPressFont}: any) => {
   const navigation = useNavigation();
@@ -60,7 +61,7 @@ const styles = StyleSheet.create({
     height: 45,
     width: 45,
     borderRadius: 45 / 2,
-    // backgroundColor: '#00000090',
+    // backgroundColor: Colors.hex_00000090,
     justifyContent: 'center',
     alignItems: 'center',
   },

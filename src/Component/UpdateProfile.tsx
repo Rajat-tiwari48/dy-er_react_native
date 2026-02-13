@@ -39,6 +39,7 @@ import PropTypes from 'prop-types';
 import Picker from './Picker';
 import moment from 'moment';
 import 'moment-timezone';
+import Colors from "../Theme/Colors";
 
 
 const UpdateProfile = (props: any) => {
@@ -349,9 +350,9 @@ const checkDefultAvl =()=>{
     <Text style={ui.availabilityTitle}>Availability</Text>
 
     <Switch
-      trackColor={{ false: '#D6D6D6', true: '#4ABC96' }}
-      thumbColor="#FFF"
-      ios_backgroundColor="#D6D6D6"
+      trackColor={{ false: Colors.hex_D6D6D6, true: Colors.hex_4abc96 }}
+      thumbColor={Colors.hex_fff}
+      ios_backgroundColor={Colors.hex_D6D6D6}
       value={avlStatus}
       onValueChange={checkDefultAvl}
     />
@@ -504,7 +505,7 @@ const stylesS = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'flex-start',
     borderWidth: 2,
-    borderColor: '#737373',
+    borderColor: Colors.lightBlack,
   },
   container2: {
     alignSelf: 'flex-end',
@@ -519,7 +520,7 @@ const stylesS = StyleSheet.create({
     width: (matrics.screenHeight * 2) / 100,
     height: (matrics.screenHeight * 1.9) / 100,
     borderRadius: (matrics.screenHeight * 5) / 100,
-    backgroundColor: '#737373',
+    backgroundColor: Colors.lightBlack,
     margin: 2,
   },
   activeDot: {
@@ -662,7 +663,7 @@ const stylesS = StyleSheet.create({
     elevation: 5,
   },
   itemLabel: {
-    fontSize: 24,
-    color: '#fff',
+    fontSize: fontSize.font24,
+    color: Colors.hex_fff,
   },
 });

@@ -1,5 +1,7 @@
 import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+import Colors from "../../../../Theme/Colors";
+import { fontSize } from "../../../../Theme/Fonts";
 
 const DeleteAccountScreen = ({ navigation, route }: any) => {
 
@@ -41,14 +43,14 @@ export default DeleteAccountScreen;
 
 
 const styles = StyleSheet.create({
-  overlay: { flex:1, backgroundColor:'rgba(0,0,0,0.6)', justifyContent:'center', alignItems:'center' },
-  card: { backgroundColor:'#fff', borderRadius:16, width:'80%', padding:20 },
-  title: { fontSize:16, fontWeight:'600', marginBottom:8 },
-  subtitle: { fontSize:13, color:'#555', marginBottom:20, lineHeight:18 },
+  overlay: { flex:1, backgroundColor:Colors.rgba_0_0_0_06, justifyContent:'center', alignItems:'center' },
+  card: { backgroundColor:Colors.hex_fff, borderRadius:16, width:'80%', padding:20 },
+  title: { fontSize: fontSize.font16, fontWeight:'600', marginBottom:8 },
+  subtitle: { fontSize: fontSize.font13, color:Colors.hex_555, marginBottom:20, lineHeight:18 },
   btnContainer: { flexDirection:'row', justifyContent:'space-between' },
   btn: { flex:1, borderRadius:10, paddingVertical:12, alignItems:'center', marginHorizontal:5 },
-  deleteBtn: { backgroundColor:'#FF3B30' },
-  cancelBtn: { borderWidth:1, borderColor:'#000' },
-  deleteText: { color:'#fff', fontWeight:'500' },
-  cancelText: { color:'#000', fontWeight:'500' },
+  deleteBtn: { backgroundColor:Colors.hex_FF3B30 },
+  cancelBtn: { borderWidth:1, borderColor:Colors.hex_000 },
+  deleteText: { color:Colors.hex_fff, fontWeight:'500' },
+  cancelText: { color:Colors.hex_000, fontWeight:'500' },
 });

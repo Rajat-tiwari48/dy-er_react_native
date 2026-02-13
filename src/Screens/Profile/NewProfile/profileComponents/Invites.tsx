@@ -2,6 +2,8 @@ import React from 'react';
 import {View, Text, StyleSheet, TouchableOpacity} from 'react-native';
 import InfoIcon from '../../../../Assets/icn/InfoIcon.svg';
 import ScanIcon from '../../../../Assets/icn/ScanProfileIcon.svg';
+import Colors from "../../../../Theme/Colors";
+import { fontSize, fontType } from "../../../../Theme/Fonts";
 
 interface InvitesProps {
   invitesCount: number;
@@ -55,20 +57,20 @@ export default Invites;
 
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: '#ffffff',
+    backgroundColor: Colors.white,
     borderRadius: 12,
     padding: 5,
     marginBottom: 12,
   },
   title: {
-    fontFamily: 'Manrope-SemiBold',
-    color: '#666666',
-    fontSize: 16,
+    fontFamily: fontType.manrope_semibold,
+    color: Colors.hex_666666,
+    fontSize: fontSize.font16,
     marginBottom: 10,
     fontWeight: '600',
   },
   card: {
-    backgroundColor: '#f5f5f5',
+    backgroundColor: Colors.f5,
     borderRadius: 16,
     padding: 16,
   },
@@ -83,15 +85,15 @@ const styles = StyleSheet.create({
     gap: 6,
   },
   subtitle: {
-    fontFamily: 'Manrope-SemiBold',
-    fontSize: 14,
-    color: '#3D3D3D',
+    fontFamily: fontType.manrope_semibold,
+    fontSize: fontSize.font14,
+    color: Colors.hex_3D3D3D,
     fontWeight: '700',
   },
   count: {
-    fontFamily: 'Manrope-SemiBold',
-    fontSize: 20,
-    color: '#3D3D3D',
+    fontFamily: fontType.manrope_semibold,
+    fontSize: fontSize.font20,
+    color: Colors.hex_3D3D3D,
     fontWeight: '600',
   },
   infoRow: {
@@ -102,26 +104,26 @@ const styles = StyleSheet.create({
   },
   infoText: {
     flex: 1,
-    fontFamily: 'Manrope',
-    fontSize: 13,
-    color: '#666666',
+    fontFamily: fontType.Manrope,
+    fontSize: fontSize.font13,
+    color: Colors.hex_666666,
     lineHeight: 18,
   },
   highlight: {
-    fontFamily: 'Manrope',
-    color: '#666666',
+    fontFamily: fontType.Manrope,
+    color: Colors.hex_666666,
     fontWeight: '700',
   },
   button: {
-    backgroundColor: '#3D3D3D',
+    backgroundColor: Colors.hex_3D3D3D,
     borderRadius: 12,
     paddingVertical: 12,
     alignItems: 'center',
     marginTop: 14,
   },
   buttonText: {
-    fontFamily: 'Manrope',
-    color: '#fff',
-    fontSize: 15,
+    fontFamily: fontType.Manrope,
+    color: Colors.hex_fff,
+    fontSize: fontSize.font15,
   },
 });

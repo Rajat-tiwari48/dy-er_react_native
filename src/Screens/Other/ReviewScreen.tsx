@@ -6,9 +6,11 @@ import {
   TextInput,
   Image,
   StyleSheet,
-  Alert,
   SafeAreaView,
   ScrollView,
+  Dimensions,
+  Alert,
+  Platform,
 } from "react-native";
 import { colors, fontSize, fontType, Icons, matrics } from "../../Theme";
 import FastImage from "react-native-fast-image";
@@ -18,185 +20,248 @@ import { useSelector } from "react-redux";
 import { BASE_URL } from "../../Utils/ApiConfig";
 import { showMessage } from "../../Utils";
 import { useNavigation } from "@react-navigation/native";
+// Import Image Picker
+import ImagePicker from 'react-native-image-crop-picker';
+import EmjieIcon from '../../Assets/icn/emojieIcon.svg'
+import GalaryIcon from '../../Assets/icn/GalaryIcon.svg'
+import Colors from "../../Theme/Colors";
+
+
+const { width } = Dimensions.get("window");
 
 const ReviewScreen = ({ route }: any) => {
   const { selectedService, _id } = route.params;
-
-  // console.log("buisnessname",JSON.stringify(selectedService));
-  // console.log("_id",_id);
   const navigation: any = useNavigation();
 
+  // State
   const [selectedRating, setSelectedRating] = useState(0);
-  const [selectedIssue, setSelectedIssue] = useState(null);
   const [reviewText, setReviewText] = useState("");
-  const [IssubmitDone,setSubmitDone]=useState(false)
+  const [IssubmitDone, setSubmitDone] = useState(false);
   const [loading, setLoading] = useState(false);
+  
+  // Photo State (UI Only - Not sent to backend)
+  const [photos, setPhotos] = useState<string[]>([]);
+
   const userData = useSelector((state: any) => state.user.userData);
 
- 
+  // --- Handlers ---
 
-  const handleRating = (rating:any) => {
-    if (!selectedIssue) {
-      setSelectedRating(rating);
+  const handleRating = (rating: number) => {
+    setSelectedRating(rating);
+  };
+
+  // 📸 OPEN GALLERY FUNCTIONALITY
+  const handleAddPhoto = async () => {
+    try {
+      const images = await ImagePicker.openPicker({
+        multiple: true, // Allow selecting multiple photos
+        mediaType: 'photo',
+        maxFiles: 5, // Limit to 5 if needed
+      });
+
+      // Map the result to get paths
+      const newPhotos = images.map((img: any) => img.path);
+      setPhotos([...photos, ...newPhotos]);
+      
+    } catch (error: any) {
+      if (error.code !== 'E_PICKER_CANCELLED') {
+         console.log("Image Picker Error: ", error);
+         // Fallback alert if package is missing or permissions denied
+         Alert.alert(
+            "Gallery Error", 
+            "Could not open gallery. Ensure 'react-native-image-crop-picker' is installed and permissions are granted."
+         );
+      }
     }
   };
 
-
+  const handleRemovePhoto = (indexToRemove: number) => {
+    setPhotos(photos.filter((_, index) => index !== indexToRemove));
+  };
 
   const handleSubmit = async () => {
     if (selectedRating === 0) {
-      // Alert.alert("Please select a rating before submitting.");
-      showMessage("Please select a rating before submitting.")
+      showMessage("Please select a rating before submitting.");
       return;
     }
 
     setLoading(true);
 
+    // Only sending text and rating as requested (Backend doesn't handle images)
     const requestBody = {
       review: reviewText,
-      businessUserId: selectedService.details._id,
+      businessUserId: selectedService?.details?._id,
       rating: selectedRating,
       trackId: _id,
       status: "accepted",
     };
 
-    console.log("req",JSON.stringify(requestBody));
-    
     try {
-      const response = await axios.post(BASE_URL+"createRating", requestBody, {
+      const response = await axios.post(BASE_URL + "createRating", requestBody, {
         headers: {
-          Accept: 'application/json',
-          'Content-Type': 'application/json',
-          'bearer-token': userData?.token,
+          Accept: "application/json",
+          "Content-Type": "application/json",
+          "bearer-token": userData?.token,
         },
       });
-      console.log("response",JSON.stringify(response));
-      
+
       if (response.status === 200) {
         setSubmitDone(true);
       } else {
-        showMessage("Error", response.data.message || "Something went wrong.")
-        // Alert.alert("Error", response.data.message || "Something went wrong.");
+        showMessage("Error", response.data.message || "Something went wrong.");
       }
     } catch (error) {
-      showMessage("Error" + "Network error. Please try again.")
-      // Alert.alert("Error", "Network error. Please try again.");
+      showMessage("Error", "Network error. Please try again.");
     } finally {
       setLoading(false);
     }
   };
 
+  const handleCancel = () => {
+    navigation.goBack();
+  };
 
   return (
-    <SafeAreaView style={{flex:1}}>
-      <ScrollView>
-    <View style={styles.container}>
-      {/* Header Section */}
-      <View style={styles.header}>
-        <Text style={styles.headerText}>{!IssubmitDone?"You Recently Avalied":"You Just Rated"}</Text>
-        <Text style={styles.serviceName}>{selectedService.details.buisnessname} Services</Text>
-        <Text style={styles.serviceInfo}>{selectedService.details.category} </Text>
-      </View>
+    <SafeAreaView style={styles.safeArea}>
+      <View style={styles.overlayContainer}>
+        
+        {!IssubmitDone ? (
+          <View style={styles.card}>
+            
+            <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollContent}>
+                
+                {/* Header */}
+                <View style={styles.headerContainer}>
+                <Text style={styles.headerLabel}>You last availed services from</Text>
+                <Text style={styles.headerBusinessName}>
+                    "{selectedService?.details?.category || "Electrician"}"
+                </Text>
+                </View>
 
-      {/* Review Card */}
-   
-      <View style={styles.card}>
-        {!IssubmitDone? 
-      <View style={{ alignItems: "center",}}>
-        <View style={{flexDirection:'row',marginRight:'20%',marginTop:'3%'}}>
-            <Image
-                source={Icons.sigma} // Replace with actual file path
-                style={styles.profileImage}
-                />
-       
-        {/* Image & Title */}
-       
-        <View style={{  marginBottom: 10,marginLeft:'5%'}}>
-        <Text style={styles.title}>Now It's Time For</Text>
-          <FastImage
-              style={styles.reviews_gif}
-              source={Gifs.reviews}
-              resizeMode={FastImage.resizeMode.contain}
-            />
-        </View>
-        </View>
-        {/* Star Rating */}
-        <View style={styles.starsContainer}>
-          {[1, 2, 3, 4, 5].map((star) => (
-            <TouchableOpacity
-              key={star}
-              onPress={() => handleRating(star)}
-              disabled={selectedIssue !== null} // Disable if issue is selected
-            >
-              <Image
-                source={
-                  star <= selectedRating
-                    ? Icons.star_filled // Change path based on your project
-                    : Icons.star_outline
-                }
-                style={[
-                  styles.starImage,
-                  selectedIssue ? { opacity: 0.4 } : {}, // Grey out if disabled
-                ]}
-              />
-            </TouchableOpacity>
-          ))}
-        </View>
+                {/* Rating Section */}
+                <Text style={styles.sectionLabel}>Rate this business</Text>
+                <View style={styles.starsRow}>
+                    {[1, 2, 3, 4, 5].map((star) => (
+                    <TouchableOpacity
+                        key={star}
+                        activeOpacity={0.7}
+                        onPress={() => handleRating(star)}
+                    >
+                        <Image
+                        source={
+                            star <= selectedRating
+                            ? Icons.star_filled 
+                            : Icons.star_outline
+                        }
+                        style={styles.starIcon}
+                        />
+                    </TouchableOpacity>
+                    ))}
+                </View>
 
-        {/* If no rating selected, show issue options */}
-        {selectedRating === 0 && (
-         
-            <Text style={styles.selectText}>
-             Rating helps us to find better services for you next time. Also, it help good service providers to scale higher on our app
-            </Text>
-           
-         
-        )}
+                {/* Helper Text (Manrope 12px style) */}
+                <Text style={styles.helperText}>
+                    Rating helps us to find better services for you next time. It also helps good service providers to scale higher on our app.
+                </Text>
 
-        {/* Show Review Input if a rating is selected */}
-        {selectedRating !== 0 && (
-          <TextInput
-            style={styles.reviewInput}
-            placeholder="Write a review here (optional)"
-            placeholderTextColor="#A9A9A9"
-            value={reviewText}
-            onChangeText={setReviewText}
-            multiline
-          />
-        )}
-
-        {/* Submit Button */}
-       
-        <TouchableOpacity style={styles.submitButton}
-        onPress={()=>handleSubmit()}>
-          <Text style={styles.submitButtonText}>SUBMIT</Text>
-        </TouchableOpacity>
-        </View>
-       
-       :
-       <View style={{ alignItems: "center",}}>
-
-     <FastImage
-          source={Gifs.thanku} // Replace with actual text image path
-          style={styles.thankYouImage}
-          resizeMode={FastImage.resizeMode.contain}
-        />
-        {/* Thank You Text */}
-        <Image
-          source={Icons.thnkyou} // Replace with actual text image path
-          style={styles.thankYouText}
-        />
-
-        {/* Close Button */}
-        <TouchableOpacity style={[styles.submitButton,{marginTop:'10%'}]}
-        onPress={()=> navigation.replace('MasterSearch', {tab: 'master'})}>
-          <Text style={styles.submitButtonText}>CLOSE</Text>
-        </TouchableOpacity>
-
-       </View> }
-      </View>
+                {/* Review Input Section */}
+                <Text style={styles.sectionLabel}>Write a review (optional)</Text>
+              <View style={styles.inputContainer}>
+    <View style={styles.inputIconContainer}>
+        {/* Smile Icon */}
+        <EmjieIcon width={24} height={24} />
     </View>
-    </ScrollView>
+    <TextInput
+        style={styles.textInput}
+        placeholder="Write your review here..."
+        placeholderTextColor={Colors.hex_A9A9A9}
+        value={reviewText}
+        onChangeText={setReviewText}
+        multiline={true} 
+        // Optional: Limits growth to 4 lines before scrolling
+        // numberOfLines={4} 
+    />
+</View>
+
+                {/* Photos Section */}
+                <Text style={styles.sectionLabel}>Add Photos</Text>
+                <View style={styles.photosContainer}>
+                    <ScrollView horizontal showsHorizontalScrollIndicator={false}>
+                    
+                    {/* Render Added Photos */}
+                    {photos.map((photoUri, index) => (
+                        <View key={index} style={styles.photoItemWrapper}>
+                        <FastImage
+                            source={{ uri: photoUri }}
+                            style={styles.photoImage}
+                            resizeMode={FastImage.resizeMode.cover}
+                        />
+                        <TouchableOpacity
+                            style={styles.deleteBadge}
+                            onPress={() => handleRemovePhoto(index)}
+                        >
+                            <Text style={styles.deleteText}>✕</Text> 
+                        </TouchableOpacity>
+                        </View>
+                    ))}
+
+                    {/* Add Photo Button (Triggers Gallery) */}
+                    <TouchableOpacity
+                        style={styles.addPhotoButton}
+                        onPress={handleAddPhoto}
+                    >
+                        {/* Gallery Icon Placeholder - Replace with your <Icons.Gallery /> */}
+                        {/* <Text style={{fontSize: fontSize.font24, color: Colors.hex_cccccc}}>+</Text> */}
+                        <GalaryIcon width={24} height={24} />
+                    </TouchableOpacity>
+
+                    </ScrollView>
+                </View>
+
+            </ScrollView>
+
+            {/* Footer Buttons */}
+            <View style={styles.footerButtonsRow}>
+              <TouchableOpacity style={styles.cancelButton} onPress={handleCancel}>
+                <Text style={styles.cancelButtonText}>Cancel</Text>
+              </TouchableOpacity>
+
+              <TouchableOpacity style={styles.postButton} onPress={handleSubmit}>
+                <Text style={styles.postButtonText}>{loading ? "Posting..." : "Post"}</Text>
+              </TouchableOpacity>
+            </View>
+
+          </View>
+  ) : (
+ <View style={[styles.card, styles.successCard]}>
+  
+  {/* Illustration Image */}
+  <FastImage
+    source={require('../../Assets/Images/thankyou.png')} // Ensure this GIF/Image matches the clipboard illustration
+    style={styles.successImage}
+    resizeMode={FastImage.resizeMode.contain}
+  />
+
+  {/* Title Text */}
+  <Text style={styles.successTitle}>Thank You!</Text>
+
+  {/* Subtitle Text */}
+  <Text style={styles.successSubtitle}>
+    Your feedback has been successfully received!
+  </Text>
+
+  {/* Done Button */}
+  <TouchableOpacity
+    style={styles.doneButton}
+    onPress={() => navigation.replace("MasterSearch", { tab: "master" })}
+  >
+    <Text style={styles.doneButtonText}>Done</Text>
+  </TouchableOpacity>
+
+</View>
+        )}
+
+      </View>
     </SafeAreaView>
   );
 };
@@ -204,144 +269,232 @@ const ReviewScreen = ({ route }: any) => {
 export default ReviewScreen;
 
 const styles = StyleSheet.create({
-  container: {
+  safeArea: {
     flex: 1,
-    backgroundColor: "#1E1E1E",
-   
-    alignItems: "center",
+    backgroundColor: 'transparent',
   },
-  header: {
-    alignItems: "center",
-    marginBottom: "10%",
-    marginTop: '25%',
-  },
-  headerText: {
-    color: "#D3D3D3",
-    fontSize: fontSize.font12,
-    fontFamily:fontType.NunitoRegular
-  },
-  serviceName: {
-    fontSize: fontSize.font18,
-    fontFamily:fontType.NunitoMedium,   
-    color: "white",
-    marginTop: 5,
-  },
-  serviceInfo: {
-    fontSize: fontSize.font12,
-    fontFamily:fontType.NunitoRegular,
-    color: "#D3D3D3",
-    marginTop: "3%",
-  },
-  card: {
-    backgroundColor: "white",
-    width: "100%",
-    padding: 20,
-    borderTopLeftRadius: 40,
-    borderTopRightRadius:40,
-    alignItems: "center",
-    shadowColor: "#000",
-    shadowOpacity: 0.1,
-    shadowRadius: 10,
-    elevation: 5,
-    height:'100%'
-  },
-  title: {
-    fontSize: fontSize.font20,
-    fontFamily:fontType.NunitoBold,
-    color: "black",
-  },
-  reviews_gif:{
-    marginLeft: '2%',
-    width: (matrics.screenAverage * 8) / 100,
-    height: (matrics.screenAverage * 8) / 100,
-},
-  starsContainer: {
-    flexDirection: "row",
-    marginVertical: "10%",
-    marginTop:'12%'
-  },
-  profileImage: {
-    width: 50,
-    height: 50,
-  },
-  starImage: {
-     width: (matrics.screenAverage * 6) / 100,
-     height: (matrics.screenAverage * 6) / 100,
-     marginHorizontal: 10,
-  },
-  selectText: {
-    fontSize: fontSize.font16,
-    letterSpacing:1,
-    fontFamily:fontType.NunitoRegular,
-    color: "#929292",
-    marginBottom: "7%",
-    marginTop:'10%',
-    marginHorizontal:'5%',
-    textAlign: "left",
-  },
-  issuesContainer: {
-    flexDirection: "row",
-    flexWrap: "wrap",
+  overlayContainer: {
+    flex: 1,
+    backgroundColor: Colors.hex_0000007A, // Opacity background
     justifyContent: "center",
-  },
-  issueButton: {
-    backgroundColor: "#E5E5E5",
-    paddingHorizontal: "4%",
-    paddingVertical: "1.5%",
-    marginVertical:'3%',
-    borderRadius: 20,
-    margin: 5,
-  },
-  issueText: {
-    fontSize: fontSize.font14,
-    fontFamily:fontType.NunitoRegular,
-    color: "#929292",
-  },
-  selectedIssueButton: {
-    backgroundColor: "black",
-  },
-  selectedIssueText: {
-    color: "white",
-  },
-  reviewInput: {
-    width:(matrics.screenAverage * 55) / 100,
-    backgroundColor: "#F3F3F3",
-    borderRadius: 10,
-    padding: "5%",
-    fontSize: fontSize.font14,
-    fontFamily:fontType.NunitoRegular,
-    color: "black",
-    textAlign:'left',
-    textAlignVertical:'top',
-    height: (matrics.screenAverage * 20) / 100,
-    marginVertical: 10,
-    
-  },
-  submitButton: {
-    backgroundColor: 'black',
-    paddingVertical: '3.5%',
-    paddingHorizontal: '7%',
-    borderRadius: 15,
-    marginHorizontal: '30%',
-    alignItems: 'center',
-    marginTop:'17%'
-  },
-  submitButtonText: {
-    color: colors.lightWhite,
-    fontSize: fontSize.font18,
-    fontFamily: fontType.NunitoRegular,
-  },
-
-  thankYouImage: {
-    width:  (matrics.screenAverage * 40) / 100,
-    height:  (matrics.screenAverage * 40) / 100,
-    resizeMode: "contain",
-  },
-  thankYouText: {
-    width: (matrics.screenAverage * 30) / 100,
-    height:  (matrics.screenAverage * 20) / 100,
-    resizeMode: "contain",
-    marginVertical: 0,
+    alignItems: "center",
   },
   
+  // --- CARD (342px Width, Padding 16px) ---
+  card: {
+    width: 342,
+    // height: 476, // Height can be auto to fit content, but max set if needed
+    backgroundColor: "white",
+    borderRadius: 16,
+    padding: 16,
+    // Gap logic is handled via margins between elements
+  },
+  scrollContent: {
+      paddingBottom: 20
+  },
+  successCard: {
+    alignItems: "center",
+    justifyContent: "center",
+    paddingVertical: 50,
+  },
+
+  // --- Header ---
+  headerContainer: {
+    marginBottom: 24, // Gap 24
+  },
+  headerLabel: {
+    fontSize: fontSize.font14,
+    fontFamily: fontType.Manrope, // Fallback if Manrope not avail
+    color: Colors.hex_333,
+  },
+  headerBusinessName: {
+    fontSize: fontSize.font18,
+    fontFamily: fontType.Manrope,
+    color: Colors.hex_000,
+    marginTop: 4,
+  },
+
+  // --- Star Section ---
+  sectionLabel: {
+    fontSize: fontSize.font14,
+    fontFamily: fontType.Manrope,
+    color: Colors.hex_666,
+    marginBottom: 10,
+  },
+  starsRow: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    paddingHorizontal: 10,
+    marginBottom: 10,
+  },
+  starIcon: {
+    width: 40,
+    height: 40,
+    resizeMode: 'contain',
+  },
+  
+  // --- Helper Text (Manrope 12px/18px) ---
+  helperText: {
+    fontFamily: fontType.NunitoRegular, // Use Manrope if you have it imported
+    fontWeight: '400',
+    fontSize: fontSize.font12,
+    lineHeight: 18,
+    color: Colors.hex_999,
+    marginBottom: 24, // Gap 24
+  },
+
+  // --- Input (Width 310, Height 94) ---
+inputContainer: {
+    width: 310,
+    minHeight: 48, // Changed from fixed height to minHeight
+    flexDirection: "row",
+    alignItems: "center", // Keeps icon centered vertically for single line
+    borderWidth: 1,
+    borderColor: Colors.hex_E5E5E5,
+    borderRadius: 16,
+    paddingHorizontal: 12,
+    paddingVertical: 8, // Add vertical padding so text doesn't touch borders when growing
+    marginBottom: 24,
+  },
+  
+  inputIconContainer: {
+    marginRight: 10,
+    height: '100%', // Ensures icon container respects parent height
+    justifyContent: 'flex-start', // Aligns icon to top if box gets very tall
+    paddingTop: 4, // distinct top alignment for the icon
+  },
+  textInput: {
+    flex: 1,
+    fontSize: fontSize.font14,
+    fontFamily: fontType.Manrope,
+    color: Colors.hex_000,
+    padding: 0, 
+    textAlignVertical: "top",
+  },
+
+  // --- Photos Section ---
+  photosContainer: {
+    flexDirection: "row",
+    marginBottom: 18, // Gap 24
+    height: 72, // Enough to hold the 72px items
+  },
+  photoItemWrapper: {
+    width: 83,
+    height: 72,
+    marginRight: 12,
+    borderRadius: 8,
+    overflow: 'hidden',
+    position: 'relative',
+  },
+  photoImage: {
+    width: '100%',
+    height: '100%',
+  },
+  deleteBadge: {
+    position: 'absolute',
+    top: 0,
+    right: 0,
+    backgroundColor: Colors.rgba_0_0_0_05,
+    width: 25,
+    height: 25,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  deleteText: {
+    color: Colors.hex_fff,
+    fontSize: fontSize.font10,
+  },
+
+  // --- Add Photo Button (Width 40, Height 40, Border 1.5px solid #CCC) ---
+  addPhotoButton: {
+    width: 83,
+    height: 72,
+    borderRadius: 8, // Standard radius for small button
+    borderWidth: 1.5,
+    borderColor: Colors.hex_cccccc, // Specified Grey-80
+    borderStyle: "dashed",
+    alignItems: "center",
+    justifyContent: "center",
+  },
+
+  // --- Buttons ---
+  footerButtonsRow: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    gap: 12,
+  },
+  cancelButton: {
+    flex: 1,
+    backgroundColor: Colors.hex_fff,
+    borderWidth: 1,
+    borderColor: Colors.hex_000,
+    paddingVertical: 12,
+    borderRadius: 30,
+    alignItems: "center",
+  },
+  cancelButtonText: {
+    color: Colors.hex_000,
+    fontSize: fontSize.font16,
+    fontFamily: fontType.NunitoBold,
+  },
+  postButton: {
+    flex: 1,
+    backgroundColor: Colors.hex_1E1E1E,
+    paddingVertical: 12,
+    borderRadius: 30,
+    alignItems: "center",
+  },
+  postButtonText: {
+    color: Colors.hex_fff,
+    fontSize: fontSize.font16,
+    fontFamily: fontType.NunitoBold,
+  },
+
+ successCard: {
+    alignItems: "center",
+    justifyContent: "center",
+    paddingVertical: 40,
+    paddingHorizontal: 20,
+    width: 342, // Consistent with other cards
+    borderRadius: 16,
+    backgroundColor: 'white',
+  },
+  
+  successImage: {
+    width: 143, // Adjust based on your actual asset aspect ratio
+    height: 186,
+    marginBottom: 24,
+  },
+
+  successTitle: {
+    fontSize: fontSize.font20,
+    fontFamily: fontType.manrope_bold,
+    color: Colors.hex_3D3D3D,
+    marginBottom: 8,
+    textAlign: "center",
+  },
+
+  successSubtitle: {
+    fontSize: fontSize.font14,
+    fontFamily: fontType.manrope_regular,
+    color: Colors.hex_3D3D3D,
+    textAlign: "center",
+    marginBottom: 32, // Gap before button
+    lineHeight: 20,
+    paddingHorizontal: 10,
+  },
+
+  doneButton: {
+    width: '100%',
+    backgroundColor: Colors.hex_2E2D2B, // Dark button color
+    paddingVertical: 14,
+    borderRadius: 30, // Pill shape
+    alignItems: "center",
+  },
+
+  doneButtonText: {
+    color: Colors.hex_fff,
+    fontSize: fontSize.font16,
+    fontFamily: fontType.NunitoBold,
+  },
 });

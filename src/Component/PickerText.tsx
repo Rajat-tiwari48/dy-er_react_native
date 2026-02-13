@@ -1,5 +1,7 @@
 import React, { useRef, useEffect } from 'react';
 import { StyleSheet, Text, View, Animated, FlatList } from 'react-native';
+import Colors from "../Theme/Colors";
+import { fontSize } from "../Theme/Fonts";
 
 const PickerText = ({ data, selectText, defaultValue, selectedItem }) => {
   const itemHeight = 25;
@@ -90,10 +92,10 @@ export default PickerText;
 
 const styles = StyleSheet.create({
   pickerItem: {
-    fontSize: 16,
+    fontSize: fontSize.font16,
     fontWeight: '700',
     textAlign: 'center',
-    color: '#000',
+    color: Colors.hex_000,
   },
   view: {
     height: 15,

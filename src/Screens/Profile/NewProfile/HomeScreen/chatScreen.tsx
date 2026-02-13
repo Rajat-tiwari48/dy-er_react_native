@@ -25,6 +25,8 @@ import SearchIcon from '../../../../Assets/icn/search.svg';
 import SaveIcon from '../../../../Assets/icn/addContact.svg';
 import MessageIcon from '../../../../Assets/icn/message.svg';
 import HeaderBack from '../components/HeaderBack';
+import Colors from "../../../../Theme/Colors";
+import { fontSize } from "../../../../Theme/Fonts";
 
 const {width, height} = Dimensions.get('window');
 
@@ -135,7 +137,7 @@ const MessagesScreen = ({
   return (
     <View style={styles.messagesScreen}>
       {/* NEW HEADER */}
-      <HeaderBack title="Messages" backgroundColor="#F5F5F5" color="#000" />
+      <HeaderBack title="Messages" backgroundColor={Colors.f5} color={Colors.hex_000} />
 
       {/* Search Bar */}
       <View style={styles.searchContainer}>
@@ -143,7 +145,7 @@ const MessagesScreen = ({
         <TextInput
           style={styles.searchInput}
           placeholder="Search Messages"
-          placeholderTextColor="#999"
+          placeholderTextColor={Colors.hex_999}
         />
         <TouchableOpacity>
           <MicIcon width={20} height={20} />
@@ -554,7 +556,7 @@ const ChatScreen = ({
   return (
     <View style={styles.chatScreen}>
       {/* Updated Header */}
-      <HeaderBack title={contact.name} backgroundColor="#FFF" color="#000" />
+      <HeaderBack title={contact.name} backgroundColor={Colors.hex_fff} color={Colors.hex_000} />
 
       <ScrollView
         style={styles.messagesContainer}
@@ -574,14 +576,14 @@ const ChatScreen = ({
         <TextInput
           style={styles.input}
           placeholder="Message"
-          placeholderTextColor="#999"
+          placeholderTextColor={Colors.hex_999}
           value={inputText}
           onChangeText={setInputText}
           multiline
         />
 
         <TouchableOpacity style={styles.sendButton} onPress={sendMessage}>
-          <SendIcon width={20} height={20} fill="#FFF" />
+          <SendIcon width={20} height={20} fill={Colors.hex_fff} />
         </TouchableOpacity>
       </View>
 
@@ -599,8 +601,8 @@ const ChatScreen = ({
             <TouchableOpacity
               style={styles.attachOption}
               onPress={() => handleAttachment('location')}>
-              <View style={[styles.attachIcon, {backgroundColor: '#4CAF50'}]}>
-                <MapPinIcon width={24} height={24} fill="#FFF" />
+              <View style={[styles.attachIcon, {backgroundColor: Colors.hex_4CAF50}]}>
+                <MapPinIcon width={24} height={24} fill={Colors.hex_fff} />
               </View>
               <Text style={styles.attachLabel}>Location</Text>
             </TouchableOpacity>
@@ -608,7 +610,7 @@ const ChatScreen = ({
             <TouchableOpacity
               style={styles.attachOption}
               onPress={() => handleAttachment('image')}>
-              <View style={[styles.attachIcon, {backgroundColor: '#9C27B0'}]}>
+              <View style={[styles.attachIcon, {backgroundColor: Colors.hex_9C27B0}]}>
                 <Text style={styles.attachIconText}>🖼️</Text>
               </View>
               <Text style={styles.attachLabel}>Gallery</Text>
@@ -617,7 +619,7 @@ const ChatScreen = ({
             <TouchableOpacity
               style={styles.attachOption}
               onPress={() => handleAttachment('video')}>
-              <View style={[styles.attachIcon, {backgroundColor: '#FF5722'}]}>
+              <View style={[styles.attachIcon, {backgroundColor: Colors.hex_FF5722}]}>
                 <VideoIcon width={24} height={24} />
               </View>
               <Text style={styles.attachLabel}>Video</Text>
@@ -626,7 +628,7 @@ const ChatScreen = ({
             <TouchableOpacity
               style={styles.attachOption}
               onPress={() => handleAttachment('document')}>
-              <View style={[styles.attachIcon, {backgroundColor: '#2196F3'}]}>
+              <View style={[styles.attachIcon, {backgroundColor: Colors.hex_2196F3}]}>
                 <FileIcon width={24} height={24} />
               </View>
               <Text style={styles.attachLabel}>Document</Text>
@@ -641,24 +643,24 @@ const ChatScreen = ({
 //             STYLES
 
 const styles = StyleSheet.create({
-  container: {flex: 1, backgroundColor: '#FFF'},
+  container: {flex: 1, backgroundColor: Colors.hex_fff},
   messagesScreen: {flex: 1},
 
   searchContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#ffffff',
+    backgroundColor: Colors.white,
     marginTop: 16,
     marginHorizontal: 16,
     marginBottom: 16,
     paddingHorizontal: 12,
     paddingVertical: 1,
     borderRadius: 22,
-    borderColor: '#E0E0E0',
+    borderColor: Colors.hex_e0e0e0,
     borderWidth: 1,
   },
-  searchIcon: {marginRight: 8, fontSize: 16},
-  searchInput: {flex: 1, fontSize: 16, color: '#000'},
+  searchIcon: {marginRight: 8, fontSize: fontSize.font16},
+  searchInput: {flex: 1, fontSize: fontSize.font16, color: Colors.hex_000},
 
   messageItem: {
     flexDirection: 'row',
@@ -666,47 +668,47 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingVertical: 12,
     borderBottomWidth: 0.5,
-    borderBottomColor: '#E0E0E0',
+    borderBottomColor: Colors.hex_e0e0e0,
   },
   avatar: {
     width: 50,
     height: 50,
     borderRadius: 14,
-    backgroundColor: '#E8E8E8',
+    backgroundColor: Colors.hex_E8E8E8,
     justifyContent: 'center',
     alignItems: 'center',
     marginRight: 12,
   },
-  avatarText: {fontSize: 24},
+  avatarText: {fontSize: fontSize.font24},
   messageContent: {flex: 1},
   messageHeader: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     marginBottom: 4,
   },
-  contactName: {fontSize: 16, fontWeight: '600', color: '#000'},
-  messageTime: {fontSize: 12, color: '#999'},
-  lastMessage: {fontSize: 14, color: '#666'},
+  contactName: {fontSize: fontSize.font16, fontWeight: '600', color: Colors.hex_000},
+  messageTime: {fontSize: fontSize.font12, color: Colors.hex_999},
+  lastMessage: {fontSize: fontSize.font14, color: Colors.hex_666},
 
   unreadBadge: {
     width: 20,
     height: 20,
     borderRadius: 10,
-    backgroundColor: '#000',
+    backgroundColor: Colors.hex_000,
     justifyContent: 'center',
     alignItems: 'center',
   },
-  unreadText: {color: '#FFF', fontSize: 12, fontWeight: '600'},
+  unreadText: {color: Colors.hex_fff, fontSize: fontSize.font12, fontWeight: '600'},
 
-  chatScreen: {flex: 1, backgroundColor: '#FFF'},
+  chatScreen: {flex: 1, backgroundColor: Colors.hex_fff},
 
   messagesContainer: {flex: 1},
   messagesContent: {padding: 16},
 
   dateHeader: {
     textAlign: 'center',
-    color: '#999',
-    fontSize: 12,
+    color: Colors.hex_999,
+    fontSize: fontSize.font12,
     marginVertical: 16,
   },
 
@@ -718,25 +720,25 @@ const styles = StyleSheet.create({
     padding: 12,
     borderRadius: 16,
   },
-  otherMessage: {backgroundColor: '#F0F0F0', borderBottomLeftRadius: 4},
-  myMessage: {backgroundColor: '#000', borderBottomRightRadius: 4},
-  messageText: {fontSize: 15, color: '#000', lineHeight: 20},
-  myMessageText: {color: '#FFF'},
+  otherMessage: {backgroundColor: Colors.hex_f0f0f0, borderBottomLeftRadius: 4},
+  myMessage: {backgroundColor: Colors.hex_000, borderBottomRightRadius: 4},
+  messageText: {fontSize: fontSize.font15, color: Colors.hex_000, lineHeight: 20},
+  myMessageText: {color: Colors.hex_fff},
 
   bubbleTime: {
-    fontSize: 10,
-    color: '#999',
+    fontSize: fontSize.font10,
+    color: Colors.hex_999,
     marginTop: 4,
     alignSelf: 'flex-end',
   },
-  bubbleMyTime: {color: '#CCC'},
+  bubbleMyTime: {color: Colors.hex_ccc},
 
   imageGrid: {flexDirection: 'row', flexWrap: 'wrap', gap: 4, marginBottom: 4},
 
   imageBox: {
     width: 80,
     height: 80,
-    backgroundColor: '#E0E0E0',
+    backgroundColor: Colors.hex_e0e0e0,
     borderRadius: 8,
     overflow: 'hidden',
   },
@@ -746,32 +748,32 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: '#F5F5F5',
+    backgroundColor: Colors.f5,
   },
-  imagePlaceholderText: {fontSize: 32},
+  imagePlaceholderText: {fontSize: fontSize.font32},
 
   locationContainer: {width: 250},
   mapPlaceholder: {
     height: 150,
-    backgroundColor: '#E8F5E9',
+    backgroundColor: Colors.hex_E8F5E9,
     borderRadius: 12,
     justifyContent: 'center',
     alignItems: 'center',
     marginBottom: 8,
   },
-  locationText: {fontSize: 12, color: '#333', marginTop: 8},
+  locationText: {fontSize: fontSize.font12, color: Colors.hex_333, marginTop: 8},
 
   directionsButton: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#ffffff',
+    backgroundColor: Colors.white,
     paddingVertical: 10,
     paddingHorizontal: 16,
     borderRadius: 8,
     gap: 8,
   },
-  directionsText: {color: '#3D3D3D', fontSize: 14, fontWeight: '600'},
+  directionsText: {color: Colors.hex_3D3D3D, fontSize: fontSize.font14, fontWeight: '600'},
 
   audioContainer: {
     flexDirection: 'row',
@@ -783,14 +785,14 @@ const styles = StyleSheet.create({
     width: 36,
     height: 36,
     borderRadius: 18,
-    backgroundColor: '#FFF',
+    backgroundColor: Colors.hex_fff,
     justifyContent: 'center',
     alignItems: 'center',
   },
-  audioIcon: {fontSize: 12},
+  audioIcon: {fontSize: fontSize.font12},
   audioWave: {flex: 1},
-  audioWaveText: {color: '#666', fontSize: 16, letterSpacing: 2},
-  audioDuration: {fontSize: 12, color: '#666'},
+  audioWaveText: {color: Colors.hex_666, fontSize: fontSize.font16, letterSpacing: 2},
+  audioDuration: {fontSize: fontSize.font12, color: Colors.hex_666},
 
   fileContainer: {
     flexDirection: 'row',
@@ -802,75 +804,75 @@ const styles = StyleSheet.create({
     width: 40,
     height: 40,
     borderRadius: 8,
-    backgroundColor: '#FFF',
+    backgroundColor: Colors.hex_fff,
     justifyContent: 'center',
     alignItems: 'center',
   },
   fileInfo: {flex: 1},
-  fileName: {fontSize: 14, color: '#000', fontWeight: '500'},
-  fileSize: {fontSize: 12, color: '#666', marginTop: 2},
+  fileName: {fontSize: fontSize.font14, color: Colors.hex_000, fontWeight: '500'},
+  fileSize: {fontSize: fontSize.font12, color: Colors.hex_666, marginTop: 2},
 
   contactContainer: {minWidth: 250},
   contactAvatar: {
     width: 50,
     height: 50,
     borderRadius: 25,
-    backgroundColor: '#E0E0E0',
+    backgroundColor: Colors.hex_e0e0e0,
     justifyContent: 'center',
     alignItems: 'center',
     marginBottom: 8,
   },
   contactInfo: {marginBottom: 8},
-  contactDetailName: {fontSize: 16, fontWeight: '600', color: '#000'},
-  contactNumber: {fontSize: 12, color: '#666', marginTop: 2},
+  contactDetailName: {fontSize: fontSize.font16, fontWeight: '600', color: Colors.hex_000},
+  contactNumber: {fontSize: fontSize.font12, color: Colors.hex_666, marginTop: 2},
 
   messageButton: {
-    backgroundColor: '#000',
+    backgroundColor: Colors.hex_000,
     paddingVertical: 10,
     paddingHorizontal: 16,
     borderRadius: 8,
     marginBottom: 8,
     alignItems: 'center',
   },
-  messageButtonText: {color: '#FFF', fontSize: 14, fontWeight: '600'},
+  messageButtonText: {color: Colors.hex_fff, fontSize: fontSize.font14, fontWeight: '600'},
 
   saveContactButton: {
     borderWidth: 1,
-    borderColor: '#000',
+    borderColor: Colors.hex_000,
     paddingVertical: 10,
     paddingHorizontal: 16,
     borderRadius: 8,
     alignItems: 'center',
   },
-  saveContactText: {color: '#000', fontSize: 14, fontWeight: '600'},
+  saveContactText: {color: Colors.hex_000, fontSize: fontSize.font14, fontWeight: '600'},
 
   inputContainer: {
     flexDirection: 'row',
     alignItems: 'center',
     paddingHorizontal: 16,
     paddingVertical: 12,
-    backgroundColor: '#FFF',
+    backgroundColor: Colors.hex_fff,
     borderTopWidth: 0.5,
-    borderTopColor: '#E0E0E0',
+    borderTopColor: Colors.hex_e0e0e0,
   },
 
   attachButton: {
     padding: 8,
     marginRight: 8,
-    borderColor: '#E0E0E0',
+    borderColor: Colors.hex_e0e0e0,
     borderWidth: 1,
     borderRadius: 12,
   },
 
   input: {
     flex: 1,
-    backgroundColor: '#fff',
+    backgroundColor: Colors.hex_fff,
     borderRadius: 14,
     paddingHorizontal: 16,
     paddingVertical: 10,
-    fontSize: 16,
+    fontSize: fontSize.font16,
     maxHeight: 100,
-    borderColor: '#E0E0E0',
+    borderColor: Colors.hex_e0e0e0,
     borderWidth: 1,
   },
 
@@ -878,7 +880,7 @@ const styles = StyleSheet.create({
     width: 40,
     height: 40,
     borderRadius: 12,
-    backgroundColor: '#3D3D3D',
+    backgroundColor: Colors.hex_3D3D3D,
     justifyContent: 'center',
     alignItems: 'center',
     marginLeft: 8,
@@ -886,12 +888,12 @@ const styles = StyleSheet.create({
 
   modalOverlay: {
     flex: 1,
-    backgroundColor: 'rgba(0, 0, 0, 0.5)',
+    backgroundColor: Colors.rgba_0_0_0_05,
     justifyContent: 'flex-end',
   },
 
   attachMenu: {
-    backgroundColor: '#FFF',
+    backgroundColor: Colors.hex_fff,
     borderTopLeftRadius: 20,
     borderTopRightRadius: 20,
     padding: 20,
@@ -911,18 +913,18 @@ const styles = StyleSheet.create({
     marginBottom: 8,
   },
 
-  attachLabel: {fontSize: 12, color: '#333'},
+  attachLabel: {fontSize: fontSize.font12, color: Colors.hex_333},
 
-  attachIconText: {fontSize: 24},
+  attachIconText: {fontSize: fontSize.font24},
   contactCard: {
-    // backgroundColor: "#FFF",
+    // backgroundColor: Colors.hex_fff,
     padding: 0,
     borderRadius: 16,
     width: 260,
   },
 
   contactTopCard: {
-    backgroundColor: '#F2F2F2',
+    backgroundColor: Colors.hex_f2f2f2,
     // padding: 12,
     borderRadius: 14,
     flexDirection: 'row',
@@ -934,18 +936,18 @@ const styles = StyleSheet.create({
     width: 45,
     height: 45,
     borderRadius: 12,
-    // backgroundColor: "#DDD",
+    // backgroundColor: Colors.hex_ddd,
   },
 
   contactNameText: {
-    fontSize: 15,
+    fontSize: fontSize.font15,
     fontWeight: '600',
-    color: '#000',
+    color: Colors.hex_000,
   },
 
   contactSubText: {
-    fontSize: 12,
-    color: '#777',
+    fontSize: fontSize.font12,
+    color: Colors.hex_777,
     marginTop: 2,
   },
 
@@ -956,7 +958,7 @@ const styles = StyleSheet.create({
   },
 
   contactBtnBlack: {
-    backgroundColor: '#3D3D3D',
+    backgroundColor: Colors.hex_3D3D3D,
     paddingVertical: 10,
     // paddingHorizontal: 14,
     borderRadius: 12,
@@ -973,14 +975,14 @@ const styles = StyleSheet.create({
   },
 
   contactBtnBlackText: {
-    color: '#FFF',
-    fontSize: 13,
+    color: Colors.hex_fff,
+    fontSize: fontSize.font13,
     fontWeight: '600',
   },
 
   contactTime: {
-    fontSize: 11,
-    color: '#999',
+    fontSize: fontSize.font11,
+    color: Colors.hex_999,
     marginTop: 6,
     alignSelf: 'flex-end',
   },

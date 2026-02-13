@@ -16,6 +16,7 @@ import {useDispatch, useSelector} from 'react-redux';
 import {useNavigation} from '@react-navigation/native';
 
 import {useState} from 'react';
+import Colors from "../../Theme/Colors";
 
 const StatusReply = (props: any) => {
   const {
@@ -32,7 +33,7 @@ const StatusReply = (props: any) => {
   console.log('item StatusReply', JSON.stringify(item));
 
   const viewDetails = () => {
-    
+
     // navigation.navigate("StatusPagerView",{currentIndex : 0, type : "other", isViewed: item.allDownloaded })
 
   };
@@ -66,7 +67,7 @@ const StatusReply = (props: any) => {
           type === 'global' ? styles.timelineCardView : styles.privateTimeline,
           {
             backgroundColor:
-              item.sender !== userData?.id ? '#f8f8f8' : colors.baseBlack,
+              item.sender !== userData?.id ? Colors.hex_f8f8f8 : colors.baseBlack,
           },
         ]}>
         <TouchableOpacity
@@ -121,7 +122,7 @@ const StatusReply = (props: any) => {
               <CustomImage
                 source={Icons.forward}
                 style={styles.reply_icon}
-                tintColor={'#a6a6a6'}
+                tintColor={Colors.hex_a6a6a6}
               />
               <Text style={styles.reply_text}>{'Reply'}</Text>
             </View>
@@ -132,7 +133,7 @@ const StatusReply = (props: any) => {
                   paddingLeft: '5%',
                   paddingBottom: '4%',
                   color:
-                    item.sender === userData?.id ? '#cccccc' : colors.pureBlack,
+                    item.sender === userData?.id ? Colors.hex_cccccc : colors.pureBlack,
                 },
               ]}>
               {item.eventData.callnote}
@@ -140,7 +141,7 @@ const StatusReply = (props: any) => {
           </View>
           {item?.statusInfo?.type!="text" && 
           <View style={{flexDirection: 'column'}}>
-          
+
             <ProfileImage
               source={
                 typeof getProfileImageUri(item) === 'string'
@@ -150,10 +151,10 @@ const StatusReply = (props: any) => {
               profileViewExt={styles.profileViewExt}
               profileImageExt={styles.profileImageExt}
             />
-         
+
             <Text
               style={{
-                color: '#a6a6a6',
+                color: Colors.hex_a6a6a6,
                 fontSize: fontSize.font12,
                 fontFamily: fontType.NunitoRegular,
                 alignSelf: 'center',
@@ -179,7 +180,7 @@ const StatusReply = (props: any) => {
                     color:
                       item.sender === userData?.id
                         ? colors.lightWhite
-                        : '#8d8b8b',
+                        : Colors.hex_8d8b8b,
                     marginRight: item.sender === userData?.id ? '1%' : '10%',
                     marginTop: item.sender === userData?.id ? '20%' : '10%',
                   },
@@ -188,10 +189,10 @@ const StatusReply = (props: any) => {
               </Text>
             )}
           </View>
-         
+
         </View>
       </View>
-   
+
     </View>
   );
 };

@@ -4,6 +4,8 @@ import {
   widthPercentageToDP as wp,
   heightPercentageToDP as hp,
 } from "react-native-responsive-screen";
+import { fontType } from "../../../../Theme/Fonts";
+import Colors from "../../../../Theme/Colors";
 
 interface TabSelectorProps {
   tabs: string[];
@@ -45,20 +47,20 @@ const styles = StyleSheet.create({
     paddingVertical: hp(1.2),
     paddingHorizontal: wp(4),
     borderRadius: wp(10),
-    backgroundColor: "#f5f5f5",
+    backgroundColor: Colors.f5,
     marginRight: wp(2),
   },
   activeTab: {
-    backgroundColor: "#141414",
+    backgroundColor: Colors.hex_141414,
   },
   tabText: {
-    fontFamily: "Manrope",
-    color: "#141414",
+    fontFamily: fontType.Manrope,
+    color: Colors.hex_141414,
     fontSize: hp(1.6),
   },
   activeTabText: {
-    fontFamily: "Manrope",
-    color: "#f5f5f5",
+    fontFamily: fontType.Manrope,
+    color: Colors.f5,
   },
 });
 

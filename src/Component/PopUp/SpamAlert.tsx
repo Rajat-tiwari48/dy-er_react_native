@@ -7,6 +7,7 @@ import {
   Modal,
 } from 'react-native';
 import {colors, fontSize, fontType} from '../../Theme';
+import Colors from "../../Theme/Colors";
 
 
 const SpamAlert = (props: any) => {
@@ -61,15 +62,15 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: 'rgba(0,0,0,0.5)',
+    backgroundColor: Colors.rgba_0_0_0_05,
   },
   popup: {
-    backgroundColor: '#fff',
+    backgroundColor: Colors.hex_fff,
     borderRadius: 10,
     width: '80%',
     maxHeight: '80%',
     padding: 20,
-    shadowColor: '#000',
+    shadowColor: Colors.hex_000,
     shadowOffset: {
       width: 0,
       height: 2,
@@ -111,7 +112,7 @@ const styles = StyleSheet.create({
     paddingVertical:'6%',
     fontWeight:'600',
     paddingHorizontal:'4%',
-    color: '#000',
+    color: Colors.hex_000,
     marginVertical:'5%'
   },
  

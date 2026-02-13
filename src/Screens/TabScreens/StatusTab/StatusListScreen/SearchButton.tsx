@@ -2,6 +2,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native'
 import React from 'react'
 import { colors, fontSize, fontType } from '../../../../Theme'
 import { useNavigation } from '@react-navigation/native'
+import Colors from "../../../../Theme/Colors";
 
 const SearchButton = () => {
 
@@ -33,7 +34,7 @@ const styles = StyleSheet.create({
      searchView:
      {
         borderRadius:20,
-        backgroundColor: "#e3e8e6",
+        backgroundColor: Colors.hex_e3e8e6,
         marginRight:"10%",
         alignSelf:"flex-end",
         paddingVertical:"1%",

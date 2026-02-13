@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { StyleSheet , View , Text } from 'react-native';
 import { useDispatch } from 'react-redux';
 import { DOWNLOAD_STATUS_REQUEST } from '../StatusRedux/StatusContants';
+import { fontSize } from "../../../../Theme/Fonts";
 
 interface TextStatusProps {
   isLoginUser:string
@@ -61,7 +62,7 @@ const styles = StyleSheet.create({
 
   textStyle:
   {
-      fontSize:26,
+      fontSize: fontSize.font26,
       color:"white",
       textAlign:"center"
   }

@@ -20,6 +20,7 @@ import { showMessage } from '../../../../Utils';
 import { GET_STATUS_DATA } from '../StatusRedux/StatusContants';
 import Share from 'react-native-share';
 import RNFS from 'react-native-fs';
+import Colors from "../../../../Theme/Colors";
 export default function MyStatusDashboard({
   onBack,
   currentIndex,
@@ -237,7 +238,7 @@ export default function MyStatusDashboard({
                       style={{
                         flex: current == key ? progress : key < current ? 1 : 0,
                         height: 2,
-                        backgroundColor: 'rgba(255, 255, 255, 1)',
+                        backgroundColor: Colors.rgba_255_255_255_1,
                       }} />
                   </View>
                 );
@@ -292,7 +293,7 @@ const styles = StyleSheet.create({
     height: 2,
     flex: 1,
     flexDirection: 'row',
-    backgroundColor: 'rgba(117, 117, 117, 0.5)',
+    backgroundColor: Colors.rgba_117_117_117_05,
     marginHorizontal: 2,
   },
 });

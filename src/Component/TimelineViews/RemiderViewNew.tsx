@@ -41,6 +41,7 @@ import ReminderEditModal from '../ReminderEditModal';
 import LongPressDeleteAlert from '../PopUp/LongPressDeleteAlert';
 import DeleteAlert from '../PopUp/DeleteAlert';
 import CallButton from '../../Screens/Profile/UserProfileTabs/CallButton';
+import Colors from "../../Theme/Colors";
 
 interface SIMInfo {
   carrierName: string;
@@ -298,8 +299,8 @@ const ReminderViewNew = (props: any) => {
                   {
                     backgroundColor:
                       item.sender === profileDetail?.userId
-                        ? '#f8f8f8'
-                        : '#fbfbfb',
+                        ? Colors.hex_f8f8f8
+                        : Colors.hex_fbfbfb,
                     paddingBottom: (matrics.screenAverage * 4) / 100,
                     borderColor: colors.gray,
                     borderWidth: 0.4,

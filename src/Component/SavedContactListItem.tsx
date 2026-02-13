@@ -4,6 +4,7 @@ import { fontSize, fontType, matrics, url } from '../Theme';
 import CustomImage from './CustomImage';
 import mainStyle from '../Theme/Styles';
 import CustomButton from './CustomButton';
+import Colors from "../Theme/Colors";
 
 const profilePic = (item: any) => {
     // Check if the item has a profile picture
@@ -124,7 +125,7 @@ const styles = StyleSheet.create(
             marginBottom: (matrics.screenWidth * 1) / 100,
         },
         leftView: {
-          backgroundColor: 'rgba(0, 119, 12, 0.3)', // Set background color with opacity
+          backgroundColor: Colors.rgba_0_119_12_03, // Set background color with opacity
           flex: 1,
           justifyContent: 'center', // Centers content vertically
           alignItems: 'flex-end', // Aligns content to the right

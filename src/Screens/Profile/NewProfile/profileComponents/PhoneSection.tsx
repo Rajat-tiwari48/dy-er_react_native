@@ -2,6 +2,8 @@ import React from 'react';
 import {View, Text, TouchableOpacity, StyleSheet, Platform} from 'react-native';
 import CallerIcon from '../../../../Assets/icn/caller.svg';
 import CopyIcon from '../../../../Assets/icn/CopyIcon.svg';
+import Colors from "../../../../Theme/Colors";
+import { fontSize, fontType } from "../../../../Theme/Fonts";
 
 export interface PhoneSectionProps {
   title?: string;
@@ -26,10 +28,10 @@ const PhoneSection: React.FC<PhoneSectionProps> = ({
     <View style={[styles.section, style]}>
       <Text style={styles.sectionTitle}>{title}</Text>
       <View style={styles.container}>
-        <CallerIcon width={20} height={20} fill="#000" style={styles.icon} />
+        <CallerIcon width={20} height={20} fill={Colors.hex_000} style={styles.icon} />
         <Text style={styles.phoneValue}>{phoneNumber}</Text>
         <TouchableOpacity onPress={handleCopy} style={styles.copyButton}>
-          <CopyIcon width={20} height={20} fill="#000" />
+          <CopyIcon width={20} height={20} fill={Colors.hex_000} />
         </TouchableOpacity>
       </View>
     </View>
@@ -44,23 +46,23 @@ const styles = StyleSheet.create({
   },
   sectionTitle: {
     fontWeight: '500',
-    fontSize: 16,
-    color: '#7A7A7A',
+    fontSize: fontSize.font16,
+    color: Colors.hex_7A7A7A,
     marginBottom: 10,
-    fontFamily: 'Manrope',
+    fontFamily: fontType.Manrope,
   },
   container: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#fAfAfA',
+    backgroundColor: Colors.hex_fAfAfA,
     borderRadius: 24,
     paddingHorizontal: 16,
     paddingVertical: 14,
     borderWidth: 1,
-    borderColor: '#F0F0F0',
+    borderColor: Colors.hex_f0f0f0,
     ...Platform.select({
       ios: {
-        shadowColor: '#000',
+        shadowColor: Colors.hex_000,
         shadowOpacity: 0.03,
         shadowRadius: 3,
         shadowOffset: {width: 0, height: 1},
@@ -72,10 +74,10 @@ const styles = StyleSheet.create({
     marginRight: 10,
   },
   phoneValue: {
-    fontSize: 16,
+    fontSize: fontSize.font16,
     fontWeight: '600',
-    color: '#3D3D3D',
-    fontFamily: 'Manrope',
+    color: Colors.hex_3D3D3D,
+    fontFamily: fontType.Manrope,
     // flex: 1,
   },
   copyButton: {

@@ -238,7 +238,7 @@ const styles = StyleSheet.create({
 
   itemText:
   {
-     fontSize:4,
+     fontSize: fontSize.font4,
      color:"white",
      textAlign:"center"
   }

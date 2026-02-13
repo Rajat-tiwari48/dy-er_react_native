@@ -18,6 +18,7 @@ import {
   TabView,
 } from '../../Component';
 import {Icons, Images, colors, matrics, url} from '../../Theme';
+import FocusAwareStatusBar from '../../Component/FocusAwareStatusBar';
 import styles from './Styles';
 import styles2 from './UserProfileTabs/styles';
 import {useDispatch, useSelector} from 'react-redux';
@@ -177,6 +178,7 @@ const CreateContact = (props: any) => {
 
   return (
     <SafeAreaView style={{flex: 1}}>
+      <FocusAwareStatusBar backgroundColor={colors.color2} barStyle="light-content" />
       <View style={{flex: 1, backgroundColor: colors.inputBg}}>
         <View style={{backgroundColor: colors.color2, alignItems: 'flex-end'}}>
           <View style={styles.contactCard}>

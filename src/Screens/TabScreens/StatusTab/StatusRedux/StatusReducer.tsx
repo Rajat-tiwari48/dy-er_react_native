@@ -22,13 +22,14 @@ import {
   UPLOAD_STATUS_SUCCESS,
 } from '../StatusRedux/StatusContants';
 import { navigationRef } from '../../../../Navigation/NavigationService';
+import { fontType } from "../../../../Theme/Fonts";
 
 const initialState = {
   statusData: [],
   statusTextData: {
     text: '',
     color: '',
-    fontFamily: 'Default',
+    fontFamily: fontType.Default,
   },
   viewedStatusData: [],
   myStatusData: [],

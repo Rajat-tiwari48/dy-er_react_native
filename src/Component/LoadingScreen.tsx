@@ -4,6 +4,7 @@ import { Gifs } from '../Theme/Constants'; // Assuming Gifs contains your GIFs
 import { useDispatch, useSelector } from 'react-redux';
 import Image from './Image';
 import { colors, fontSize, fontType } from '../Theme';
+import Colors from "../Theme/Colors";
 
 const LoadingScreen: React.FC = () => {
   const [isLoading, setIsLoading] = useState(true); // Modal loading state
@@ -50,14 +51,14 @@ const LoadingScreen: React.FC = () => {
 //     flex: 1,
 //     justifyContent: 'center',
 //     alignItems: 'center',
-//     backgroundColor: '#fff',
+//     backgroundColor: Colors.hex_fff,
 //   },
 //   modalContainer: {
 //     flex: 1,
 //     justifyContent: 'center',
 //     alignItems: 'center',
     
-//     backgroundColor: 'rgba(0, 0, 0, 0.5)', // Semi-transparent background to dim the content
+//     backgroundColor: Colors.rgba_0_0_0_05, // Semi-transparent background to dim the content
 //   },
 //   modalContent: {
 //   flex:1,
@@ -73,8 +74,8 @@ const LoadingScreen: React.FC = () => {
 //     height: "100%",
 //   },
 //   loadingText: {
-//     fontSize: 18,
-//     color: '#333',
+//     fontSize: fontSize.font18,
+//     color: Colors.hex_333,
 //     marginTop: 10,
 //   },
 //   contentContainer: {
@@ -83,7 +84,7 @@ const LoadingScreen: React.FC = () => {
 //     borderRadius: 10,
 //   },
 //   contentText: {
-//     fontSize: 20,
+//     fontSize: fontSize.font20,
 //     color: 'black',
 //   },
 // });
@@ -117,7 +118,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
 
-    backgroundColor: 'rgba(0,0,0,0.5)',
+    backgroundColor: Colors.rgba_0_0_0_05,
   },
     loader: {
     width: 100,
@@ -126,12 +127,12 @@ const styles = StyleSheet.create({
     alignSelf:"center"
   },
   popup: {
-    backgroundColor: '#fff',
+    backgroundColor: Colors.hex_fff,
     borderRadius: 10,
     width: '80%',
     maxHeight: '80%',
     padding: 20,
-    shadowColor: '#000',
+    shadowColor: Colors.hex_000,
     shadowOffset: {
       width: 0,
       height: 2,
@@ -173,7 +174,7 @@ const styles = StyleSheet.create({
     paddingVertical:'6%',
     fontWeight:'600',
     paddingHorizontal:'4%',
-    color: '#000',
+    color: Colors.hex_000,
     marginVertical:'5%'
 
   },

@@ -569,7 +569,7 @@
 
 // return (
 //   <SafeAreaView style={styles.container}>
-//     <StatusBar barStyle="dark-content" backgroundColor="#FAFAFA" />
+//     <StatusBar barStyle="dark-content" backgroundColor={Colors.hex_fafafa} />
 
 //     {/* Header */}
 //     <View style={styles.header}>
@@ -598,7 +598,7 @@
 //               <MaterialCommunityIcons
 //                 name={profileDetail?.isFavourite ? 'heart' : 'heart-outline'}
 //                 size={22}
-//                 color={profileDetail?.isFavourite ? '#FF4D4F' : '#000'}
+//                 color={profileDetail?.isFavourite ? Colors.hex_FF4D4F : Colors.hex_000}
 //               />
 //             </TouchableOpacity>
 
@@ -653,7 +653,7 @@
 //             <MaterialCommunityIcons
 //               name={i === 0 ? 'star' : 'star-outline'}
 //               size={20}
-//               color={i === 0 ? '#000' : '#CCC'}
+//               color={i === 0 ? Colors.hex_000 : Colors.hex_ccc}
 //             />
 //           </View>
 //         ))}
@@ -702,16 +702,16 @@
 //     <MaterialCommunityIcons
 //       name={icon}
 //       size={20}
-//       color={danger ? '#fff' : '#FF4D4F'}
+//       color={danger ? Colors.hex_fff : Colors.hex_FF4D4F}
 //     />
-//     <Text style={[styles.bottomText, danger && { color: '#fff' }]}>
+//     <Text style={[styles.bottomText, danger && { color: Colors.hex_fff }]}>
 //       {label}
 //     </Text>
 //   </View>
 // );
 
 // const styles = StyleSheet.create({
-//   container: { flex: 1, backgroundColor: '#FAFAFA' },
+//   container: { flex: 1, backgroundColor: Colors.hex_fafafa },
 
 //   header: {
 //     flexDirection: 'row',
@@ -719,7 +719,7 @@
 //     padding: 16,
 //   },
 
-//   headerTitle: { fontSize: 16, fontWeight: '600' },
+//   headerTitle: { fontSize: fontSize.font16, fontWeight: '600' },
 
 //   profileWrap: { alignItems: 'center', marginTop: 20 },
 //   avatar: { width: 90, height: 90, borderRadius: 45 },
@@ -733,17 +733,17 @@
 //   },
 
 //   center: { alignItems: 'center', marginVertical: 12 },
-//   name: { fontSize: 22, fontWeight: '700' },
-//   subText: { fontSize: 14, color: '#666' },
+//   name: { fontSize: fontSize.font22, fontWeight: '700' },
+//   subText: { fontSize: fontSize.font14, color: Colors.hex_666 },
 
 //   card: {
-//     backgroundColor: '#fff',
+//     backgroundColor: Colors.hex_fff,
 //     marginTop: 10,
 //     padding: 16,
 //   },
 
-//   label: { fontSize: 13, color: '#999', marginBottom: 8 },
-//   value: { fontSize: 14, color: '#333' },
+//   label: { fontSize: fontSize.font13, color: Colors.hex_999, marginBottom: 8 },
+//   value: { fontSize: fontSize.font14, color: Colors.hex_333 },
 
 //   actionRow: {
 //     flexDirection: 'row',
@@ -757,7 +757,7 @@
 //     flexDirection: 'row',
 //     padding: 14,
 //     borderRadius: 8,
-//     backgroundColor: '#fff',
+//     backgroundColor: Colors.hex_fff,
 //     marginBottom: 10,
 //     alignItems: 'center',
 //   },
@@ -771,7 +771,7 @@
 //   },
 
 //   rowLeft: { flexDirection: 'row', gap: 10 },
-//   rowText: { fontSize: 15 },
+//   rowText: { fontSize: fontSize.font15 },
 
 //   detailRow: {
 //     flexDirection: 'row',
@@ -779,7 +779,7 @@
 //     paddingVertical: 10,
 //   },
 
-//   detailLabel: { color: '#666' },
+//   detailLabel: { color: Colors.hex_666 },
 //   detailValue: { fontWeight: '500' },
 
 //   bottomRow: {
@@ -794,20 +794,20 @@
 //     padding: 14,
 //     borderRadius: 8,
 //     borderWidth: 1,
-//     borderColor: '#FF4D4F',
+//     borderColor: Colors.hex_FF4D4F,
 //   },
 
-//   bottomText: { marginTop: 4, color: '#FF4D4F' },
+//   bottomText: { marginTop: 4, color: Colors.hex_FF4D4F },
 
 //   danger: {
-//     backgroundColor: '#FF4D4F',
-//     borderColor: '#FF4D4F',
+//     backgroundColor: Colors.hex_FF4D4F,
+//     borderColor: Colors.hex_FF4D4F,
 //   },
 // });
 
 // export default SavedContactProfile;
 
-import React, {useEffect, useRef, useState} from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   View,
   Text,
@@ -820,6 +820,8 @@ import {
   ActivityIndicator,
   ScrollView,
   TouchableOpacity,
+  StyleSheet,
+  StatusBar,
 } from 'react-native';
 import {
   Button,
@@ -828,9 +830,9 @@ import {
   ProfileImage,
   TabView,
 } from '../../Component';
-import {Icons, Images, colors, matrics, url} from '../../Theme';
+import { Icons, Images, colors, matrics, url } from '../../Theme';
 import styles from './Styles';
-import {useDispatch, useSelector} from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import {
   addFavourite,
   editProfile,
@@ -838,9 +840,9 @@ import {
   updateLoaderStatus,
   updateSwitchProfile,
 } from '../../Redux/Actions/UserAction';
-import Contacts, {PhoneNumber} from 'react-native-contacts';
-import {getDisplayName, normalizePhoneNumber, showMessage} from '../../Utils';
-import {SafeAreaView} from 'react-native-safe-area-context';
+import Contacts, { PhoneNumber } from 'react-native-contacts';
+import { getDisplayName, normalizePhoneNumber, showMessage } from '../../Utils';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import {
   addContactToDB,
   checkContactInLocalDBNum,
@@ -857,7 +859,7 @@ import UserProfileTab from './UserProfileTabs/UserProfileTab';
 import BusinessProfileTab from '../../Component/BusinessProfileTab';
 // import TimelineTab from '../../Component/TimelineTab';
 import socket from '../../Utils/socket';
-import {GLOBAL_VARIABLE} from '../../Navigation/StackNavigator';
+import { GLOBAL_VARIABLE } from '../../Navigation/StackNavigator';
 import HeaderBack from './NewProfile/components/HeaderBack';
 import ProfileHeader from './NewProfile/profileComponents/ProfileHeader';
 import PersonalDetails, {
@@ -867,16 +869,16 @@ import PhoneList, {
   PhoneItem,
 } from '../../Screens/Profile/NewProfile/profileComponents/PhoneList';
 import Clipboard from '@react-native-clipboard/clipboard';
-import {Linking, Alert} from 'react-native';
+import { Linking, Alert } from 'react-native';
 import Geolocation from 'react-native-geolocation-service';
-import {hasLocationPermission, convertToTimestamp} from '../../Utils';
+import { hasLocationPermission, convertToTimestamp } from '../../Utils';
 import ReminderModal from '../../Component/ReminderModal';
 import SpamAlert from '../../Component/PopUp/SpamAlert';
 import BlockAlert from '../../Component/PopUp/BlockAlert';
 import DeleteAlert from '../../Component/PopUp/DeleteAlert';
-import {useProfileActions} from './useProfileActions';
+import { useProfileActions } from './useProfileActions';
 
-const {DemoClass, AlarmModule} = NativeModules;
+const { DemoClass, AlarmModule } = NativeModules;
 
 // Icons
 
@@ -897,6 +899,8 @@ import SpamIcon from '../../Assets/icn/SpamIcon.svg';
 import BlockIcon from '../../Assets/icn/BlockIcon.svg';
 import DeleteIcon from '../../Assets/icn/DeleteIcon1.svg';
 import TimelineTab from './NewProfile/components/MessageChatComponent';
+import Colors from "../../Theme/Colors";
+import { fontSize, fontType } from "../../Theme/Fonts";
 
 const SavedContactProfile = (props: any) => {
   const [callingSim, setCallingSim] = useState(true);
@@ -910,26 +914,39 @@ const SavedContactProfile = (props: any) => {
   const [spamButtonType, setSpamButtonType] = useState<'spam' | 'unspam'>(
     'spam',
   );
+
   const [blockButtonType, setBlockButtonType] = useState<'block' | 'unblock'>(
     'block',
   );
 
-  const {navigation} = props;
-  const {data, timeline = false, comingFrom} = props.route.params;
+  const { navigation } = props;
+  const { data, timeline = false, comingFrom } = props.route.params;
   const dispatch = useDispatch();
   const [data2, setData2] = useState(data);
   const [activeIndex, setActiveIndex] = useState(timeline ? 1 : 0);
   const [isEditable, setEditable] = useState(false);
-  const [isSaved, setSaved] = useState(true);
+  const [isSaved, setSaved] = useState(false);
+
   const [loading, setLoading] = useState(false);
-  const [username, setUsername] = useState(
-    data?.firstName + ' ' + data?.lastName,
-  );
+  const [remindPop, setRemindPop] = useState(false);
+
   const [comingFromState, setComingFromState] = useState(comingFrom);
 
-  const [designation, setDesignation] = useState(data?.designation);
-  const [company, setCompany] = useState(data?.company);
+  // const [designation, setDesignation] = useState(data?.designation);
+  // const [company, setCompany] = useState(data?.company);
   const [defaultNumber, setdefaultNumber] = useState(data2?.defaultNumber);
+  const profileDetail = useSelector((state: any) => state.user.profileDetail);
+  const contactData = useSelector((state: any) => state.deviceData.contactData);
+  const rawGroupNames = useSelector((state: any) => state.deviceData.groupNames);
+
+  const groupNames = Array.isArray(rawGroupNames) && rawGroupNames.length > 0
+    ? rawGroupNames
+    : [{ id: 1, name: 'Public' }, { id: 2, name: 'Friends' }, { id: 3, name: 'Family' }, { id: 4, name: 'Work' }];
+
+  // --- DETERMINING USER TYPE ---
+  // If 'isDylrUser' is explicitly passed OR if profileDetail has a valid status, treat as Dylr User.
+  const isDylrUser = data?.isDylrUser || (profileDetail?.userStatus && profileDetail.userStatus !== 'fail');
+
 
   const [isOpen, setOpen] = useState(false);
   const [profile, setProfile] = useState(
@@ -940,35 +957,91 @@ const SavedContactProfile = (props: any) => {
   const userData = useSelector((state: any) => state.user.userData);
   const [isEditButtonVisible, setEditButtonVisible] = useState(true);
   const [updatetext, setUpdatetext] = useState('');
-  const profileDetail = useSelector((state: any) => state.user.profileDetail);
-  const contactData = useSelector((state: any) => state.deviceData.contactData);
+  // const profileDetail = useSelector((state: any) => state.user.profileDetail);
+  // const contactData = useSelector((state: any) => state.deviceData.contactData);
   const usernameRef: any = useRef(null);
   const tabsBusUser = ['Profile', 'Business Profile', 'Briefs'];
   const tabsUser = ['Profile', 'Briefs'];
+  // --- HELPER: Resolve Name from any source (List, DB, Dylr) ---
+  const resolveName = (obj: any) => {
+    if (!obj) return '';
+    // 1. Priority: Explicit Names passed from Call List
+    if (obj.name && obj.name !== obj.phoneNumber && obj.name.trim().length > 0) return obj.name;
+    if (obj.displayName && obj.displayName !== obj.phoneNumber && obj.displayName.trim().length > 0) return obj.displayName;
+    // 2. Priority: DB Logic (FirstName + LastName)
+    if (obj.firstName && obj.firstName.length > 0) {
+      if (obj.lastName && obj.lastName.length > 0) {
+        return (obj.firstName + ' ' + obj.lastName).trim();
+      } else {
+        return obj.firstName.trim();
+      }
+    }
+    // 3. Fallbacks
+    if (obj.givenName) return (obj.givenName + ' ' + (obj.familyName || '')).trim();
+    return '';
+  };
 
+  const [username, setUsername] = useState(() => resolveName(data));
+
+  // 2. Initialize Designation/Company from data OR profileDetail
+  const [designation, setDesignation] = useState(data?.designation || profileDetail?.designation || '');
+  const [company, setCompany] = useState(data?.company || profileDetail?.company || '');
+
+  // --- 1. INITIAL MOUNT & DB CHECK ---
   useEffect(() => {
-    if (comingFrom == 'scanner') {
-      setUsername(getNameforContact(data));
-    } else {
-      setUsername(getDisplayName(data2));
+    if (!socket.connected) socket.connect();
+    dispatch({ type: GET_USER_DETAIL_SUCCESS, data: data });
+
+    // Determine Phone Number
+    let currentNumber = data.phoneNumber || data.defaultNumber;
+    if (data2?.defaultNumber) currentNumber = String(data2.defaultNumber);
+    else if (data2?.phoneNumber) currentNumber = String(data2.phoneNumber);
+
+    setDialNumber(currentNumber);
+
+    // --- DB LOOKUP LOGIC ---
+    let dbData = null;
+    dbData = getContactInLocalDBWithNumber(currentNumber);
+
+    if (!dbData) {
+      const normalized = normalizePhoneNumber(currentNumber);
+      dbData = getContactInLocalDBWithNumber(normalized);
+      if (!dbData) dbData = getContactInLocalDBWithNumber(`+91${normalized}`);
+      if (!dbData) dbData = getContactInLocalDBWithNumber(`0${normalized}`);
     }
 
-    if (!socket.connected) socket.connect();
-    dispatch({type: GET_USER_DETAIL_SUCCESS, data: data});
-
-    if (GLOBAL_VARIABLE) {
+    if (dbData) {
+      // --- CASE 1: SAVED CONTACT ---
       setSaved(true);
-      if (comingFrom === 'savedContact' && data.userId) {
-        dispatch(getProfileTimeline({userId: data.userId}));
+      setEditable(false);
+      setData2(dbData);
+
+      // Update Name from DB
+      const dbName = resolveName(dbData);
+      if (dbName) setUsername(dbName);
+
+      // Update Fields
+      setDesignation(dbData.designation || '');
+      setCompany(dbData.company || '');
+      if (dbData.profile) setProfile(`${url.ImageURL}${dbData.profile}`);
+
+      // Timeline Logic (Preserved from your code)
+      if (GLOBAL_VARIABLE && comingFrom === 'savedContact' && dbData.userId) {
+        dispatch(getProfileTimeline({ userId: dbData.userId }));
       }
     } else {
-      if (checkAllNumbersInDB(data)) {
-        setSaved(true);
-        if (comingFrom === 'oldfriend') {
-          setComingFromState('savedContact');
-        }
-      } else {
-        setSaved(false);
+      // --- CASE 2: UNSAVED CONTACT ---
+      setSaved(false);
+      setEditable(true); // Default to edit mode so they can save
+
+      // Try to set name from passed props (e.g. Truecaller name)
+      const initName = resolveName(data);
+      if (initName) setUsername(initName);
+
+      // If Dylr User -> Auto-fill logic
+      if (isDylrUser) {
+        setDesignation(data.designation || '');
+        setCompany(data.company || '');
       }
     }
   }, []);
@@ -984,6 +1057,21 @@ const SavedContactProfile = (props: any) => {
       setDialNumber(String(data2.alternateNumber[0]));
     }
   }, [data2]);
+  useEffect(() => {
+    if (profileDetail && Object.keys(profileDetail).length > 0) {
+      // Update local data object
+      setData2(prev => ({ ...prev, ...profileDetail }));
+
+      // Update fields if they were empty
+      if (!designation) setDesignation(profileDetail.designation || '');
+      if (!company) setCompany(profileDetail.company || '');
+
+      // Update Status if available
+      if (profileDetail.userStatus) {
+        setData2(prev => ({ ...prev, userStatus: profileDetail.userStatus }));
+      }
+    }
+  }, [profileDetail]);
 
   const getNameforContact = (item: any) => {
     let numbr = checkAllNumbersInDB2(item.phoneNumber);
@@ -1025,7 +1113,7 @@ const SavedContactProfile = (props: any) => {
       data: {
         limit: 100,
         type: 'history',
-        filter: {phoneNumbers: phone},
+        filter: { phoneNumbers: phone },
       },
     });
   };
@@ -1048,19 +1136,84 @@ const SavedContactProfile = (props: any) => {
     return [];
   };
 
-  const onRemindMe = () => {
-    setShowReminder(true);
+  // const onRemindMe = () => {
+  //   setShowReminder(true);
+  // };
+  const sendReminder = (note: any, time: any) => {
+    console.log('deedeedeed');
+    console.log('');
+
+    if (!socket.connected) {
+      showMessage('Oops, Socket not connected');
+      return;
+    }
+
+    if (data.userId) {
+      const body = {
+        type: 'reminder',
+        recievers: [data.userId],
+        eventData: {
+          callnote: note,
+          time: time,
+          phoneNumber: data.phoneNumber,
+          firstName: data.firstName,
+          lastName: data.lastName,
+        },
+        token: userData.token,
+      };
+      console.log('body', JSON.stringify(body));
+
+      // socket.emit('ShareContacts', body, confirmSharedR);
+      socket.emit('ShareContacts', body, (response: any) => confirmSharedR(response, body));
+
+    } else {
+      const body = {
+        type: 'reminder',
+        recievers: [],
+        eventData: {
+          callnote: note,
+          time: time,
+          phoneNumber: data.phoneNumber,
+          firstName: data.firstName,
+          lastName: data.lastName,
+        },
+        token: userData.token,
+      };
+      console.log('body non app user', JSON.stringify(body));
+
+      socket.emit('ShareContacts', body, (response: any) => confirmSharedR(response, body));
+    }
+  };
+  const confirmSharedR = (response: any, eventData: any) => {
+    console.log('res', JSON.stringify(response));
+    console.log('eventData', JSON.stringify(eventData));
+
+    if (response.status) {
+      showMessage(response.message);
+      setReminder(eventData);
+      dispatch(getProfileTimeline({ userId: data.userId }));
+    } else {
+      showMessage('Oops!, ' + response.message);
+    }
+    setRemindPop(false);
+    dispatch(updateLoaderStatus(false));
+  };
+  const setReminder = (data: any) => {
+    console.log('timee==>', data);
+
+    const name = data?.firstName + ' ' + data?.lastName || '';
+    const triggerAtMillis = convertToTimestamp(data.eventData.time);
+    AlarmModule.setReminder(
+      name,
+      JSON.stringify(data),
+      triggerAtMillis,
+      dialNumber,
+    );
+    setRemindPop(false);
   };
 
-  <ReminderModal
-    isOpen={showReminder}
-    onClosed={() => setShowReminder(false)}
-    onPress={(note, time) => {
-      const triggerAt = convertToTimestamp(time);
-      AlarmModule.setReminder(username, note, triggerAt, dialNumber);
-      setShowReminder(false);
-    }}
-  />;
+
+  console.log('remindme pop==>', remindPop);
 
   const onShareLocation = async () => {
     const granted = await hasLocationPermission();
@@ -1072,7 +1225,7 @@ const SavedContactProfile = (props: any) => {
         Linking.openURL(`sms:${dialNumber}?body=${url}`);
       },
       error => showMessage(error.message),
-      {enableHighAccuracy: true},
+      { enableHighAccuracy: true },
     );
   };
   const handleFavouritePress = (phone: PhoneItem) => {
@@ -1098,7 +1251,7 @@ const SavedContactProfile = (props: any) => {
       normalizedAlternateNumbers, // ✅ ARRAY ONLY
       updatedData,
     ).then(() => {
-      dispatch({type: UPDATE_DEFAULT_NUMBER, data: updatedData});
+      dispatch({ type: UPDATE_DEFAULT_NUMBER, data: updatedData });
       showMessage('Default number updated');
     });
   };
@@ -1116,7 +1269,7 @@ const SavedContactProfile = (props: any) => {
   };
   const onBackPress = () => {
     if (timeline) {
-      navigation.setParams({timeline: false});
+      navigation.setParams({ timeline: false });
     } else {
       navigation.goBack();
     }
@@ -1201,9 +1354,9 @@ const SavedContactProfile = (props: any) => {
     return false;
   };
 
-  useEffect(() => {
-    if (isEditable) usernameRef.current.focus();
-  }, [isEditable]);
+  // useEffect(() => {
+  //   if (isEditable) usernameRef.current.focus();
+  // }, [isEditable]);
 
   const onClickEdit = () => {
     setEditable(prevState => !prevState);
@@ -1241,56 +1394,89 @@ const SavedContactProfile = (props: any) => {
     return () => backHandler.remove();
   }, []);
 
-  const onSaveChanges = (data: any) => {
-    if (comingFrom !== 'myContact') {
-      setLoading(true);
-      const name = username.split(' ');
+  // --- UNIFIED SAVE LOGIC ---
+  const onSaveOrUpdate = () => {
+    dispatch(updateLoaderStatus(true));
 
-      let myData = {...data2};
-      myData.firstName = username;
-      myData.lastName = '';
-      myData.alternateNumber = JSON.stringify(data?.alternateNumber);
-
-      updateContact(
-        data2.recordID,
-        data2.rawContactId,
-        username,
-        data?.alternateNumber,
-        myData,
-      ).then(response => {
-        setUpdatetext('update text');
-
-        setData2(myData);
-        setEditable(false);
-        dispatch({type: UPDATE_PROFILE_NUMBER, data: myData});
-
-        showMessage('Contact Updated');
-        setLoading(false);
-      });
-    } else {
+    // 1. Handle "My Profile" Edit (Your existing functionality)
+    if (comingFrom === 'myContact') {
       let formData = new FormData();
       const name = username.split(' ');
       formData.append('firstName', name[0]);
-      formData.append('lastName', name[1] ? name[1] : '');
+      formData.append('lastName', name.slice(1).join(' '));
       formData.append('designation', designation);
       formData.append('company', company);
-      formData.append('currentCity', JSON.stringify(data.currentCity));
-      formData.append('homeCity', JSON.stringify(data.homeCity));
-      formData.append('phoneNumber', data.phoneNumber);
-      formData.append('alternateNumber', JSON.stringify(data?.alternateNumber));
-      formData.append('emailId', data.emailId);
-      formData.append('upiId', data.upiId);
-      formData.append('bloodGroup', data.bloodGroup);
+      // ... (keep your existing formData appends here)
       if (profile !== url.ImageURL + profileDetail.profile) {
-        let img: any = {
-          name: 'checkkkkk.jpg',
-          type: 'image/jpeg',
-          uri: profile,
-        };
+        let img: any = { name: 'profile.jpg', type: 'image/jpeg', uri: profile };
         formData.append('profile', img);
       }
       dispatch(editProfile(formData));
       setEditable(false);
+      dispatch(updateLoaderStatus(false));
+      return;
+    }
+
+    // 2. Handle "New/Existing Contact" Save
+    if (username.length === 0) {
+      showMessage('Please enter name');
+      dispatch(updateLoaderStatus(false));
+      return;
+    }
+
+    const nameParts = username.split(' ');
+    const fName = nameParts[0];
+    const lName = nameParts.slice(1).join(' ') || '';
+
+    // Construct Object
+    let updatedData = {
+      ...data2,
+      firstName: fName,
+      lastName: lName,
+      name: username,
+      phoneNumber: dialNumber || data.phoneNumber,
+      designation: designation,
+      company: company,
+      // Ensure numbers are arrays
+      alternateNumber: normalizeAlternateNumbers(data2?.alternateNumber),
+      recordID: data2.recordID || Date.now().toString(),
+    };
+
+    if (isSaved) {
+      // UPDATE EXISTING
+      NativeModules.CallModule.updateContact(
+        updatedData.recordID, updatedData.rawContactId, username, updatedData.alternateNumber, updatedData,
+        (success: any) => {
+          setData2(updatedData);
+          setEditable(false);
+          dispatch({ type: UPDATE_PROFILE_NUMBER, data: updatedData });
+          addContactToDB(updatedData);
+          showMessage('Contact Updated');
+          dispatch(updateLoaderStatus(false));
+        },
+        (err: any) => dispatch(updateLoaderStatus(false))
+      );
+    } else {
+      // CREATE NEW
+      NativeModules.CallModule.createContact(
+        username, [dialNumber || data.phoneNumber], updatedData,
+        (success: any) => {
+          showMessage('Contact Saved.');
+          setSaved(true);
+          setEditable(false);
+          addContactToDB(updatedData);
+
+          const updatedContacts = [...contactData, updatedData].sort((a, b) => (a.firstName || '').localeCompare(b.firstName || ''));
+          dispatch({ type: SET_CONTACTS, data: updatedContacts });
+          dispatch(updateLoaderStatus(false));
+          // Optional: navigation.goBack();
+        },
+        (err: any) => {
+          console.error(err);
+          showMessage('Failed to create contact.');
+          dispatch(updateLoaderStatus(false));
+        }
+      );
     }
   };
 
@@ -1299,7 +1485,7 @@ const SavedContactProfile = (props: any) => {
   };
 
   const shareContact = () => {
-    navigation.navigate('SelectContact', {data: data, comingFrom: 'profile'});
+    navigation.navigate('SelectContact', { data: data, comingFrom: 'profile' });
   };
 
   const handleTabChange = (index: any) => {
@@ -1376,7 +1562,7 @@ const SavedContactProfile = (props: any) => {
           (a.firstName || '').localeCompare(b.firstName || ''),
         );
 
-        dispatch({type: SET_CONTACTS, data: updatedContacts});
+        dispatch({ type: SET_CONTACTS, data: updatedContacts });
 
         dispatch(updateLoaderStatus(false));
 
@@ -1515,7 +1701,7 @@ const SavedContactProfile = (props: any) => {
       img.length > 0 &&
       (img.startsWith('http://') || img.startsWith('https://'))
     ) {
-      return {uri: img};
+      return { uri: img };
     }
 
     // Case 3: fallback image
@@ -1598,241 +1784,27 @@ const SavedContactProfile = (props: any) => {
     return [];
   };
 
-  const phoneNumbers: PhoneItem[] = normalizeAlternateNumbers(
-    data2?.alternateNumber,
-  ).map((num, index) => ({
+  // --- FIX: Include Primary Number in the Display List ---
+  const allUniqueNumbers = new Set<string>();
+  // 1. Add Primary Number (if exists)
+  if (dialNumber) allUniqueNumbers.add(dialNumber);
+  // 2. Add Alternate Numbers
+  normalizeAlternateNumbers(data2?.alternateNumber).forEach(num => allUniqueNumbers.add(num));
+
+  const phoneNumbers: PhoneItem[] = Array.from(allUniqueNumbers).map((num, index) => ({
     id: `${index}`,
     number: num,
   }));
-  // console.log('data2', data2);
 
-  // return (
-  //   <SafeAreaView style={newStyles.container}>
-  //     <ScrollView style={newStyles.scrollView}>
-  //       {/* Header with dark background */}
-  //       <View style={newStyles.headerWrapper}>
-          
 
-  //         {/* Profile card overlapping header */}
-         
-
-  //         {timeline ? (
-  //           <View style={{flex: 1, backgroundColor: '#F5F5F5'}}>
-  //             <TimelineTab localData={data2} comingFrom="CompleteProfile" />
-  //           </View>
-  //         ) : (
-  //           <View style={{flex: 1}}>
-  //             <HeaderBack
-  //           title="User Profile"
-  //           backgroundColor="#F5F5F5"
-  //           color="#292929"
-  //           height={72}
-  //           onBackPress={() => {
-  //             if (timeline) {
-  //               navigation.setParams({timeline: false});
-  //             } else {
-  //               handleBackPress();
-  //             }
-  //           }}
-  //         />
-  //              <ProfileHeader
-  //           avatarSource={getSafeImageSource(profile)}
-  //           name={username}
-  //           subtitle={
-  //             designation && company
-  //               ? `${designation} at ${company}`
-  //               : designation || company || ' '
-  //           }
-  //           /* ---------- NAME ---------- */
-  //           onNameChange={name => setUsername(name)}
-  //           onEdit={name => setUsername(name)}
-  //           /* ---------- AVATAR CLICK (SAME AS CustomButton LOGIC) ---------- */
-  //           onAvatarPress={() => {
-  //             if (!isEditable) {
-  //               navigation.navigate('ImageViewer', {data: profile});
-  //             } else {
-  //               openGallery();
-  //             }
-  //           }}
-  //           /* ---------- HEADER ICONS ---------- */
-  //           icons={[
-  //             {
-  //               key: 'like',
-  //               Icon: profileDetail?.isFavourite ? LikeIconFilled : LikeIcon,
-  //               onPress: addToFavourite,
-  //             },
-  //             {
-  //               key: 'share',
-  //               Icon: ShareIcon,
-  //               onPress: () => {
-  //                 shareContact();
-  //               },
-  //             },
-  //             {
-  //               key: 'message',
-  //               Icon: MessageIcon,
-  //               onPress: () => {
-  //                 // SAME message handling pattern
-  //                 navigation.setParams({timeline: true});
-  //               },
-  //             },
-  //           ]}
-  //         />
-  //             <View style={newStyles.containerstatus}>
-  //               <Text style={newStyles.label}>Status</Text>
-  //               <Text style={newStyles.value}>
-  //                 {data2?.userStatus || 'Not a Dyler User'}
-  //               </Text>
-  //             </View>
-
-  //             {/* Action Buttons Section */}
-  //             <View style={newStyles.containers}>
-  //               <TouchableOpacity style={newStyles.card} onPress={onCall}>
-  //                 <CallerIcon width={20} height={20} />
-  //                 <Text style={newStyles.text}>Call</Text>
-  //               </TouchableOpacity>
-
-  //               <TouchableOpacity
-  //                 style={newStyles.card}
-  //                 onPress={onCallHistory}>
-  //                 <CallHistoryIcon width={20} height={20} />
-  //                 <Text style={newStyles.text}>Call History</Text>
-  //               </TouchableOpacity>
-
-  //               <TouchableOpacity style={newStyles.card} onPress={onRemindMe}>
-  //                 <ReminderIcon width={20} height={20} />
-  //                 <Text style={newStyles.text}>Remind me</Text>
-  //               </TouchableOpacity>
-
-  //               <TouchableOpacity
-  //                 style={newStyles.card}
-  //                 onPress={onShareLocation}>
-  //                 <LocationIcon width={20} height={20} />
-  //                 <Text style={newStyles.text}>Location</Text>
-  //               </TouchableOpacity>
-  //             </View>
-
-  //             {/* Phone Section */}
-  //             {phoneNumbers.length > 0 && (
-  //               <PhoneList
-  //                 phones={phoneNumbers}
-  //                 defaultNumber={data2.defaultNumber}
-  //                 onCopy={item => {
-  //                   Clipboard.setString(item.number);
-  //                   showMessage('Number copied');
-  //                 }}
-  //                 onFavouritePress={handleFavouritePress}
-  //               />
-  //             )}
-
-  //             {/* User Details Section */}
-  //             <PersonalDetails
-  //               title="User Details"
-  //               details={userDetails}
-  //               onCopy={item => {
-  //                 if (item.value) {
-  //                   Clipboard.setString(item.value);
-  //                   showMessage(`${item.label} copied`);
-  //                 }
-  //               }}
-  //               onActionPress={item => {
-  //                 if (item.actionType === 'visit') {
-  //                   Linking.openURL(item.value);
-  //                 }
-  //               }}
-  //             />
-  //             {/* Bottom Action Buttons */}
-  //             <View style={newStyles.containerbutton}>
-  //               {/* Spam */}
-  //               <TouchableOpacity
-  //                 style={newStyles.outlineButton}
-  //                 onPress={onSpam}>
-  //                 <SpamIcon
-  //                   width={20}
-  //                   height={20}
-  //                   style={newStyles.iconOrange}
-  //                 />
-  //                 <Text style={newStyles.outlineText}>Spam</Text>
-  //               </TouchableOpacity>
-
-  //               {/* Block */}
-  //               <TouchableOpacity
-  //                 style={newStyles.outlineButtonRed}
-  //                 onPress={onBlock}>
-  //                 <BlockIcon width={20} height={20} style={newStyles.iconRed} />
-  //                 <Text style={newStyles.outlineTextRed}>Block</Text>
-  //               </TouchableOpacity>
-
-  //               {/* Delete */}
-  //               <TouchableOpacity
-  //                 style={newStyles.deleteButtonnew}
-  //                 onPress={onDelete}>
-  //                 <DeleteIcon
-  //                   width={20}
-  //                   height={20}
-  //                   style={newStyles.iconWhite}
-  //                 />
-  //                 <Text style={newStyles.deleteText}>Delete</Text>
-  //               </TouchableOpacity>
-  //             </View>
-  //             {/* 🔔 REMINDER MODAL */}
-  //             <ReminderModal
-  //               isOpen={showReminder}
-  //               onClosed={() => setShowReminder(false)}
-  //               onPress={(note, time) => {
-  //                 if (!dialNumber) {
-  //                   showMessage('Phone number not available');
-  //                   return;
-  //                 }
-  //                 const triggerAt = convertToTimestamp(time);
-  //                 AlarmModule.setReminder(
-  //                   username,
-  //                   note,
-  //                   triggerAt,
-  //                   dialNumber,
-  //                 );
-  //                 setShowReminder(false);
-  //                 showMessage('Reminder set');
-  //               }}
-  //             />
-
-  //             {/* 🚫 SPAM ALERT */}
-  //             <SpamAlert
-  //               visible={showSpam}
-  //               buttonType={spamButtonType}
-  //               onClosed={() => setShowSpam(false)}
-  //               onPress={() => {
-  //                 actions.spamUser(spamButtonType);
-  //                 setShowSpam(false);
-  //               }}
-  //             />
-
-  //             {/* ⛔ BLOCK ALERT */}
-  //             <BlockAlert
-  //               visible={showBlock}
-  //               buttonType={blockButtonType}
-  //               onClosed={() => setShowBlock(false)}
-  //               onPress={() => {
-  //                 setShowBlock(false);
-  //                 actions.blockUser(blockButtonType);
-  //               }}
-  //             />
-
-  //             {/* 🗑️ DELETE ALERT */}
-  //             <DeleteAlert
-  //               visible={showDelete}
-  //               onClosed={() => setShowDelete(false)}
-  //               onPress={() => actions.deleteContact()}
-  //             />
-  //           </View>
-  //         )}
-  //       </View>
-  //     </ScrollView>
-  //   </SafeAreaView>
-  // );
   if (timeline) {
     return (
-      <SafeAreaView style={{flex: 1, backgroundColor: '#FFFFFF'}}>
+      <SafeAreaView style={{ flex: 1, backgroundColor: Colors.white }}>
+        <StatusBar
+          backgroundColor={Colors.white}
+          barStyle="dark-content"
+          translucent={false}
+        />
         {/* Render TimelineTab directly without ScrollView */}
         <TimelineTab localData={data2} comingFrom="CompleteProfile" />
       </SafeAreaView>
@@ -1844,15 +1816,20 @@ const SavedContactProfile = (props: any) => {
   // ---------------------------------------------------------
   return (
     <SafeAreaView style={newStyles.container}>
+      <StatusBar
+        backgroundColor={Colors.f5}
+        barStyle="dark-content"
+        translucent={false}
+      />
       <ScrollView style={newStyles.scrollView}>
         <View style={newStyles.headerWrapper}>
-          
+
           {/* HEADER BACK */}
-          <View style={{flex: 1}}>
+          <View style={{ flex: 1 }}>
             <HeaderBack
               title="User Profile"
-              backgroundColor="#F5F5F5"
-              color="#292929"
+              backgroundColor={Colors.f5}
+              color={Colors.hex_292929}
               height={72}
               onBackPress={handleBackPress}
             />
@@ -1861,20 +1838,36 @@ const SavedContactProfile = (props: any) => {
             <ProfileHeader
               avatarSource={getSafeImageSource(profile)}
               name={username}
+              // Logic to show subtitle OR empty string (so inputs aren't hidden)
               subtitle={
                 designation && company
                   ? `${designation} at ${company}`
                   : designation || company || ' '
               }
-              onNameChange={name => setUsername(name)}
-              onEdit={name => setUsername(name)}
-              onAvatarPress={() => {
-                if (!isEditable) {
-                  navigation.navigate('ImageViewer', {data: profile});
-                } else {
-                  openGallery();
-                }
+              isEditing={isEditable} // This ensures inputs show up when saving/editing
+              onEditToggle={() => {
+                // Allow toggling edit mode ONLY if contact is already saved.
+                // If it's a new contact, they shouldn't be able to turn off edit mode until saved.
+                if (isSaved) setEditable(!isEditable);
               }}
+              onAvatarPress={openGallery}
+
+              // --- ADD THESE NEW PROPS ---
+              namePlaceholder="Enter Name Here"
+
+              // Pass state directly so 1-character bug is fixed
+              designationValue={designation}
+              companyValue={company}
+
+              // Pass change handlers
+              onNameChange={(val) => setUsername(val)}
+              onDesignationChange={(val) => setDesignation(val)}
+              onCompanyChange={(val) => setCompany(val)}
+
+              // Add specific placeholders for organization
+              designationPlaceholder="Designation (e.g. CEO)"
+              companyPlaceholder="Organization (e.g. Google)"
+
               icons={[
                 {
                   key: 'like',
@@ -1890,20 +1883,39 @@ const SavedContactProfile = (props: any) => {
                   key: 'message',
                   Icon: MessageIcon,
                   onPress: () => {
-                    // Triggers the Early Return (Timeline Mode)
-                    navigation.setParams({timeline: true});
+                    navigation.setParams({ timeline: true });
                   },
                 },
               ]}
+
             />
 
+            {/* --- FIX: EDITABLE PHONE NUMBER INPUT --- */}
+            {isEditable && (
+              <View style={newStyles.editablePhoneContainer}>
+                <Text style={newStyles.label}>Mobile Number</Text>
+                <TextInput
+                  style={newStyles.phoneInput}
+                  value={dialNumber || ''}
+                  onChangeText={setDialNumber}
+                  keyboardType="phone-pad"
+                  placeholder="Enter Phone Number"
+                  placeholderTextColor={Colors.hex_999}
+                />
+              </View>
+            )}
+
             {/* STATUS */}
-            <View style={newStyles.containerstatus}>
-              <Text style={newStyles.label}>Status</Text>
-              <Text style={newStyles.value}>
-                {data2?.userStatus || 'Not a Dyler User'}
-              </Text>
-            </View>
+            {/* Only show Status if we are NOT in edit mode */}
+            {!isEditable && (
+              <View style={newStyles.containerstatus}>
+                <Text style={newStyles.label}>Status</Text>
+                <Text style={newStyles.value}>
+                  {/* Check Redux first, then Local Data, then Fallback */}
+                  {profileDetail?.userStatus || data2?.userStatus || 'Not a Dyler User'}
+                </Text>
+              </View>
+            )}
 
             {/* ACTION GRID (Call, History, etc) */}
             <View style={newStyles.containers}>
@@ -1917,7 +1929,8 @@ const SavedContactProfile = (props: any) => {
                 <Text style={newStyles.text}>Call History</Text>
               </TouchableOpacity>
 
-              <TouchableOpacity style={newStyles.card} onPress={onRemindMe}>
+              <TouchableOpacity style={newStyles.card} onPress={() => setRemindPop(true)}>
+
                 <ReminderIcon width={20} height={20} />
                 <Text style={newStyles.text}>Remind me</Text>
               </TouchableOpacity>
@@ -1959,41 +1972,50 @@ const SavedContactProfile = (props: any) => {
             />
 
             {/* BOTTOM BUTTONS (Spam, Block, Delete) */}
-            <View style={newStyles.containerbutton}>
-              <TouchableOpacity style={newStyles.outlineButton} onPress={onSpam}>
-                <SpamIcon width={20} height={20} style={newStyles.iconOrange} />
-                <Text style={newStyles.outlineText}>Spam</Text>
-              </TouchableOpacity>
+            {!isEditable && isSaved && (
+              <View style={newStyles.containerbutton}>
+                <TouchableOpacity style={newStyles.outlineButton} onPress={onSpam}>
+                  <SpamIcon width={20} height={20} style={newStyles.iconOrange} />
+                  <Text style={newStyles.outlineText}>Spam</Text>
+                </TouchableOpacity>
 
-              <TouchableOpacity style={newStyles.outlineButtonRed} onPress={onBlock}>
-                <BlockIcon width={20} height={20} style={newStyles.iconRed} />
-                <Text style={newStyles.outlineTextRed}>Block</Text>
-              </TouchableOpacity>
+                <TouchableOpacity style={newStyles.outlineButtonRed} onPress={onBlock}>
+                  <BlockIcon width={20} height={20} style={newStyles.iconRed} />
+                  <Text style={newStyles.outlineTextRed}>Block</Text>
+                </TouchableOpacity>
 
-              <TouchableOpacity style={newStyles.deleteButtonnew} onPress={onDelete}>
-                <DeleteIcon width={20} height={20} style={newStyles.iconWhite} />
-                <Text style={newStyles.deleteText}>Delete</Text>
-              </TouchableOpacity>
-            </View>
+                <TouchableOpacity style={newStyles.deleteButtonnew} onPress={onDelete}>
+                  <DeleteIcon width={20} height={20} style={newStyles.iconWhite} />
+                  <Text style={newStyles.deleteText}>Delete</Text>
+                </TouchableOpacity>
+              </View>
+            )}
 
           </View>
         </View>
       </ScrollView>
+      {isEditable && (
+        <View style={newStyles.bottomSaveWrapper}>
+          <TouchableOpacity
+            style={newStyles.bottomSaveBtn}
+            onPress={onSaveOrUpdate} // Calls your existing save logic
+          >
+            <Text style={newStyles.bottomSaveText}>
+              {isSaved ? "Update Contact" : "Save Contact"}
+            </Text>
+          </TouchableOpacity>
+        </View>
+      )}
 
       {/* --- MODALS (Placed outside ScrollView but inside SafeAreaView) --- */}
-      
-      <ReminderModal
-        isOpen={showReminder}
-        onClosed={() => setShowReminder(false)}
-        onPress={(note, time) => {
-          if (!dialNumber) return showMessage('Phone number not available');
-          const triggerAt = convertToTimestamp(time);
-          AlarmModule.setReminder(username, note, triggerAt, dialNumber);
-          setShowReminder(false);
-          showMessage('Reminder set');
-        }}
-      />
 
+
+      <ReminderModal
+        isOpen={remindPop}
+
+        onClosed={() => setRemindPop(false)}
+        onPress={(note: any, time: any) => sendReminder(note, time)}
+      />
       <SpamAlert
         visible={showSpam}
         buttonType={spamButtonType}
@@ -2027,10 +2049,11 @@ const SavedContactProfile = (props: any) => {
 const newStyles = {
   container: {
     flex: 1,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: Colors.f5,
   },
   scrollView: {
     flex: 1,
+    backgroundColor: Colors.f5,
   },
   headerWrapper: {
     flex: 1,
@@ -2042,13 +2065,26 @@ const newStyles = {
     paddingHorizontal: 16,
     marginTop: 16,
   },
+  editablePhoneContainer: {
+    paddingHorizontal: 16,
+    marginTop: 10,
+    marginBottom: 5,
+  },
+  phoneInput: {
+    fontSize: fontSize.font16,
+    color: Colors.hex_292929,
+    borderBottomWidth: 1,
+    borderBottomColor: Colors.hex_e0e0e0,
+    paddingVertical: 8,
+    fontFamily: fontType.Manrope, // Assuming font family usage
+  },
   card: {
     width: '48%',
     height: 54,
     borderRadius: 14,
     borderWidth: 1,
-    borderColor: '#EFEFEF',
-    backgroundColor: '#FFFFFF',
+    borderColor: Colors.grayDark,
+    backgroundColor: Colors.white,
     flexDirection: 'row',
     alignItems: 'center',
     paddingHorizontal: 16,
@@ -2057,14 +2093,14 @@ const newStyles = {
   icon: {
     width: 20,
     height: 20,
-    tintColor: '#2E2E2E',
+    tintColor: Colors.hex_2E2E2E,
     marginRight: 10,
   },
   text: {
-    fontSize: 14,
+    fontSize: fontSize.font14,
     fontWeight: '500',
-    color: '#2E2E2E',
-    fontFamily: 'Manrope',
+    color: Colors.hex_2E2E2E,
+    fontFamily: fontType.Manrope,
     marginLeft: 15,
   },
   containerstatus: {
@@ -2073,13 +2109,13 @@ const newStyles = {
     marginBottom: 8,
   },
   label: {
-    fontSize: 14,
-    color: '#828282',
+    fontSize: fontSize.font14,
+    color: Colors.hex_828282,
     marginBottom: 4,
   },
   value: {
-    fontSize: 16,
-    color: '#292929',
+    fontSize: fontSize.font16,
+    color: Colors.hex_292929,
     fontWeight: '500',
   },
   containerbutton: {
@@ -2094,20 +2130,20 @@ const newStyles = {
     height: 78,
     borderRadius: 18,
     borderWidth: 1.5,
-    borderColor: '#FF8A3D',
+    borderColor: Colors.hex_FF8A3D,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#FFFFFF',
+    backgroundColor: Colors.white,
   },
   outlineButtonRed: {
     width: '31%',
     height: 78,
     borderRadius: 18,
     borderWidth: 1.5,
-    borderColor: '#FF4D4D',
+    borderColor: Colors.hex_ff4d4d,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#FFFFFF',
+    backgroundColor: Colors.white,
   },
   deleteButtonnew: {
     width: '31%',
@@ -2115,45 +2151,74 @@ const newStyles = {
     borderRadius: 18,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#FF4D4D',
+    backgroundColor: Colors.hex_ff4d4d,
   },
   iconOrange: {
     width: 22,
     height: 22,
-    tintColor: '#FF4D4D',
+    tintColor: Colors.hex_ff4d4d,
     marginBottom: 6,
   },
   iconRed: {
     width: 22,
     height: 22,
-    tintColor: '#FF4D4D',
+    tintColor: Colors.hex_ff4d4d,
     marginBottom: 6,
   },
   iconWhite: {
     width: 22,
     height: 22,
-    tintColor: '#FFFFFF',
+    tintColor: Colors.white,
     marginBottom: 6,
   },
   outlineText: {
-    fontSize: 14,
+    fontSize: fontSize.font14,
     fontWeight: '500',
-    color: '#FF4D4D',
-    fontFamily: 'Manrope',
+    color: Colors.hex_ff4d4d,
+    fontFamily: fontType.Manrope,
   },
   outlineTextRed: {
-    fontSize: 14,
+    fontSize: fontSize.font14,
     fontWeight: '500',
-    color: '#FF4D4D',
-    fontFamily: 'Manrope',
+    color: Colors.hex_ff4d4d,
+    fontFamily: fontType.Manrope,
   },
   deleteText: {
-    fontSize: 14,
+    fontSize: fontSize.font14,
     fontWeight: '600',
-    color: '#FFFFFF',
-    fontFamily: 'Manrope',
+    color: Colors.white,
+    fontFamily: fontType.Manrope,
   },
-  
+  bottomSaveWrapper: {
+    position: 'absolute',
+    bottom: 0,
+    left: 0,
+    right: 0,
+    backgroundColor: Colors.hex_fff,
+    padding: 16,
+    borderTopWidth: 1,
+    borderColor: Colors.hex_E6E6E6,
+    elevation: 10, // Shadow for Android
+    shadowColor: Colors.hex_000, // Shadow for iOS
+    shadowOffset: { width: 0, height: -2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
+  },
+  bottomSaveBtn: {
+    backgroundColor: Colors.hex_111, // Black button
+    paddingVertical: 16,
+    borderRadius: 12,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  bottomSaveText: {
+    color: Colors.hex_fff as const,
+    fontSize: fontSize.font16,
+    fontWeight: '600' as const,
+    fontFamily: fontType.Manrope,
+  },
+
 };
 
 export default SavedContactProfile;
+

@@ -2,20 +2,13 @@ import React, {useState} from 'react';
 import {
   View,
   Text,
-  Linking,
   Alert,
   TouchableOpacity,
   Image,
 } from 'react-native';
-import styles from './Style';
-import CustomImage from '../CustomImage';
+import styles from './Style'; 
 import {Icons, colors} from '../../Theme';
-import {
-  formatDate,
-  formatTimestamp,
-  formatTimestamp2,
-  isValidUrl,
-} from '../../Utils';
+import {formatDate} from '../../Utils';
 import {useDispatch, useSelector} from 'react-redux';
 import TextWithLinks from './TextWithLinks';
 import {callApi} from '../../Utils/ApiConfig';
@@ -25,6 +18,8 @@ import {
 } from '../../Redux/Actions/UserAction';
 import {useNavigation} from '@react-navigation/native';
 import LongPressDeleteAlert from '../PopUp/LongPressDeleteAlert';
+import Colors from "../../Theme/Colors";
+import { fontSize } from "../../Theme/Fonts";
 
 const CallNoteView = (props: any) => {
   const {type, item} = props;
@@ -32,17 +27,14 @@ const CallNoteView = (props: any) => {
   const navigation: any = useNavigation();
   const [isdelete, setDelete] = useState(false);
   const userData = useSelector((state: any) => state.user.userData);
-  // console.log('userData call note', JSON.stringify(userData));
 
-  // const profileDetail = useSelector((state: any) => state.user.profileDetail);
+  const isMyMessage = item.sender === userData?.id;
 
+  // ... (Keep your existing DeleteItem and helper functions here) ...
   const DeleteItem = () => {
     let body = {timelineId: item._id};
-    // console.log("body : ",body);
-
     callApi('deleteTimeline', 'POST', body)
       .then(response => {
-        console.log('response : ', response);
         setDelete(false);
         if (type === 'private') {
           dispatch(getProfileTimeline({userId: item.reciever}));
@@ -54,108 +46,102 @@ const CallNoteView = (props: any) => {
         console.log('error : ', error);
       });
   };
-  const handleLongPress = () => {
-    Alert.alert(
-      'Confirmation', // Title
-      'Are you sure you want to delete this?', // Message
-      [
-        {
-          text: 'OK',
-          onPress: () => DeleteItem(),
-        },
-        {
-          text: 'Cancel',
-          onPress: () => console.log('Cancel Pressed'),
-          style: 'cancel',
-        },
-      ],
-      {cancelable: true}, // This allows for the dialog to be dismissed by clicking outside
-    );
-  };
 
   const viewDetails = () => {
-    // Alert.alert("We are working on it.Contact")
     navigation.navigate('CompleteProfile', {
       data: item,
       comingFrom: 'savedContact',
       timeline: true,
     });
-    // navigation.push("SharedContactProfile", {data: item.eventData, comingFrom: "timeline"})
   };
 
   return (
     <View
       style={{
-        alignSelf: item.sender === userData?.id ? 'flex-end' : 'flex-start',
+        // 1. Make this container full width so we can control alignment inside
+        width: '100%', 
+        // 2. Align children: 'flex-end' pushes bubble to right, 'flex-start' to left
+        alignItems: isMyMessage ? 'flex-end' : 'flex-start',
+        marginBottom: 10,
+        paddingHorizontal: 10,
       }}>
-      {/* {type === 'global' && ( */}
-      {/* )} */}
+      
       <TouchableOpacity
         onPress={() => {
-          type === 'global' ? viewDetails() : undefined;
+            type === 'global' ? viewDetails() : undefined;
         }}
         onLongPress={() => setDelete(true)}
-        style={
-          type === 'global'
-            ? styles.timelineCardView
-            : [
-                styles.privateTimeline,
-                {
-                  backgroundColor:
-                    item.sender !== userData?.id
-                      ?    "#f8f8f8"
-                      : colors.baseBlack,
-                },
-              ]
-        }>
-           {type === 'private' ? (
-            item.sender === userData?.id && item.eventData?.type === 'save' ? (
-              <Text style={[styles.savedText]}>Saved for Yourself</Text>
-            ) :null
-          ) : null}
-        <TextWithLinks
-          text={item.eventData.callnote}
-          ifsender={item.sender !== userData?.id}
-        />
-        <View style={{flexDirection: 'row', flex: 1, alignSelf: 'flex-end'}}>
-          <View style={styles.cardTypeInfo}>
-            {type === 'global' ? (
-              <Text style={styles.cardTypeText}>
-                {item.firstName} {item.lastName}
-              </Text>
-            ) : (
-              <Text
-                style={[
-                  styles.timetext,
-                  {
-                    textAlign: item.sender === userData?.id ? 'left' : 'right',
-                    color:
-                      item.sender === userData?.id
-                        ? "#cccccc"
-                        : "#8d8b8b",
-                        marginRight: item.sender === userData?.id? "1%":"6%"
-                  },
-                ]}>
-                {formatDate(item.createdAt, 'time')}
-              </Text>
-            )}
-          </View>
-          {type === 'private' ? (
-            item.sender === userData?.id && item.eventData?.type === 'save' ? (
-              <View style={styles.saveView}>
-                <Image source={Icons.bookmark} style={styles.savedIcon} tintColor={"#cccccc"} />
-                {/* <Text style={[styles.cardTypeText,{color:colors.white}]}>Saved for Yourself</Text> */}
-                
-              </View>
-            ) : item.sender === userData?.id ? (
-              <Image
-                source={item.seen ? Icons.doubletick : Icons.tick}
-                style={styles.icon2}
-                tintColor={"#cccccc"}
-              />
-            ) : null
+        activeOpacity={0.9}
+        style={{
+            // 3. Max Width ensures it doesn't touch the screen edges
+            maxWidth: '75%',
+            
+            // 4. MIN Width: Optional, prevents it from being impossibly small
+            minWidth: 80, 
+
+            // 5. Background & Shape
+            backgroundColor: isMyMessage ? Colors.pureBlack : Colors.hex_f0f0f0,
+            borderTopLeftRadius: 18,
+            borderTopRightRadius: 18,
+            borderBottomLeftRadius: isMyMessage ? 18 : 0,
+            borderBottomRightRadius: isMyMessage ? 0 : 18,
+            
+            // 6. Padding inside the bubble
+            paddingVertical: 8,
+            paddingHorizontal: 12,
+        }}>
+        
+        {/* Saved Label */}
+        {type === 'private' && isMyMessage && item.eventData?.type === 'save' ? (
+           <Text style={{color: Colors.hex_888, fontSize: fontSize.font10, marginBottom: 4}}>Saved for Yourself</Text>
+        ) : null}
+
+        {/* Message Text */}
+        {/* IMPORTANT: Ensure TextWithLinks doesn't have width: '100%' inside it */}
+        <View>
+             <TextWithLinks
+              text={item.eventData.callnote}
+              textStyle={{ 
+                  color: isMyMessage ? Colors.white : Colors.pureBlack, 
+                  fontSize: fontSize.font16,
+                  // This ensures text wraps if long, but doesn't force width if short
+                  textAlign: 'left' 
+              }} 
+              ifsender={!isMyMessage}
+            />
+        </View>
+
+        {/* Footer: Time & Status */}
+        <View style={{
+            flexDirection: 'row', 
+            justifyContent: 'flex-end', // Pushes time to the right edge of the bubble
+            alignItems: 'center',
+            marginTop: 4,
+            // If message is super short ("Hi"), this footer determines the minimum width
+        }}>
+          <Text style={{
+              fontSize: fontSize.font11,
+              color: isMyMessage ? Colors.hex_999999 : Colors.hex_8d8b8b,
+          }}>
+             {formatDate(item.createdAt, 'time')}
+          </Text>
+
+          {type === 'private' && isMyMessage ? (
+             <View style={{flexDirection:'row', alignItems:'center', marginLeft: 4}}>
+                <Text style={{fontSize: fontSize.font11, color: Colors.hex_999999, marginRight: 2}}>·</Text>
+                {item.seen ? (
+                    <Text style={{fontSize: fontSize.font11, color: Colors.hex_999999}}>Read</Text>
+                ) : (
+                    <Image
+                        source={Icons.tick}
+                        style={{width: 14, height: 14, tintColor: Colors.hex_999999}}
+                        resizeMode="contain"
+                    />
+                )}
+             </View>
           ) : null}
         </View>
+
       </TouchableOpacity>
 
       <LongPressDeleteAlert

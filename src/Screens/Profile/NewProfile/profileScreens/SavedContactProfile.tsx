@@ -1,3 +1,5 @@
+import Colors from "../../../../Theme/Colors";
+import { fontSize } from "../../../../Theme/Fonts";
 // import React, {useEffect, useRef, useState} from 'react';
 // import {
 //   View,
@@ -339,13 +341,13 @@
 //   // --- RENDER ---
 //   return (
 //     <SafeAreaView style={styles.container}>
-//       <StatusBar barStyle="dark-content" backgroundColor="#fff" />
+//       <StatusBar barStyle="dark-content" backgroundColor={Colors.hex_fff} />
       
 //       {/* Header */}
 //       <View style={styles.header}>
 //         <View style={styles.headerLeft}>
 //           <TouchableOpacity onPress={handleBackPress}>
-//             <FeatherIcon name="arrow-left" size={24} color="#000" />
+//             <FeatherIcon name="arrow-left" size={24} color={Colors.hex_000} />
 //           </TouchableOpacity>
 //           <Text style={styles.headerTitle}>User Profile</Text>
 //         </View>
@@ -354,7 +356,7 @@
 //         <View style={{flexDirection: 'row'}}>
 //             {isSaved && !isEditable && (
 //                 <TouchableOpacity onPress={onClickEdit} style={{ marginRight: 15 }}>
-//                     <FeatherIcon name="edit-2" size={22} color="#333" />
+//                     <FeatherIcon name="edit-2" size={22} color={Colors.hex_333} />
 //                 </TouchableOpacity>
 //             )}
 //             {isEditable && (
@@ -363,7 +365,7 @@
 //                 </TouchableOpacity>
 //             )}
 //             <TouchableOpacity>
-//                <Icon name="message-text-outline" size={24} color="#333" />
+//                <Icon name="message-text-outline" size={24} color={Colors.hex_333} />
 //             </TouchableOpacity>
 //         </View>
 //       </View>
@@ -379,7 +381,7 @@
 //             />
 //             {isEditable && (
 //                 <View style={styles.cameraIconBadge}>
-//                     <Icon name="camera" size={14} color="#fff" />
+//                     <Icon name="camera" size={14} color={Colors.hex_fff} />
 //                 </View>
 //             )}
 //           </TouchableOpacity>
@@ -387,10 +389,10 @@
 //           {isSaved && (
 //               <>
 //                 <TouchableOpacity style={styles.favoriteIcon} onPress={addToFavourite}>
-//                     <Icon name={profileDetail?.isFavourite ? "heart" : "heart-outline"} size={24} color={profileDetail?.isFavourite ? "red" : "#333"} />
+//                     <Icon name={profileDetail?.isFavourite ? "heart" : "heart-outline"} size={24} color={profileDetail?.isFavourite ? "red" : Colors.hex_333} />
 //                 </TouchableOpacity>
 //                 <TouchableOpacity style={styles.shareIcon} onPress={shareContact}>
-//                     <Icon name="share-variant-outline" size={24} color="#333" />
+//                     <Icon name="share-variant-outline" size={24} color={Colors.hex_333} />
 //                 </TouchableOpacity>
 //               </>
 //           )}
@@ -401,7 +403,7 @@
 //           {isEditable ? (
 //              <TextInput
 //                 ref={usernameRef}
-//                 style={[styles.nameText, { borderBottomWidth: 1, borderColor: '#ccc', paddingVertical: 2 }]}
+//                 style={[styles.nameText, { borderBottomWidth: 1, borderColor: Colors.hex_ccc, paddingVertical: 2 }]}
 //                 value={username}
 //                 onChangeText={setUsername}
 //                 placeholder="Enter Name"
@@ -415,13 +417,13 @@
 //              {isEditable ? (
 //                 <>
 //                     <TextInput 
-//                         style={[styles.roleText, { borderBottomWidth: 1, borderColor: '#eee' }]} 
+//                         style={[styles.roleText, { borderBottomWidth: 1, borderColor: Colors.hex_eee }]} 
 //                         value={designation} 
 //                         onChangeText={setDesignation} 
 //                         placeholder="Designation"
 //                     />
 //                     <TextInput 
-//                         style={[styles.roleText, { borderBottomWidth: 1, borderColor: '#eee' }]} 
+//                         style={[styles.roleText, { borderBottomWidth: 1, borderColor: Colors.hex_eee }]} 
 //                         value={company} 
 //                         onChangeText={setCompany} 
 //                         placeholder="Company"
@@ -457,13 +459,13 @@
 //           {phoneList.map((item, index) => (
 //              <View key={index} style={[styles.phoneRowContainer, index > 0 && { marginTop: 12 }]}>
 //                 <View style={styles.phoneRow}>
-//                     <Icon name="phone-outline" size={20} color="#666" />
+//                     <Icon name="phone-outline" size={20} color={Colors.hex_666} />
 //                     <Text style={styles.phoneText}>{item.number}</Text>
 //                     <TouchableOpacity onPress={() => { showMessage("Copied"); }}>
-//                         <Icon name="content-copy" size={18} color="#666" style={styles.copyIcon} />
+//                         <Icon name="content-copy" size={18} color={Colors.hex_666} style={styles.copyIcon} />
 //                     </TouchableOpacity>
 //                 </View>
-//                 <Icon name={index === 0 ? "star" : "star-outline"} size={22} color={index === 0 ? "#444" : "#999"} />
+//                 <Icon name={index === 0 ? "star" : "star-outline"} size={22} color={index === 0 ? Colors.hex_444 : Colors.hex_999} />
 //              </View>
 //           ))}
 //         </View>
@@ -497,26 +499,26 @@
 //            {!isSaved ? (
 //                 <View style={{flexDirection: 'row', justifyContent: 'space-between', width: '100%'}}>
 //                    <TouchableOpacity 
-//                         style={[styles.footerButton, { width: comingFrom === 'scanner' ? '48%' : '100%', backgroundColor: colors.primary || '#6200EE' }]} 
+//                         style={[styles.footerButton, { width: comingFrom === 'scanner' ? '48%' : '100%', backgroundColor: colors.primary || Colors.hex_6200ee }]} 
 //                         onPress={onSaveContact}
 //                    >
-//                         {loading ? <ActivityIndicator color="#fff" /> : <Text style={[styles.footerButtonText, {color: '#fff'}]}>Save Contact</Text>}
+//                         {loading ? <ActivityIndicator color={Colors.hex_fff} /> : <Text style={[styles.footerButtonText, {color: Colors.hex_fff}]}>Save Contact</Text>}
 //                    </TouchableOpacity>
                    
 //                    {comingFrom === 'scanner' && (
 //                        <TouchableOpacity 
-//                             style={[styles.footerButton, { width: '48%', backgroundColor: '#333' }]} 
+//                             style={[styles.footerButton, { width: '48%', backgroundColor: Colors.hex_333 }]} 
 //                             onPress={onExchangeContact}
 //                        >
-//                             <Text style={[styles.footerButtonText, {color: '#fff'}]}>Exchange</Text>
+//                             <Text style={[styles.footerButtonText, {color: Colors.hex_fff}]}>Exchange</Text>
 //                        </TouchableOpacity>
 //                    )}
 //                 </View>
 //            ) : (
 //              <>
-//                 <FooterButton icon="alert-circle-outline" label="Spam" color="#FF9900" type="outline" onPress={() => showMessage("Spam Clicked")} />
-//                 <FooterButton icon="close-circle-outline" label="Block" color="#FF4444" type="outline" onPress={() => showMessage("Block Clicked")} />
-//                 <FooterButton icon="trash-can-outline" label="Delete" color="#FF4444" type="solid" onPress={() => showMessage("Delete Clicked")} />
+//                 <FooterButton icon="alert-circle-outline" label="Spam" color={Colors.hex_FF9900} type="outline" onPress={() => showMessage("Spam Clicked")} />
+//                 <FooterButton icon="close-circle-outline" label="Block" color={Colors.hex_FF4444} type="outline" onPress={() => showMessage("Block Clicked")} />
+//                 <FooterButton icon="trash-can-outline" label="Delete" color={Colors.hex_FF4444} type="solid" onPress={() => showMessage("Delete Clicked")} />
 //              </>
 //            )}
 //         </View>
@@ -530,21 +532,21 @@
 
 // const ActionButton = ({ icon, label, onPress }) => (
 //   <TouchableOpacity style={styles.gridButton} onPress={onPress}>
-//     <Icon name={icon} size={22} color="#333" />
+//     <Icon name={icon} size={22} color={Colors.hex_333} />
 //     <Text style={styles.gridButtonText}>{label}</Text>
 //   </TouchableOpacity>
 // );
 
 // const DetailRow = ({ icon, label, value, multiline, rightIcon }) => (
 //   <View style={styles.detailRow}>
-//     <Icon name={icon} size={22} color="#999" style={{ width: 30 }} />
+//     <Icon name={icon} size={22} color={Colors.hex_999} style={{ width: 30 }} />
 //     <Text style={styles.detailLabel}>{label}</Text>
 //     <View style={styles.detailValueContainer}>
 //       <Text style={styles.detailValue} numberOfLines={multiline ? 2 : 1}>
 //         {value}
 //       </Text>
 //     </View>
-//     {rightIcon && <Icon name={rightIcon} size={20} color="#333" />}
+//     {rightIcon && <Icon name={rightIcon} size={20} color={Colors.hex_333} />}
 //   </View>
 // );
 
@@ -556,14 +558,14 @@
 //       style={[
 //         styles.footerButton, 
 //         { 
-//           backgroundColor: isSolid ? color : '#fff', 
+//           backgroundColor: isSolid ? color : Colors.hex_fff, 
 //           borderColor: color,
 //           borderWidth: isSolid ? 0 : 1 
 //         }
 //       ]}
 //     >
-//       <Icon name={icon} size={20} color={isSolid ? '#fff' : color} />
-//       <Text style={[styles.footerButtonText, { color: isSolid ? '#fff' : color }]}>{label}</Text>
+//       <Icon name={icon} size={20} color={isSolid ? Colors.hex_fff : color} />
+//       <Text style={[styles.footerButtonText, { color: isSolid ? Colors.hex_fff : color }]}>{label}</Text>
 //     </TouchableOpacity>
 //   );
 // };
@@ -573,7 +575,7 @@
 // const styles = StyleSheet.create({
 //   container: {
 //     flex: 1,
-//     backgroundColor: '#fff',
+//     backgroundColor: Colors.hex_fff,
 //   },
 //   scrollContent: {
 //     paddingBottom: 30,
@@ -590,11 +592,11 @@
 //     alignItems: 'center',
 //   },
 //   headerTitle: {
-//     fontSize: 18,
+//     fontSize: fontSize.font18,
 //     fontWeight: 'bold',
 //     marginLeft: 15,
 //     textDecorationLine: 'underline',
-//     textDecorationColor: '#6200EE',
+//     textDecorationColor: Colors.hex_6200ee,
 //   },
 //   profileHeader: {
 //     flexDirection: 'row',
@@ -607,13 +609,13 @@
 //     height: 80,
 //     borderRadius: 40,
 //     borderWidth: 2,
-//     borderColor: '#f0f0f0',
+//     borderColor: Colors.hex_f0f0f0,
 //   },
 //   cameraIconBadge: {
 //       position: 'absolute',
 //       bottom: 0,
 //       right: 0,
-//       backgroundColor: '#000',
+//       backgroundColor: Colors.hex_000,
 //       borderRadius: 12,
 //       padding: 4,
 //   },
@@ -621,7 +623,7 @@
 //     position: 'absolute',
 //     right: 70,
 //     top: 30,
-//     backgroundColor: '#fff',
+//     backgroundColor: Colors.hex_fff,
 //     padding: 8,
 //     borderRadius: 20,
 //     elevation: 2,
@@ -630,7 +632,7 @@
 //     position: 'absolute',
 //     right: 20,
 //     top: 30,
-//     backgroundColor: '#fff',
+//     backgroundColor: Colors.hex_fff,
 //     padding: 8,
 //     borderRadius: 20,
 //     elevation: 2,
@@ -640,13 +642,13 @@
 //     marginTop: 10,
 //   },
 //   nameText: {
-//     fontSize: 20,
+//     fontSize: fontSize.font20,
 //     fontWeight: '700',
-//     color: '#000',
+//     color: Colors.hex_000,
 //   },
 //   roleText: {
-//     fontSize: 14,
-//     color: '#666',
+//     fontSize: fontSize.font14,
+//     color: Colors.hex_666,
 //     marginTop: 2,
 //   },
 //   section: {
@@ -654,13 +656,13 @@
 //     marginTop: 25,
 //   },
 //   sectionLabel: {
-//     fontSize: 16,
-//     color: '#888',
+//     fontSize: fontSize.font16,
+//     color: Colors.hex_888,
 //     marginBottom: 10,
 //   },
 //   statusText: {
-//     fontSize: 15,
-//     color: '#333',
+//     fontSize: fontSize.font15,
+//     color: Colors.hex_333,
 //     fontWeight: '500',
 //   },
 //   actionGrid: {
@@ -672,7 +674,7 @@
 //   },
 //   gridButton: {
 //     width: '48%',
-//     backgroundColor: '#FAFAFA',
+//     backgroundColor: Colors.hex_fafafa,
 //     paddingVertical: 15,
 //     paddingHorizontal: 15,
 //     borderRadius: 12,
@@ -680,19 +682,19 @@
 //     alignItems: 'center',
 //     marginBottom: 10,
 //     borderWidth: 1,
-//     borderColor: '#F0F0F0',
+//     borderColor: Colors.hex_f0f0f0,
 //   },
 //   gridButtonText: {
 //     marginLeft: 10,
-//     fontSize: 14,
-//     color: '#444',
+//     fontSize: fontSize.font14,
+//     color: Colors.hex_444,
 //     fontWeight: '500',
 //   },
 //   phoneRowContainer: {
 //     flexDirection: 'row',
 //     justifyContent: 'space-between',
 //     alignItems: 'center',
-//     backgroundColor: '#FAFAFA',
+//     backgroundColor: Colors.hex_fafafa,
 //     padding: 12,
 //     borderRadius: 12,
 //   },
@@ -701,9 +703,9 @@
 //     alignItems: 'center',
 //   },
 //   phoneText: {
-//     fontSize: 15,
+//     fontSize: fontSize.font15,
 //     fontWeight: '600',
-//     color: '#333',
+//     color: Colors.hex_333,
 //     marginLeft: 10,
 //     marginRight: 10,
 //   },
@@ -716,20 +718,20 @@
 //     alignItems: 'center',
 //     paddingVertical: 15,
 //     borderBottomWidth: 1,
-//     borderBottomColor: '#f0f0f0',
+//     borderBottomColor: Colors.hex_f0f0f0,
 //   },
 //   detailLabel: {
 //     width: 110,
-//     fontSize: 14,
-//     color: '#888',
+//     fontSize: fontSize.font14,
+//     color: Colors.hex_888,
 //   },
 //   detailValueContainer: {
 //     flex: 1,
 //     paddingRight: 10,
 //   },
 //   detailValue: {
-//     fontSize: 14,
-//     color: '#222',
+//     fontSize: fontSize.font14,
+//     color: Colors.hex_222,
 //     fontWeight: '500',
 //     lineHeight: 20,
 //   },
@@ -749,7 +751,7 @@
 //   },
 //   footerButtonText: {
 //     marginTop: 5,
-//     fontSize: 13,
+//     fontSize: fontSize.font13,
 //     fontWeight: '500',
 //   },
 // });

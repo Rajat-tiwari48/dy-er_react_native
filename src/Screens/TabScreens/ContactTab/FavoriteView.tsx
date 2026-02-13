@@ -102,7 +102,7 @@ const styles = StyleSheet.create({
     selectedFav: {
         color: colors.baseBlack,
         fontSize: fontSize.font12,
-        fontFamily: fontType.NunitoBold,
+        fontFamily: fontType.manrope_bold,
         marginLeft: matrics.screenWidth * 2 / 100,
         paddingTop:'3%',
         paddingBottom:'3%',

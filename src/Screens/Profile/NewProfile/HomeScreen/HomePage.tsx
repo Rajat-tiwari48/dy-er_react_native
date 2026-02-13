@@ -10,7 +10,10 @@ import {
   Linking,
   PermissionsAndroid,
   ToastAndroid,
+  Platform,
+  View,
 } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 import { widthPercentageToDP as wp } from "react-native-responsive-screen";
 
 import Header from "./Header";
@@ -31,15 +34,16 @@ import axios from "axios";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import Geolocation, { GeoPosition } from 'react-native-geolocation-service';
 import { PERMISSIONS, request, RESULTS } from "react-native-permissions";
-import { Platform } from "react-native";
+import FocusAwareStatusBar from "../../../../Component/FocusAwareStatusBar";
 import CallLogList from "./RecentCalls";
+import Colors from "../../../../Theme/Colors";
 // import CallLogList from "../../../TabScreens/RecentTab/CallLogList";
 
 // import { showMessage } from "react-native-flash-message";
 
 
 
-const HomeScreet = (props: any) => {
+const HomePage = (props: any) => {
   const [searchText, setSearchText] = useState("");
   const [refreshing, setRefreshing] = useState(false);
     // useEffect(() => {
@@ -414,7 +418,7 @@ const HomeScreet = (props: any) => {
   // Pull To Refresh
   const onRefresh = async () => {
     setRefreshing(true);
-    await fetchUserProfile();
+    // await fetchUserProfile();
     setRefreshing(false);
   };
 
@@ -422,20 +426,21 @@ const HomeScreet = (props: any) => {
     return (
       <ActivityIndicator
         size="large"
-        color="#000"
+        color={Colors.hex_000}
         style={{ flex: 1, marginTop: 50 }}
       />
     );
   }
 
   return (
-    <ScrollView
-      style={styles.container}
-      showsVerticalScrollIndicator={false}
-      refreshControl={
-        <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
-      }
-    >
+    <SafeAreaView style={styles.container} edges={['top', 'bottom']}>
+      <FocusAwareStatusBar barStyle="dark-content" backgroundColor={Colors.white} />
+      <ScrollView
+        showsVerticalScrollIndicator={false}
+        refreshControl={
+          <RefreshControl refreshing={refreshing} onRefresh={onRefresh} />
+        }
+      >
       {/* 🔥 Header with API Data */}
       <Header
         name={userData?.name}
@@ -454,8 +459,6 @@ const HomeScreet = (props: any) => {
 
       {/* Services Available */}
       <ServicesList
-        searchText={searchText}
-        setSearchText={setSearchText}
         services={[
           {
             name: "Electrician",
@@ -480,20 +483,18 @@ const HomeScreet = (props: any) => {
       {/* Recent Calls */}
       {/* <RecentCalls /> */}
       <CallLogList />
-    </ScrollView>
+      </ScrollView>
+    </SafeAreaView>
   );
 };
 
-export default HomeScreet;
+export default HomePage;
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#FFFFFF",
+    backgroundColor: Colors.white,
     paddingHorizontal: wp("4%"),
   },
 });
-function fetchUserProfile() {
-  throw new Error("Function not implemented.");
-}
 

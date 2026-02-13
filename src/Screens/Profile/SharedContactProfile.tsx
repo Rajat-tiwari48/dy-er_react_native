@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react"
-import { View, Text, Pressable, ActivityIndicator, TextInput, BackHandler, Alert, TouchableOpacity } from "react-native"
+import { View, Text, Pressable, ActivityIndicator, TextInput, BackHandler, Alert, TouchableOpacity, StatusBar } from "react-native"
 import mainStyle from "../../Theme/Styles"
 import { Button, CustomButton, CustomImage, InputField, PopupContainer, ProfileImage, ProfileTab, TabView, TimelineTab } from "../../Component"
 import { Icons, Images, colors, matrics, url } from "../../Theme"
@@ -13,32 +13,32 @@ import { addContactToDB, checkContactInLocalDB } from "../../LocalDB/ContactDB"
 import { EDIT_PROFILE_SUCCESS, GET_USER_DETAIL_SUCCESS, SET_CONTACTS } from "../../Redux/Constants"
 import ImageCropPicker from "react-native-image-crop-picker";
 
-const SharedContactProfile=(props: any)=>{
+const SharedContactProfile = (props: any) => {
 
   const { navigation } = props
-  const { data, comingFrom} = props.route.params
+  const { data, comingFrom } = props.route.params
   const dispatch = useDispatch()
-  const profileDetail = useSelector((state: any)=> state.user.profileDetail)
-  const contactData = useSelector((state: any)=> state.deviceData.contactData)
+  const profileDetail = useSelector((state: any) => state.user.profileDetail)
+  const contactData = useSelector((state: any) => state.deviceData.contactData)
   const [isEditable, setEditable] = useState(false)
   const [isSaved, setSaved] = useState(true)
-  const [username, setUsername] = useState(data?.firstName+" "+data?.lastName)
+  const [username, setUsername] = useState(data?.firstName + " " + data?.lastName)
   const [designation, setDesignation] = useState(data?.designation)
   const [company, setCompany] = useState(data?.company)
   const [isOpen, setOpen] = useState(false)
-  const [profile, setProfile] = useState(url.ImageURL+data?.profile)
+  const [profile, setProfile] = useState(url.ImageURL + data?.profile)
   // const [isFavourite, setFavourite] = useState(data.isFavourite)
 
   const usernameRef = useRef(null)
   // console.log("data===>", data)
-  useEffect(()=>{
+  useEffect(() => {
     // console.log("profileData", data)
     // dispatch({type: GET_USER_DETAIL_SUCCESS, data: data})
     setSaved(checkContactInLocalDB(data))
-    
-    return ()=>{
-    //   dispatch(clearProfileDetail())
-    //   dispatch(clearProfileTimeline())
+
+    return () => {
+      //   dispatch(clearProfileDetail())
+      //   dispatch(clearProfileTimeline())
     }
   }, [])
 
@@ -50,15 +50,15 @@ const SharedContactProfile=(props: any)=>{
   //   setCompany(profileDetail?.company)
   // }, [profileDetail])
 
-  useEffect(()=>{
-    if(isEditable) usernameRef.current.focus()
+  useEffect(() => {
+    if (isEditable) usernameRef.current.focus()
   }, [isEditable])
 
-  const onClickEdit=()=>{
-    setEditable(prevState=> !prevState)
+  const onClickEdit = () => {
+    setEditable(prevState => !prevState)
   }
 
-  const onSaveContact=()=>{
+  const onSaveContact = () => {
     dispatch(updateLoaderStatus(true))
     var newPerson = {
       phoneNumbers: [{
@@ -68,51 +68,51 @@ const SharedContactProfile=(props: any)=>{
       familyName: data?.lastName,
       givenName: data?.firstName,
     }
-    
-    Contacts.addContact(newPerson)
-    .then((contact)=>{
-      // console.log("contact", contact)
-      showMessage("Contact Saved.")
-      setSaved(true)
 
-      // deleteAllRecords()
-      let array = [{
-        "firstName": data?.firstName,
-        "lastName": data?.lastName,
-        "phoneNumber": data?.phoneNumber,
-        "alternateNumber" : data?.alternateNumber,
-        "userId": data?.userId,
-        "profile": "",
-        "userStatus": "",
-        "currentCity": "",
-        "isAlreadyRegistered": data?.userId ? true : false,
-        "homeCity": "",
-        "designation": "",
-        "company": "",
-        "emailId": "",
-        "upiId": "",
-        "bloodGroup": "",
-        "userQr": "",
-        "recordID": contact.recordID,
-        "isFavourite": false,
-        "isBuniness":false,
-        // "stories":[]
-      }]
-      
-      const obj = addContactToDB(array)
-      // console.log("objjj", obj)
-      const sortedArray = [...contactData, obj].sort((a,b)=>(a.firstName || "").localeCompare(b.firstName || ""))
-      
-      dispatch({type: SET_CONTACTS, data: sortedArray})
-      dispatch(updateLoaderStatus(false))
-    })
+    Contacts.addContact(newPerson)
+      .then((contact) => {
+        // console.log("contact", contact)
+        showMessage("Contact Saved.")
+        setSaved(true)
+
+        // deleteAllRecords()
+        let array = [{
+          "firstName": data?.firstName,
+          "lastName": data?.lastName,
+          "phoneNumber": data?.phoneNumber,
+          "alternateNumber": data?.alternateNumber,
+          "userId": data?.userId,
+          "profile": "",
+          "userStatus": "",
+          "currentCity": "",
+          "isAlreadyRegistered": data?.userId ? true : false,
+          "homeCity": "",
+          "designation": "",
+          "company": "",
+          "emailId": "",
+          "upiId": "",
+          "bloodGroup": "",
+          "userQr": "",
+          "recordID": contact.recordID,
+          "isFavourite": false,
+          "isBuniness": false,
+          // "stories":[]
+        }]
+
+        const obj = addContactToDB(array)
+        // console.log("objjj", obj)
+        const sortedArray = [...contactData, obj].sort((a, b) => (a.firstName || "").localeCompare(b.firstName || ""))
+
+        dispatch({ type: SET_CONTACTS, data: sortedArray })
+        dispatch(updateLoaderStatus(false))
+      })
 
 
   }
 
-  const openGallery=()=>{
+  const openGallery = () => {
     // Alert.alert("Working")
-    if(!isEditable) return
+    if (!isEditable) return
 
     ImageCropPicker.openPicker({
       mediaType: "photo",
@@ -121,13 +121,13 @@ const SharedContactProfile=(props: any)=>{
       // height: 500,
       // width: 500
     })
-    .then((image)=>{
-      // console.log("image", image)
-      setProfile(image.path)
-    })
+      .then((image) => {
+        // console.log("image", image)
+        setProfile(image.path)
+      })
   }
 
-  const onSaveChanges=(data: any)=>{
+  const onSaveChanges = (data: any) => {
 
     let formData = new FormData()
     const name = username.split(" ")
@@ -143,7 +143,7 @@ const SharedContactProfile=(props: any)=>{
     formData.append("upiId", data.upiId)
     formData.append("bloodGroup", data.bloodGroup)
 
-    if(profile !== url.ImageURL+profileDetail.profile){
+    if (profile !== url.ImageURL + profileDetail.profile) {
       let img = {
         name: "checkkkkk.jpg",
         type: "image/jpeg",
@@ -161,25 +161,30 @@ const SharedContactProfile=(props: any)=>{
     setEditable(false)
   }
 
-  const addToFavourite=()=>{
+  const addToFavourite = () => {
     dispatch(addFavourite(profileDetail))
   }
 
-  const shareContact=()=>{
-    navigation.navigate("SelectContact", {sharingData: data})
+  const shareContact = () => {
+    navigation.navigate("SelectContact", { sharingData: data })
   }
 
   return (
-    <SafeAreaView style={{flex: 1}}>
-      <View style={{flex: 1}}>
-        <View style={{backgroundColor: colors.color2}}>
+    <SafeAreaView style={{ flex: 1 }}>
+      <StatusBar
+        backgroundColor={colors.color2}
+        barStyle="dark-content"
+        translucent={false}
+      />
+      <View style={{ flex: 1 }}>
+        <View style={{ backgroundColor: colors.color2 }}>
           <View style={styles.contactCard}>
             <CustomButton onPress={openGallery}>
-              <ProfileImage source={profile ? {uri: profile} : Images.dummy1} />
+              <ProfileImage source={profile ? { uri: profile } : Images.dummy1} />
             </CustomButton>
             <Pressable
               style={styles.centerView}
-              // onPress={() => navigation.navigate('ShortProfile')}
+            // onPress={() => navigation.navigate('ShortProfile')}
             >
               <TextInput
                 ref={usernameRef}
@@ -235,7 +240,7 @@ const SharedContactProfile=(props: any)=>{
             onSave={onSaveChanges}
             comingFrom={comingFrom}
           />
-          <TimelineTab 
+          <TimelineTab
             localData={data}
             comingFrom="SharedContactProfile"
           />
@@ -243,7 +248,7 @@ const SharedContactProfile=(props: any)=>{
       </View>
 
       <PopupContainer isOpen={isOpen} onClosed={() => setOpen(false)}>
-        <View style={{flex: 1, justifyContent: 'center', alignItems: 'center'}}>
+        <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
           <Text style={styles.updateDetail}>Update Details</Text>
           <InputField
             // ref={desRef}
@@ -251,8 +256,8 @@ const SharedContactProfile=(props: any)=>{
             placeholder="e.g. Teacher"
             onChangeText={(text: any) => setDesignation(text)}
             value={designation}
-            // onSubmitEditing={()=>companyRef.current.focus()}
-            // returnKeyType="next"
+          // onSubmitEditing={()=>companyRef.current.focus()}
+          // returnKeyType="next"
           />
           <InputField
             // ref={companyRef}

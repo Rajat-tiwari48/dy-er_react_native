@@ -1,5 +1,6 @@
 import { Platform, StyleSheet } from "react-native";
 import { colors, fontSize, fontType, matrics } from "../../Theme";
+import Colors from "../../Theme/Colors";
 
 
 const styles = StyleSheet.create({
@@ -125,11 +126,11 @@ const styles = StyleSheet.create({
     textAlign:'center'
   },
   savedText:{
-    color: "#9a9898",
+    color: Colors.hex_9a9898,
     fontSize: fontSize.font11,
     fontFamily: fontType.NunitoRegular,
-    borderColor:"#9a9898",
-    backgroundColor:"#403f3f",
+    borderColor:Colors.hex_9a9898,
+    backgroundColor:Colors.hex_403f3f,
     paddingTop:'1%',
     paddingBottom:'1%',
     borderRadius:20,
@@ -313,7 +314,7 @@ const styles = StyleSheet.create({
     marginHorizontal:'5%'
   },
   reply_text: {
-    color: "#a6a6a6",
+    color: Colors.hex_a6a6a6,
     fontSize: fontSize.font12,
     fontFamily: fontType.NunitoBold,
     
@@ -340,7 +341,7 @@ const styles = StyleSheet.create({
   },
   reminderText2: {
     fontSize: fontSize.font12,
-    color: '#a0a0a0', 
+    color: Colors.hex_a0a0a0, 
     fontFamily: fontType.NunitoRegular,
   },
   dateText: {

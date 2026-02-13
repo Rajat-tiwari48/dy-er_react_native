@@ -1,5 +1,7 @@
 import React from 'react';
 import {View, Text, StyleSheet} from 'react-native';
+import Colors from "../../../../Theme/Colors";
+import { fontSize } from "../../../../Theme/Fonts";
 
 interface Stat {
   icon: React.ReactNode;
@@ -35,16 +37,16 @@ export default ThisWeekStats;
 
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: '#ffffff',
+    backgroundColor: Colors.white,
     borderRadius: 12,
     padding: 5,
     marginBottom: 12,
   },
   title: {
     fontWeight: '500',
-    color: '#7A7A7A',
+    color: Colors.hex_7A7A7A,
     marginBottom: 12,
-    fontSize: 16,
+    fontSize: fontSize.font16,
   },
   grid: {
     flexDirection: 'row',
@@ -53,7 +55,7 @@ const styles = StyleSheet.create({
   },
   card: {
     width: '48%',
-    backgroundColor: '#f5f5f5',
+    backgroundColor: Colors.f5,
     borderRadius: 14,
     paddingVertical: 18,
     paddingHorizontal: 14,
@@ -68,15 +70,15 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   label: {
-    fontSize: 14,
-    color: '#3D3D3D',
+    fontSize: fontSize.font14,
+    color: Colors.hex_3D3D3D,
     fontWeight: '600',
     marginTop: 6,
   },
   value: {
-    fontSize: 20,
+    fontSize: fontSize.font20,
     fontWeight: '600',
-    color: '#3D3D3D',
+    color: Colors.hex_3D3D3D,
   },
   iconContainer: {
     marginBottom: 4,

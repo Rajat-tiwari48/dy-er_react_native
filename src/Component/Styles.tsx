@@ -1,5 +1,6 @@
 import {Platform, StyleSheet} from 'react-native';
 import {colors, fontSize, fontType, matrics} from '../Theme';
+import Colors from "../Theme/Colors";
 
 const styles = StyleSheet.create({
   //ProfileImage
@@ -18,12 +19,12 @@ const styles = StyleSheet.create({
   profileImage: {
     height: (matrics.screenWidth * 12) / 100,
     width: (matrics.screenWidth * 12) / 100,
-    borderRadius: (matrics.screenWidth * 15) / 100,
+    borderRadius: 16,
   },
   profileImageWithStatus: {
     height: (matrics.screenWidth * 10) / 100,
     width: (matrics.screenWidth * 10) / 100,
-    borderRadius: (matrics.screenWidth * 6) / 100,
+    borderRadius: 16,
   },
   timeBox: {
     color: colors.lightBlack,
@@ -445,7 +446,7 @@ const styles = StyleSheet.create({
 
   //SearchResultList
   resultCard: {
-    backgroundColor: '#F5F7F6',
+    backgroundColor: Colors.hex_F5F7F6,
     flexDirection: 'row',
     alignItems: 'center',
     marginHorizontal: (matrics.screenAverage * 2) / 100,
@@ -634,7 +635,7 @@ const styles = StyleSheet.create({
   datePicker: {
     height: (matrics.screenAverage * 20) / 100, // Adjust the height as needed
     width: (matrics.screenAverage * 27) / 100, // Adjust the width as needed
-    fontSize: 14,
+    fontSize: fontSize.font14,
   },
 
   androidDatePicker: {
@@ -665,7 +666,7 @@ const styles = StyleSheet.create({
     marginBottom: '3%',
   },
   rating: {
-    backgroundColor: '#000',
+    backgroundColor: Colors.hex_000,
     color: 'white',
     fontSize: fontSize.font10,
     paddingVertical: 2,
@@ -676,7 +677,7 @@ const styles = StyleSheet.create({
   },
   reviews: {
     fontSize: fontSize.font12,
-    color: '#6C757D',
+    color: Colors.hex_6C757D,
     marginLeft: 5,
   },
 });

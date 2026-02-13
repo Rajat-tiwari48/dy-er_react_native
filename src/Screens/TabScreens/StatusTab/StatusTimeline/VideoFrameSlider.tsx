@@ -1,5 +1,6 @@
 import React, { useRef, useEffect } from 'react';
 import { View, Animated, PanResponder, StyleSheet, Dimensions, ScrollView, Image, Text } from 'react-native';
+import { fontSize } from "../../../../Theme/Fonts";
 
 const VideoFrameSlider = ({
     onValueChange,
@@ -125,12 +126,12 @@ const styles = StyleSheet.create({
     },
     rightDot: {
         color: "white",
-        fontSize: 12,
+        fontSize: fontSize.font12,
         marginRight: -7
     },
     leftDot: {
         color: "white",
-        fontSize: 12,
+        fontSize: fontSize.font12,
         marginLeft: -7
     }
 });

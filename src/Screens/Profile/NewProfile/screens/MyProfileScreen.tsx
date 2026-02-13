@@ -17,6 +17,7 @@ import LivesIcon from '../../../../Assets/icn/LivesIcon.svg'
 import UPIcon from '../../../../Assets/icn/UpiIcon.svg'
 import BusinessIcon from '../../../../Assets/icn/BusinessToProflieIcon.svg'
 import BusinessBagIcon from '../../../../Assets/icn/BusinessbagIcon.svg';
+import Colors from "../../../../Theme/Colors";
 
 
 
@@ -149,7 +150,7 @@ const MyProfileScreen: React.FC = () => {
 
   return (
     <View style={styles.container}>
-      <HeaderBack title="My Profile" backgroundColor='#f5f5f5' />
+      <HeaderBack title="My Profile" backgroundColor={Colors.f5} />
 
       <ScrollView
         showsVerticalScrollIndicator={false}
@@ -211,7 +212,7 @@ const MyProfileScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#fff',
+    backgroundColor: Colors.hex_fff,
   },
   scrollContent: {
     paddingBottom: 40,

@@ -59,7 +59,7 @@
 
 // const styles = StyleSheet.create({
 //   container: {
-//     backgroundColor: "#fff",
+//     backgroundColor: Colors.hex_fff,
 //     paddingHorizontal: 6,
 //     paddingBottom: 10,
 //     borderRadius: 14,
@@ -69,15 +69,15 @@
 //   number: {
 //     fontSize: wp("4%"),
 //     fontWeight: "600",
-//     color: "#292929",
+//     color: Colors.hex_292929,
 //     marginBottom: 6,
 //   },
 
 //   /* ---------------- USER CASE (NO BOX) ---------------- */
 //   statusUser: {
 //     fontSize: wp("3.2%"),
-//     color: "#616161",
-//     fontFamily: "Manrope",
+//     color: Colors.hex_616161,
+//     fontFamily: fontType.Manrope,
 //     marginBottom: 6,
 //     marginTop: -2,
 //   },
@@ -87,19 +87,19 @@
 //     flexDirection: "row",
 //     alignItems: "center",
 //     justifyContent: "space-between",
-//     backgroundColor: "#fff",
+//     backgroundColor: Colors.hex_fff,
 //     borderRadius: 14,
 //     paddingHorizontal: 12,
 //     paddingVertical: 10,
 //     borderWidth: 1,
-//     borderColor: "#E6E6E6",
+//     borderColor: Colors.hex_E6E6E6,
 //     marginBottom: 8,
 //   },
 
 //   statusText: {
 //     fontSize: wp("3.2%"),
-//     color: "#616161",
-//     fontFamily: "Manrope",
+//     color: Colors.hex_616161,
+//     fontFamily: fontType.Manrope,
 //     flex: 1,
 //   },
 
@@ -107,7 +107,7 @@
 //     flexDirection: "row",
 //     alignItems: "center",
 //     gap: 6,
-//     backgroundColor: "#fff",
+//     backgroundColor: Colors.hex_fff,
 //     paddingVertical: 6,
 //     paddingHorizontal: 14,
 //   },
@@ -115,8 +115,8 @@
 //   inviteText: {
 //     fontSize: wp("3.1%"),
 //     fontWeight: "600",
-//     color: "#3D3D3D",
-//     fontFamily: "Manrope",
+//     color: Colors.hex_3D3D3D,
+//     fontFamily: fontType.Manrope,
 //   },
 
 //   /* ---------------- ACTION BUTTONS ---------------- */
@@ -130,13 +130,13 @@
 //     width: wp("20%"),
 //     height: wp("13%"),
 //     borderRadius: wp("4%"),
-//     backgroundColor: "#F5F5F5",
+//     backgroundColor: Colors.f5,
 //     justifyContent: "center",
 //     alignItems: "center",
 //   },
 
 //   actionHighlight: {
-//     backgroundColor: "#C4F933",
+//     backgroundColor: Colors.hex_C4F933,
 //   },
 // });
 
@@ -171,6 +171,8 @@ import GalleryIcon from '../../../../Assets/icn/contact_recent.svg';
 import AddUserIcon from '../../../../Assets/icn/addContact.svg';
 import ContactCardIcon from '../../../../Assets/icn/addContact.svg';
 import PlusIcon from '../../../../Assets/icn/add.svg';
+import Colors from "../../../../Theme/Colors";
+import { fontType } from "../../../../Theme/Fonts";
 
 interface Props {
   item: {
@@ -367,7 +369,7 @@ const Action = ({icon, highlight, onPress}: any) => (
 
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: '#fff',
+    backgroundColor: Colors.hex_fff,
     paddingHorizontal: 6,
     paddingBottom: 10,
     borderRadius: 14,
@@ -377,15 +379,15 @@ const styles = StyleSheet.create({
   number: {
     fontSize: wp('4%'),
     fontWeight: '600',
-    color: '#292929',
+    color: Colors.hex_292929,
     marginBottom: 6,
   },
 
   /* ---------------- USER CASE (NO BOX) ---------------- */
   statusUser: {
     fontSize: wp('3.2%'),
-    color: '#616161',
-    fontFamily: 'Manrope',
+    color: Colors.hex_616161,
+    fontFamily: fontType.Manrope,
     marginBottom: 6,
     marginTop: -2,
   },
@@ -395,19 +397,19 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    backgroundColor: '#fff',
+    backgroundColor: Colors.hex_fff,
     borderRadius: 14,
     paddingHorizontal: 12,
     paddingVertical: 10,
     borderWidth: 1,
-    borderColor: '#E6E6E6',
+    borderColor: Colors.hex_E6E6E6,
     marginBottom: 8,
   },
 
   statusText: {
     fontSize: wp('3.2%'),
-    color: '#616161',
-    fontFamily: 'Manrope',
+    color: Colors.hex_616161,
+    fontFamily: fontType.Manrope,
     flex: 1,
   },
 
@@ -415,7 +417,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,
-    backgroundColor: '#fff',
+    backgroundColor: Colors.hex_fff,
     paddingVertical: 6,
     paddingHorizontal: 14,
   },
@@ -423,8 +425,8 @@ const styles = StyleSheet.create({
   inviteText: {
     fontSize: wp('3.1%'),
     fontWeight: '600',
-    color: '#3D3D3D',
-    fontFamily: 'Manrope',
+    color: Colors.hex_3D3D3D,
+    fontFamily: fontType.Manrope,
   },
 
   /* ---------------- ACTION BUTTONS ---------------- */
@@ -438,12 +440,12 @@ const styles = StyleSheet.create({
     width: wp('20%'),
     height: wp('13%'),
     borderRadius: wp('4%'),
-    backgroundColor: '#F5F5F5',
+    backgroundColor: Colors.f5,
     justifyContent: 'center',
     alignItems: 'center',
   },
 
   actionHighlight: {
-    backgroundColor: '#C4F933',
+    backgroundColor: Colors.hex_C4F933,
   },
 });

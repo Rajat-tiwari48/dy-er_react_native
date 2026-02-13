@@ -31,6 +31,7 @@ import FriendRequest from './FriendRequest';
 import LocationNotification from './LocationNotification';
 import {useFocusEffect, useNavigation} from '@react-navigation/native';
 import ReminderComponent from '../../../Component/TimelineViews/ReminderComponent';
+import Colors from "../../../Theme/Colors";
 
 const briefs = [
   {
@@ -85,12 +86,11 @@ const BriefsScreen = ({isfollow}: any) => {
   useFocusEffect(
     useCallback(() => {
       console.log("kdkdkdkdkdkdkdkdkdkdkdkdkkddkdkdkdkdk",global.isfollow);
-     
+
       setSearchText('')
-     
+
     }, []),
   );
-
 
     const onChangeText = (text: any) => {
       setSearchText(text);
@@ -99,7 +99,7 @@ const BriefsScreen = ({isfollow}: any) => {
     };
 
     const handleSearchPress = () => {
-     
+
       if (textInputRef.current) {
         textInputRef.current.focus(); // Focus the TextInput to open the keyboard
       }
@@ -116,9 +116,9 @@ const BriefsScreen = ({isfollow}: any) => {
             style={styles.searchInput}
             value={searchText}
             onChangeText={onChangeText}
-           
+
           />
-           
+
          {searchText.length > 0 ? (
             <Pressable   onPress={() => { Keyboard.dismiss(),setSearchText('')}}>
               <CustomImage
@@ -138,7 +138,7 @@ const BriefsScreen = ({isfollow}: any) => {
             />
             </Pressable>
           )}
-        
+
         </View>
         <TouchableOpacity
           style={{marginHorizontal: '6%'}}
@@ -186,7 +186,7 @@ const BriefsScreen = ({isfollow}: any) => {
             Briefs
           </Text>
         </Pressable>
-       
+
       </View>
 
       <View style={{paddingHorizontal: 10}}>
@@ -252,7 +252,7 @@ const styles = StyleSheet.create({
   searchIcon: {
     width: 20,
     height: 20,
-    tintColor: '#a0a0a0',
+    tintColor: Colors.hex_a0a0a0,
   },
   countView: {
     position: 'absolute',

@@ -25,6 +25,8 @@ import Modules from '../../Modules/index';
 import { connect } from 'react-redux';
 import { onSelectMedia } from '../../../StatusRedux/StatusActions';
 import { StatusBar } from 'react-native';
+import Colors from "../../../../../../Theme/Colors";
+import { fontSize } from "../../../../../../Theme/Fonts";
 // import { Camera } from 'react-native-camera-kit';
 // https://github.com/teslamotors/react-native-camera-kit/issues/535
 const windowHeight = Dimensions.get('window').height;
@@ -576,7 +578,7 @@ function calcDistance(x1, y1, x2, y2) {
               zoomMode="on"
               torchMode={this.state.flash == "torch" ? "on" : "off"}
               ratioOverlay="1:1"
-              ratioOverlayColor="#00000077"
+              ratioOverlayColor={Colors.hex_00000077}
               resetFocusTimeout={0}
               resetFocusWhenMotionDetected={false}
               saveToCameraRoll={false}
@@ -762,7 +764,7 @@ export default connect(mapStateToProps, mapDispatchToProps, null, { forwardRef: 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#000',
+    backgroundColor: Colors.hex_000,
     paddingBottom:"15%",
     paddingTop:"10%"
   },
@@ -790,7 +792,7 @@ const styles = StyleSheet.create({
   },
   flipText: {
     color: 'white',
-    fontSize: 15,
+    fontSize: fontSize.font15,
   },
   zoomText: {
     position: 'absolute',
@@ -813,9 +815,9 @@ const styles = StyleSheet.create({
     borderWidth: 2,
     borderRadius: 2,
     position: 'absolute',
-    borderColor: '#FFD700',
+    borderColor: Colors.hex_FFD700,
     justifyContent: 'center',
-    backgroundColor: 'rgba(0, 0, 0, 0.5)',
+    backgroundColor: Colors.rgba_0_0_0_05,
   },
   landmark: {
     width: landmarkSize,
@@ -824,7 +826,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'red',
   },
   faceText: {
-    color: '#FFD700',
+    color: Colors.hex_FFD700,
     fontWeight: 'bold',
     textAlign: 'center',
     margin: 10,
@@ -835,11 +837,11 @@ const styles = StyleSheet.create({
     borderWidth: 2,
     borderRadius: 2,
     position: 'absolute',
-    borderColor: '#F00',
+    borderColor: Colors.hex_F00,
     justifyContent: 'center',
   },
   textBlock: {
-    color: '#F00',
+    color: Colors.hex_F00,
     position: 'absolute',
     textAlign: 'center',
     backgroundColor: 'transparent',

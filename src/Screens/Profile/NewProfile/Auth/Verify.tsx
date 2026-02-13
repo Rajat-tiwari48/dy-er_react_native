@@ -22,6 +22,9 @@ import { CommonActions } from "@react-navigation/native";
 import Timer from "../../../../Component/Timer";
 import { Icons } from "../../../../Theme";
 import Image from "../../../../Component/Image";
+import FocusAwareStatusBar from "../../../../Component/FocusAwareStatusBar";
+import Colors from "../../../../Theme/Colors";
+import { fontSize, fontType } from "../../../../Theme/Fonts";
 
 const Verify = ({ navigation }: any) => {
 
@@ -61,6 +64,7 @@ const Verify = ({ navigation }: any) => {
 
     callApi("verifyUser", "POST", body)
       .then((res: any) => {
+        console.log("verifyUser response", res);
         dispatch(updateLoaderStatus(false));
 
         if (res.status === "success") {
@@ -114,6 +118,7 @@ const Verify = ({ navigation }: any) => {
       .catch((err) => {
         dispatch(updateLoaderStatus(false));
         showMessage("Oops " + err);
+        console.log("error", err);
       });
   };
 
@@ -125,6 +130,7 @@ const Verify = ({ navigation }: any) => {
 
     callApi("resendOtp", "POST", body)
       .then((res) => {
+        console.log("resendOtp response", res);
         if (res.status === "success") {
           dispatch(updateOtpValue({ value: "", index: 4 }));
           setTimerRunning(true);
@@ -136,6 +142,7 @@ const Verify = ({ navigation }: any) => {
 
   return (
     <SafeAreaView style={styles.container}>
+      <FocusAwareStatusBar backgroundColor={Colors.f5} barStyle="dark-content" />
       <View style={styles.box}>
 
         <Text style={styles.welcome}>Welcome!</Text>
@@ -200,7 +207,7 @@ export default Verify;
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#F5F5F5",
+    backgroundColor: Colors.f5,
   },
 
   box: {
@@ -210,25 +217,25 @@ const styles = StyleSheet.create({
   },
 
   welcome: {
-    fontSize: 16,
-    fontFamily: "Manrope-Regular",
-    color: "#3D3D3D",
+    fontSize: fontSize.font16,
+    fontFamily: fontType.manrope_regular,
+    color: Colors.hex_3D3D3D,
     marginBottom: 3,
     fontWeight: "500",
   },
 
   name: {
-    fontSize: 20,
-    fontFamily: "Manrope-Bold",
-    color: "#3D3D3D",
+    fontSize: fontSize.font20,
+    fontFamily: fontType.manrope_bold,
+    color: Colors.hex_3D3D3D,
     marginBottom: 28,
     fontWeight: "700",
   },
 
   label: {
-    fontSize: 16,
-    fontFamily: "Manrope-SemiBold",
-    color: "#3D3D3D",
+    fontSize: fontSize.font16,
+    fontFamily: fontType.manrope_semibold,
+    color: Colors.hex_3D3D3D,
   },
 
   row: {
@@ -239,9 +246,9 @@ const styles = StyleSheet.create({
   },
 
   info: {
-    fontSize: 12,
-    fontFamily: "Manrope-Regular",
-    color: "#727272",
+    fontSize: fontSize.font12,
+    fontFamily: fontType.manrope_regular,
+    color: Colors.hex_727272,
     marginLeft: 6,
   },
 
@@ -255,34 +262,34 @@ const styles = StyleSheet.create({
   otpBox: {
     width: 78.5,
     height: 44,
-    backgroundColor: "#FFFFFF",
+    backgroundColor: Colors.white,
     textAlign: "center",
-    fontSize: 22,
+    fontSize: fontSize.font22,
     borderRadius: 14,
-    fontFamily: "Manrope-Bold",
-    color: "#3D3D3D",
-    borderColor: "#E0E0E0",
+    fontFamily: fontType.manrope_bold,
+    color: Colors.hex_3D3D3D,
+    borderColor: Colors.hex_e0e0e0,
     borderWidth: 1,
   },
 
   sms: {
     textAlign: "right",
-    fontSize: 12,
-    color: "#727272",
+    fontSize: fontSize.font12,
+    color: Colors.hex_727272,
     marginBottom: 15,
-    fontFamily: "Manrope-Regular",
+    fontFamily: fontType.manrope_regular,
   },
 
   resend: {
-    fontSize: 14,
-    fontFamily: "Manrope-SemiBold",
-    color: "#000",
+    fontSize: fontSize.font14,
+    fontFamily: fontType.manrope_semibold,
+    color: Colors.hex_000,
     textAlign: "center",
     marginBottom: 20,
   },
 
   btn: {
-    backgroundColor: "#2E2D2B",
+    backgroundColor: Colors.hex_2E2D2B,
     paddingVertical: 16,
     borderRadius: 28,
     alignItems: "center",
@@ -290,24 +297,24 @@ const styles = StyleSheet.create({
   },
 
   btnText: {
-    color: "#fff",
-    fontSize: 16,
-    fontFamily: "Manrope-SemiBold",
+    color: Colors.hex_fff,
+    fontSize: fontSize.font16,
+    fontFamily: fontType.manrope_semibold,
   },
 
   footer: {
     textAlign: "center",
-    fontSize: 12,
-    color: "#727272",
+    fontSize: fontSize.font12,
+    color: Colors.hex_727272,
     lineHeight: 18,
-    fontFamily: "Manrope-Regular",
+    fontFamily: fontType.manrope_regular,
     width: "95%",
     alignSelf: "center",
   },
 
   link: {
-    color: "#666666",
-    fontFamily: "Manrope-SemiBold",
+    color: Colors.hex_666666,
+    fontFamily: fontType.manrope_semibold,
     textDecorationLine: "underline",
     fontWeight: "600",
   },

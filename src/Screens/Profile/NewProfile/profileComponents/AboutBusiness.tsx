@@ -8,6 +8,8 @@ import {
   KeyboardAvoidingView,
   Platform,
 } from 'react-native';
+import { fontSize } from "../../../../Theme/Fonts";
+import Colors from "../../../../Theme/Colors";
 
 interface AboutBusinessProps {
   initialValue?: string;
@@ -44,7 +46,7 @@ const AboutBusiness: React.FC<AboutBusinessProps> = ({
           value={business}
           onChangeText={setBusiness}
           placeholder="Art & Entertainment Studio"
-          placeholderTextColor="#888"
+          placeholderTextColor={Colors.hex_888}
           style={styles.input}
           multiline
         />
@@ -71,28 +73,28 @@ const styles = StyleSheet.create({
     marginTop: 10,
   },
   title: {
-    fontSize: 15,
+    fontSize: fontSize.font15,
     fontWeight: '600',
-    color: '#000',
+    color: Colors.hex_000,
     marginBottom: 6,
   },
   card: {
-    backgroundColor: '#f8f8f8',
+    backgroundColor: Colors.hex_f8f8f8,
     borderRadius: 16,
     padding: 12,
-    shadowColor: '#000',
+    shadowColor: Colors.hex_000,
     shadowOpacity: 0.05,
     shadowRadius: 4,
     elevation: 1,
   },
   input: {
-    backgroundColor: '#fff',
+    backgroundColor: Colors.hex_fff,
     borderRadius: 10,
     borderWidth: 1,
-    borderColor: '#ccc',
+    borderColor: Colors.hex_ccc,
     padding: 10,
-    fontSize: 14,
-    color: '#000',
+    fontSize: fontSize.font14,
+    color: Colors.hex_000,
     textAlignVertical: 'top',
     minHeight: 60,
   },
@@ -104,27 +106,27 @@ const styles = StyleSheet.create({
   resetButton: {
     flex: 1,
     borderWidth: 1,
-    borderColor: '#000',
+    borderColor: Colors.hex_000,
     borderRadius: 10,
     paddingVertical: 10,
     alignItems: 'center',
     marginRight: 6,
-    backgroundColor: '#fff',
+    backgroundColor: Colors.hex_fff,
   },
   resetText: {
-    color: '#000',
+    color: Colors.hex_000,
     fontWeight: '600',
   },
   submitButton: {
     flex: 1,
     borderRadius: 10,
-    backgroundColor: '#000',
+    backgroundColor: Colors.hex_000,
     paddingVertical: 10,
     alignItems: 'center',
     marginLeft: 6,
   },
   submitText: {
-    color: '#fff',
+    color: Colors.hex_fff,
     fontWeight: '600',
   },
 });

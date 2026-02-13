@@ -12,6 +12,7 @@ import Image from './Image';
 import {Icons, colors, fontSize, fontType, matrics} from '../Theme';
 
 import DownIcon from '../Assets/icn/DownIcon.svg';
+import Colors from "../Theme/Colors";
 
 const InputField = React.forwardRef((props: any, ref) => {
   const {
@@ -93,25 +94,25 @@ const styles = StyleSheet.create({
   inputContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: "#ffffff",
+    backgroundColor: Colors.white,
     borderRadius: 16,
     paddingHorizontal: 10,
     marginVertical: (matrics.screenWidth * 2) / 100,
     borderWidth: 1,
-    borderColor: "#E0E0E0",
+    borderColor: Colors.hex_e0e0e0,
   },
   textInputCenter: {
     flex: 1,
     fontSize: fontSize.font14,
-    color: "#ffffff",
-    fontFamily: "manrope",
+    color: Colors.white,
+    fontFamily: fontType.manrope,
     // textAlign: 'center',
   },
   locationPicker: {
     flex: 1,
     fontSize: fontSize.font14,
-    color: "#666666",
-    fontFamily: "manrope",
+    color: Colors.hex_666666,
+    fontFamily: fontType.manrope,
     fontWeight: '400',
     paddingVertical: matrics.screenAverage*1.8/100
     // textAlign: 'center',
@@ -119,23 +120,23 @@ const styles = StyleSheet.create({
   textInputLeft: {
     flex: 1,
     fontSize: fontSize.font16,
-    color: "#666666",
-    fontFamily: "manrope",
+    color: Colors.hex_666666,
+    fontFamily: fontType.manrope,
     fontWeight: '400',
     textAlign: 'left',
     height: matrics.screenWidth*11/100
   },
   prefix: {
-    fontSize: 14,
-    color: "#F5F5F5",
-    fontFamily: "manrope",
+    fontSize: fontSize.font14,
+    color: Colors.f5,
+    fontFamily: fontType.manrope,
     marginRight: 5
     
   },
   label: {
-    color: "#666666",
-    fontSize: 14,
-    fontFamily: "manrope",
+    color: Colors.hex_666666,
+    fontSize: fontSize.font14,
+    fontFamily: fontType.manrope,
     fontWeight: '400',
     marginTop: (matrics.screenWidth * 2) / 100,
     marginBottom: -(matrics.screenWidth * 0.5) / 100,
@@ -144,7 +145,7 @@ const styles = StyleSheet.create({
   pickerText: {
     flex: 1,
     fontSize: fontSize.font14,
-    fontFamily: "manrope",
+    fontFamily: fontType.manrope,
     color: colors.gray,
     paddingTop:Platform.OS==="ios"?'5%':0,
     // textAlignVertical:'center',   
@@ -155,7 +156,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    backgroundColor: '#ffffff'
+    backgroundColor: Colors.white
   },
   dropDownIcon: {
     width: (matrics.screenWidth * 5) / 100,

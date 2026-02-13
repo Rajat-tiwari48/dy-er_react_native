@@ -45,101 +45,101 @@ const Verify=(props: any)=>{
   };
 
   const onNext=()=>{
-    // navigation.navigate("SignupPart1")
-    if(validateUserInput()){
-      dispatch(updateLoaderStatus(true))
-      let finalOtp = otpValue[0] + otpValue[1] + otpValue[2] + otpValue[3];
-      let body = {
-        "phoneNumber": userData.phoneNumber,
-        "otp": finalOtp
-      }
-      callApi("verifyUser", 'POST', body)
-      .then((response: any) => {
-          console.log("ressssssss",JSON.stringify(response));
+    navigation.navigate("Welcome")
+    // if(validateUserInput()){
+    //   dispatch(updateLoaderStatus(true))
+    //   let finalOtp = otpValue[0] + otpValue[1] + otpValue[2] + otpValue[3];
+    //   let body = {
+    //     "phoneNumber": userData.phoneNumber,
+    //     "otp": finalOtp
+    //   }
+    //   callApi("verifyUser", 'POST', body)
+    //   .then((response: any) => {
+    //       console.log("ressssssss",JSON.stringify(response));
           
         
-        dispatch(updateLoaderStatus(false))
-        if (response.status === 'success') {
-          // 
+    //     dispatch(updateLoaderStatus(false))
+    //     if (response.status === 'success') {
+    //       // 
           
-          if(response.isUserExist)
-          {
-            console.log("response login",JSON.stringify(response));
+    //       if(response.isUserExist)
+    //       {
+    //         console.log("response login",JSON.stringify(response));
           
-            AsyncStorage.setItem("profile","user")
-            AsyncStorage.setItem("userData", JSON.stringify(response.userData))
-            dispatch(updateSwitchProfile("user"))
-            dispatch(updateUserData(response.userData))
+    //         AsyncStorage.setItem("profile","user")
+    //         AsyncStorage.setItem("userData", JSON.stringify(response.userData))
+    //         dispatch(updateSwitchProfile("user"))
+    //         dispatch(updateUserData(response.userData))
 
-            if(linkData!==null && response.userData?.id!==linkData.metaData?.id)
-            {
-              console.log("==========in verify existing user ========");
+    //         if(linkData!==null && response.userData?.id!==linkData.metaData?.id)
+    //         {
+    //           console.log("==========in verify existing user ========");
 
 
-              if(linkData.isShowBussiness==="true")
-              {
-                navigation.dispatch(
-                  CommonActions.reset({
-                    index: 0,
-                    routes: [
-                      { name: "BottomTabNavigator", params: { isLoggedIn: true } },  // Passing isLoggedIn here
-                      { name: "BusinessProfile", params: {
-                        data: { ...linkData.metaData.businessUser },
-                        comingFrom: 'scanner',
-                        isLoggedIn: true // Flag indicating user came from login
-                      }},
-                    ],
-                  })
-                );
-              }
-              else
-              {
-                navigation.dispatch(
-                  CommonActions.reset({
-                    index: 0,
-                    routes: [
-                      { name: "BottomTabNavigator", params: { isLoggedIn: true } },  // Passing isLoggedIn here
-                      { name: "CompleteProfile", params: {
-                        data: { ...linkData.metaData, userId: linkData.metaData.id },
-                        comingFrom: 'scanner',
-                        isLoggedIn: true // Flag indicating user came from login
-                      }},
-                    ],
-                  })
-                );
-              }
-            }
-            else
-            {
-              console.log("========same user in verify ========= "); 
-              navigation.dispatch(
-                CommonActions.reset({
-                  index: 0,
-                  routes: [
-                    { name: "BottomTabNavigator", params: { isLoggedIn: true } } // Pass the flag here too
-                  ]
-                })
-              )
-            }
-          }
-          else
-          {
-            navigation.navigate('SignupPart1');
-          }
-          dispatch(updateOtpValue({"value": "", "index": 4}))
-        } else {
-          // setisLoading(false);
-          showMessage(response.message, false);
-        }
+    //           if(linkData.isShowBussiness==="true")
+    //           {
+    //             navigation.dispatch(
+    //               CommonActions.reset({
+    //                 index: 0,
+    //                 routes: [
+    //                   { name: "BottomTabNavigator", params: { isLoggedIn: true } },  // Passing isLoggedIn here
+    //                   { name: "BusinessProfile", params: {
+    //                     data: { ...linkData.metaData.businessUser },
+    //                     comingFrom: 'scanner',
+    //                     isLoggedIn: true // Flag indicating user came from login
+    //                   }},
+    //                 ],
+    //               })
+    //             );
+    //           }
+    //           else
+    //           {
+    //             navigation.dispatch(
+    //               CommonActions.reset({
+    //                 index: 0,
+    //                 routes: [
+    //                   { name: "BottomTabNavigator", params: { isLoggedIn: true } },  // Passing isLoggedIn here
+    //                   { name: "CompleteProfile", params: {
+    //                     data: { ...linkData.metaData, userId: linkData.metaData.id },
+    //                     comingFrom: 'scanner',
+    //                     isLoggedIn: true // Flag indicating user came from login
+    //                   }},
+    //                 ],
+    //               })
+    //             );
+    //           }
+    //         }
+    //         else
+    //         {
+    //           console.log("========same user in verify ========= "); 
+    //           navigation.dispatch(
+    //             CommonActions.reset({
+    //               index: 0,
+    //               routes: [
+    //                 { name: "BottomTabNavigator", params: { isLoggedIn: true } } // Pass the flag here too
+    //               ]
+    //             })
+    //           )
+    //         }
+    //       }
+    //       else
+    //       {
+    //         navigation.navigate('SignupPart1');
+    //       }
+    //       dispatch(updateOtpValue({"value": "", "index": 4}))
+    //     } else {
+    //       // setisLoading(false);
+    //       showMessage(response.message, false);
+    //     }
         
-      })
-      .catch((error)=>{
-        // console.log("error",error);
+    //   })
+    //   .catch((error)=>{
+    //     // console.log("error",error);
         
-        dispatch(updateLoaderStatus(false))
-        showMessage("Oops "+error)
-      })
-    }
+    //     dispatch(updateLoaderStatus(false))
+    //     showMessage("Oops "+error)
+    //   })
+    // }
   }
 
   const resendOtp=()=>{

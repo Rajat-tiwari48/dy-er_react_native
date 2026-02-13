@@ -29,6 +29,8 @@ import FeedbackIcon from "../../../Assets/icn/FeedbackIcon.svg";
 import TermsIcon from "../../../Assets/icn/Terms&CondIcon.svg";
 import PrivacyIcon from "../../../Assets/icn/PrivacyIcon.svg";
 import LogoutIcon from "../../../Assets/icn/LogOutIcon.svg";
+import Colors from "../../../Theme/Colors";
+import { fontSize } from "../../../Theme/Fonts";
 
 const BusinessProfile = (props: any) => {
   
@@ -409,10 +411,10 @@ const BusinessProfile = (props: any) => {
 
 
 return(
-    <SafeAreaView style={{ flex: 1, backgroundColor: '#FFF' }}>
+    <SafeAreaView style={{ flex: 1, backgroundColor: Colors.hex_fff }}>
         <View style={{  flex: 1}}>
           <View >
-             <HeaderBack title="Business Profile" backgroundColor="#F5F5F5" />
+             <HeaderBack title="Business Profile" backgroundColor={Colors.f5} />
                            {/* {comingFrom === "myContact" ?
               <View style={styles.editOptionView}>
               {!isEditable && (
@@ -551,7 +553,7 @@ const styles = StyleSheet.create({
     marginTop: -8,
     marginHorizontal: 16,
 
-    backgroundColor: '#FFFFFF',
+    backgroundColor: Colors.white,
     borderRadius: 16,
 
     paddingVertical: 6,
@@ -562,10 +564,10 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
 
     borderWidth: 1,
-    borderColor: '#F0F0F0',
+    borderColor: Colors.hex_f0f0f0,
 
     // subtle shadow
-    // shadowColor: '#000',
+    // shadowColor: Colors.hex_000,
     // shadowOpacity: 0.06,
     // shadowRadius: 6,
     // shadowOffset: { width: 0, height: 3 },
@@ -578,21 +580,21 @@ const styles = StyleSheet.create({
   },
 
   stars: {
-    fontSize: 22,
-    color: '#F5B400', // golden stars
+    fontSize: fontSize.font22,
+    color: Colors.hex_F5B400, // golden stars
     marginRight: 8,
   },
 
   reviewCount: {
-    fontSize: 14,
+    fontSize: fontSize.font14,
     fontFamily: fontType.NunitoRegular,
-    color: '#6B6B6B',
+    color: Colors.hex_6B6B6B,
   },
 
   viewAll: {
-    fontSize: 14,
+    fontSize: fontSize.font14,
     fontFamily: fontType.NunitoSemiBold,
-    color: '#2E2E2E',
+    color: Colors.hex_2E2E2E,
     textDecorationLine: 'underline',
   },
 });

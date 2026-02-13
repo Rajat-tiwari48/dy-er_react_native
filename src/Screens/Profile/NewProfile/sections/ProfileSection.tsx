@@ -40,7 +40,7 @@
 //         <TextInput
 //           style={styles.textInput}
 //           placeholder="Art & Entertainment Studio"
-//           placeholderTextColor="#999"
+//           placeholderTextColor={Colors.hex_999}
 //           value={about}
 //           onChangeText={setAbout}
 //         />
@@ -76,20 +76,20 @@
 //   },
 //   sectionTitle: {
 //     fontWeight: '500',
-//     fontSize: 16,
-//     color: '#7A7A7A',
+//     fontSize: fontSize.font16,
+//     color: Colors.hex_7A7A7A,
 //     marginBottom: 10,
 //     paddingHorizontal: 16,
-//     fontFamily: 'Manrope',
+//     fontFamily: fontType.Manrope,
 //   },
 //   aboutContainer: {
-//     backgroundColor: '#f5f5f5',
+//     backgroundColor: Colors.f5,
 //     borderRadius: 12,
 //     borderWidth: 1,
-//     borderColor: '#eee',
+//     borderColor: Colors.hex_eee,
 //     padding: 10,
 //     marginBottom: 16,
-//     shadowColor: '#000',
+//     shadowColor: Colors.hex_000,
 //     shadowOpacity: 0.05,
 //     shadowRadius: 2,
 //     elevation: 1,
@@ -97,13 +97,13 @@
 //   },
 //   textInput: {
 //     borderWidth: 1,
-//     borderColor: '#999999',
+//     borderColor: Colors.hex_999999,
 //     borderRadius: 10,
 //     padding: 20,
-//     fontSize: 15,
-//     color: '#3D3D3D',
+//     fontSize: fontSize.font15,
+//     color: Colors.hex_3D3D3D,
 //     marginBottom: 12,
-//     backgroundColor: '#ffffff',
+//     backgroundColor: Colors.white,
 //   },
 //   buttonRow: {
 //     flexDirection: 'row',
@@ -112,29 +112,29 @@
 //   },
 //   resetButton: {
 //     flex: 1,
-//     backgroundColor: '#fff',
+//     backgroundColor: Colors.hex_fff,
 //     borderWidth: 1,
-//     borderColor: '#3D3D3D',
+//     borderColor: Colors.hex_3D3D3D,
 //     borderRadius: 12,
 //     paddingVertical: 10,
 //     alignItems: 'center',
 //   },
 //   submitButton: {
 //     flex: 1,
-//     backgroundColor: '#3D3D3D',
+//     backgroundColor: Colors.hex_3D3D3D,
 //     borderRadius: 12,
 //     paddingVertical: 10,
 //     alignItems: 'center',
 //   },
 //   resetText: {
-//     fontSize: 16,
+//     fontSize: fontSize.font16,
 //     fontWeight: '500',
-//     color: '#2E2E2E',
+//     color: Colors.hex_2E2E2E,
 //   },
 //   submitText: {
-//     fontSize: 16,
+//     fontSize: fontSize.font16,
 //     fontWeight: '500',
-//     color: '#fff',
+//     color: Colors.hex_fff,
 //   },
 // });
 
@@ -184,6 +184,8 @@ import LocationIcon from '../../../../Assets/icn/LocationIcon.svg';
 import UPIcon from '../../../../Assets/icn/UpiIcon.svg';
 import GstIcon from '../../../../Assets/icn/GstIcon.svg';
 import VisitIcon from '../../../../Assets/icn/VisitIcon.svg';
+import Colors from "../../../../Theme/Colors";
+import { fontSize, fontType } from "../../../../Theme/Fonts";
 
 interface SIMInfo {
   carrierName: string;
@@ -467,7 +469,7 @@ const BusinessProfileTab = (props: any) => {
                   multiline={true}
                   onChangeText={setAboutText}
                   placeholder={"Enter business details or speciality"}
-                  placeholderTextColor="#999"
+                  placeholderTextColor={Colors.hex_999}
                 />
             ) : (
                 <View style={[localStyles.whiteInputBox, { justifyContent: 'center' }]}>
@@ -565,30 +567,30 @@ const localStyles = StyleSheet.create({
     marginTop: 20,
   },
   sectionTitle: {
-    fontSize: 16,
-    color: '#7A7A7A',
+    fontSize: fontSize.font16,
+    color: Colors.hex_7A7A7A,
     marginBottom: 10,
-    fontFamily: 'Manrope-Medium',
+    fontFamily: fontType.manrope_medium,
   },
   // ✅ New Container Style for #F5F5F5 background
   grayWrapper: {
-    backgroundColor: '#F5F5F5',
+    backgroundColor: Colors.f5,
     borderRadius: 20,
     padding: 16,
   },
   // ✅ New Style for the white input box inside
   whiteInputBox: {
-    backgroundColor: '#fff',
+    backgroundColor: Colors.hex_fff,
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: '#999',
+    borderColor: Colors.hex_999,
     padding: 15,
     minHeight: 60,
-    fontSize: 15,
-    color: '#333',
+    fontSize: fontSize.font15,
+    color: Colors.hex_333,
     fontWeight: '400',
     textAlignVertical: 'top',
-    fontFamily: 'Manrope-Regular',
+    fontFamily: fontType.manrope_regular,
     marginBottom: 15, // Space between input and buttons
   },
   buttonRow: {
@@ -597,38 +599,38 @@ const localStyles = StyleSheet.create({
     gap: 15,
   },
   readOnlyText: {
-    fontSize: 15,
-    color: '#333',
-    fontFamily: 'Manrope-Regular',
+    fontSize: fontSize.font15,
+    color: Colors.hex_333,
+    fontFamily: fontType.manrope_regular,
     lineHeight: 22,
   },
   resetBtn: {
     flex: 1,
-    backgroundColor: '#fff',
+    backgroundColor: Colors.hex_fff,
     borderWidth: 1,
-    borderColor: '#333',
+    borderColor: Colors.hex_333,
     borderRadius: 12,
     paddingVertical: 12,
     alignItems: 'center',
   },
   resetBtnText: {
-    color: '#333',
-    fontSize: 16,
+    color: Colors.hex_333,
+    fontSize: fontSize.font16,
     fontWeight: '600',
-    fontFamily: 'Manrope-SemiBold',
+    fontFamily: fontType.manrope_semibold,
   },
   submitBtn: {
     flex: 1,
-    backgroundColor: '#333',
+    backgroundColor: Colors.hex_333,
     borderRadius: 12,
     paddingVertical: 12,
     alignItems: 'center',
   },
   submitBtnText: {
-    color: '#fff',
-    fontSize: 16,
+    color: Colors.hex_fff,
+    fontSize: fontSize.font16,
     fontWeight: '600',
-    fontFamily: 'Manrope-SemiBold',
+    fontFamily: fontType.manrope_semibold,
   },
   saveButtonContainer: {
     paddingHorizontal: 16,
@@ -636,21 +638,21 @@ const localStyles = StyleSheet.create({
     marginBottom: 20,
   },
   saveButton: {
-    backgroundColor: '#333', 
+    backgroundColor: Colors.hex_333, 
     borderRadius: 12,
     paddingVertical: 16,
     alignItems: 'center',
     justifyContent: 'center',
-    shadowColor: '#000',
+    shadowColor: Colors.hex_000,
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 4,
     elevation: 3,
   },
   saveButtonText: {
-    color: '#fff',
-    fontSize: 16,
+    color: Colors.hex_fff,
+    fontSize: fontSize.font16,
     fontWeight: '700',
-    fontFamily: 'Manrope-Bold',
+    fontFamily: fontType.manrope_bold,
   },
 });

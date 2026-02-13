@@ -22,6 +22,7 @@ import ContactCard from './components/ContactCard';
 import SearchBar from './components/SearchBar';
 import TabSelector from './components/TabSelector';
 import AddIcon from '../../../Assets/icn/add.svg';
+import Colors from "../../../Theme/Colors";
 
 const alphabets = '#ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
 const screenWidth = Dimensions.get('window').width;
@@ -234,7 +235,7 @@ export default ContactsScreen;
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#fff',
+    backgroundColor: Colors.hex_fff,
     paddingHorizontal: wp(4),
     paddingTop: hp(2),
   },
@@ -248,7 +249,7 @@ const styles = StyleSheet.create({
   addButton: {
     height: 40,
     width: 40,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: Colors.f5,
     borderRadius: 16,
     justifyContent: 'center',
     alignItems: 'center',
@@ -265,8 +266,8 @@ const styles = StyleSheet.create({
   },
 
   alphaContainer: {paddingVertical: 2},
-  alpha: {fontSize: hp(1.6), color: '#777'},
-  alphaActive: {fontWeight: 'bold', color: '#000'},
+  alpha: {fontSize: hp(1.6), color: Colors.hex_777},
+  alphaActive: {fontWeight: 'bold', color: Colors.hex_000},
 
   bubble: {
     position: 'absolute',
@@ -274,13 +275,13 @@ const styles = StyleSheet.create({
     top: screenHeight / 2 - 35,
     width: 70,
     height: 70,
-    backgroundColor: 'rgba(0,0,0,0.7)',
+    backgroundColor: Colors.rgba_0_0_0_07,
     borderRadius: 10,
     justifyContent: 'center',
     alignItems: 'center',
   },
   bubbleText: {
-    color: '#fff',
+    color: Colors.hex_fff,
     fontSize: hp(2.8),
     fontWeight: '700',
   },

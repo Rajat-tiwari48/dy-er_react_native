@@ -16,6 +16,7 @@ import CustomImage from '../CustomImage';
 import styles from './Style';
 import {formatDate, getSIMInfo} from '../../Utils';
 import CallButton from '../../Screens/Profile/UserProfileTabs/CallButton';
+import Colors from "../../Theme/Colors";
 
 const NotifyMessage = (props: any) => {
   const {
@@ -71,7 +72,7 @@ const NotifyMessage = (props: any) => {
           {
          
             paddingBottom: (matrics.screenAverage * 2) / 100,
-            backgroundColor: '#f8f8f8',
+            backgroundColor: Colors.hex_f8f8f8,
           },
         ]}>
             <View style={{   flexDirection: 'row',}}>
@@ -114,13 +115,13 @@ const styles2 = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     elevation: 2, // Shadow effect
-    shadowColor: '#000',
+    shadowColor: Colors.hex_000,
     shadowOpacity: 0.1,
     shadowRadius: 5,
   },
   time:{
     textAlign: 'right',
-    color:'#8d8b8b',
+    color:Colors.hex_8d8b8b,
     marginRight: '6%',
     fontSize:fontSize.font8,
     marginTop:"5%"
@@ -164,8 +165,8 @@ const styles2 = StyleSheet.create({
     marginBottom: (matrics.screenAverage * 0.5) / 100,
   },
   timestamp: {
-    fontSize: 12,
-    color: '#999',
+    fontSize: fontSize.font12,
+    color: Colors.hex_999,
     marginTop: 5,
     alignSelf: 'center',
   },

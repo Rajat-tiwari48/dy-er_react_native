@@ -131,7 +131,7 @@
 //               onPress={() => setSelectedHype(null)}
 //               style={styles.closeBtn}
 //             >
-//               <Text style={{ color: "#fff", fontWeight: "600" }}>Close</Text>
+//               <Text style={{ color: Colors.hex_fff, fontWeight: "600" }}>Close</Text>
 //             </TouchableOpacity>
 //           </View>
 //         </View>
@@ -143,15 +143,15 @@
 // const styles = StyleSheet.create({
 //   container: {
 //     flex: 1,
-//     backgroundColor: "#fff",
+//     backgroundColor: Colors.hex_fff,
 //     padding: wp("5%"),
 //     paddingTop: wp("6%"),
 //   },
 //   header: {
-//     fontFamily: "Manrope",
+//     fontFamily: fontType.Manrope,
 //     fontSize: wp("6%"),
 //     fontWeight: "700",
-//     color: "#3D3D3D",
+//     color: Colors.hex_3D3D3D,
 //     marginBottom: wp("3%"),
 //   },
 //   myHypeContainer: {
@@ -164,9 +164,9 @@
 //     position: "absolute",
 //     bottom: 0,
 //     right: 0,
-//     backgroundColor: "#000000ff",
+//     backgroundColor: Colors.hex_000000ff,
 //     borderRadius: 50,
-//     borderColor: "#fff",
+//     borderColor: Colors.hex_fff,
 //     borderWidth: 2,
 //     width: 25,
 //     height: 25,
@@ -179,25 +179,25 @@
 //     fontSize: wp("4.2%"),
 //     marginLeft: wp("3%"),
 //     fontWeight: "500",
-//     color: "#222",
+//     color: Colors.hex_222,
 //   },
 //   sectionTitle: {
 //     fontSize: wp("5%"),
 //     fontWeight: "500",
-//     color: "#292929",
+//     color: Colors.hex_292929,
 //     marginTop: wp("2%"),
 //     marginBottom: wp("2%"),
-//     fontFamily: "Manrope",
+//     fontFamily: fontType.Manrope,
 //   },
 //   modalOverlay: {
 //     flex: 1,
-//     backgroundColor: "rgba(0,0,0,0.4)",
+//     backgroundColor: Colors.rgba_0_0_0_04,
 //     justifyContent: "center",
 //     alignItems: "center",
 //   },
 //   modalBox: {
 //     width: Dimensions.get("window").width * 0.8,
-//     backgroundColor: "#fff",
+//     backgroundColor: Colors.hex_fff,
 //     padding: 20,
 //     borderRadius: 16,
 //     alignItems: "center",
@@ -208,10 +208,10 @@
 //     marginBottom: 10,
 //     textAlign: "center",
 //   },
-//   modalInfo: { fontSize: wp("4%"), color: "#444", textAlign: "center" },
+//   modalInfo: { fontSize: wp("4%"), color: Colors.hex_444, textAlign: "center" },
 //   closeBtn: {
 //     marginTop: 20,
-//     backgroundColor: "#25D366",
+//     backgroundColor: Colors.hex_25D366,
 //     paddingVertical: 10,
 //     paddingHorizontal: 25,
 //     borderRadius: 10,
@@ -238,6 +238,8 @@ import MultiRingAvatar from "./components/MultiRingAvatar";
 import FloatingActionMenu from "./components/FloatingActionMenu";
 import { initialHypes, myHype } from "./data/hypesData";
 import { useNavigation } from "@react-navigation/native";
+import Colors from "../../../Theme/Colors";
+import { fontType } from "../../../Theme/Fonts";
 // const navigation: any = useNavigation();
 
 type HypeItem = {
@@ -395,7 +397,7 @@ const HypesScreen = ({ navigation }: { navigation: any }) => {
               onPress={() => setSelectedHype(null)}
               style={styles.closeBtn}
             >
-              <Text style={{ color: "#fff", fontWeight: "700" }}>Close</Text>
+              <Text style={{ color: Colors.hex_fff, fontWeight: "700" }}>Close</Text>
             </TouchableOpacity>
           </View>
         </View>
@@ -411,7 +413,7 @@ export default HypesScreen;
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#fff",
+    backgroundColor: Colors.hex_fff,
     paddingHorizontal: wp("5%"),
     paddingTop: wp("6%"),
   },
@@ -458,7 +460,7 @@ const styles = StyleSheet.create({
 
   overlay: {
     ...StyleSheet.absoluteFillObject,
-    backgroundColor: "rgba(0,0,0,0.25)",
+    backgroundColor: Colors.rgba_0_0_0_025,
   },
 
   infoBox: {
@@ -470,13 +472,13 @@ const styles = StyleSheet.create({
   },
 
   cardName: {
-    color: "#fff",
+    color: Colors.hex_fff,
     fontWeight: "600",
     fontSize: wp("3.3%"),
   },
 
   cardTime: {
-    color: "#ededed",
+    color: Colors.hex_ededed,
     fontSize: wp("2.8%"),
   },
 
@@ -485,7 +487,7 @@ const styles = StyleSheet.create({
     flex: 1,
     borderWidth: 2,
     borderStyle: "dashed",
-    borderColor: "#3D3D3D",
+    borderColor: Colors.hex_3D3D3D,
     borderRadius: wp("4%"),
     justifyContent: "center",
     alignItems: "center",
@@ -495,7 +497,7 @@ const styles = StyleSheet.create({
   addText: {
     marginTop: wp("2%"),
     fontSize: wp("4%"),
-    color: "#3D3D3D",
+    color: Colors.hex_3D3D3D,
     fontWeight: "600",
   },
 
@@ -503,18 +505,18 @@ const styles = StyleSheet.create({
     position: "absolute",
     bottom: -2,
     right: -2,
-    backgroundColor: "#000",
+    backgroundColor: Colors.hex_000,
     width: wp("4.5%"),
     height: wp("4.5%"),
     borderRadius: wp("2.2%"),
     justifyContent: "center",
     alignItems: "center",
-    borderColor: "#fff",
+    borderColor: Colors.hex_fff,
     borderWidth: 1.3,
   },
 
   plusText: {
-    color: "#fff",
+    color: Colors.hex_fff,
     fontSize: wp("3%"),
     fontWeight: "600",
     marginTop: -1,
@@ -524,13 +526,13 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: "center",
     alignItems: "center",
-    backgroundColor: "rgba(0,0,0,0.5)",
+    backgroundColor: Colors.rgba_0_0_0_05,
   },
 
   modalBox: {
     width: Dimensions.get("window").width * 0.75,
     padding: 20,
-    backgroundColor: "#fff",
+    backgroundColor: Colors.hex_fff,
     borderRadius: 12,
     alignItems: "center",
   },
@@ -546,7 +548,7 @@ const styles = StyleSheet.create({
   },
 
   closeBtn: {
-    backgroundColor: "#25D366",
+    backgroundColor: Colors.hex_25D366,
     paddingHorizontal: 20,
     paddingVertical: 8,
     borderRadius: 10,

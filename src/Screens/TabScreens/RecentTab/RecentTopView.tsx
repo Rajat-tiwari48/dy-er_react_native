@@ -49,7 +49,7 @@ const styles = StyleSheet.create({
         color: colors.baseBlack,
         fontSize: fontSize.font20,
         alignSelf:'center',
-        fontFamily: fontType.NunitoItalic,
+        fontFamily: fontType.manrope,
       },
       history_name:{
         flex: 1,
@@ -57,12 +57,12 @@ const styles = StyleSheet.create({
         fontSize: fontSize.font24,
         fontWeight:'bold',
         alignSelf:'center',
-        fontFamily: fontType.NunitoSemiBold,
+        fontFamily: fontType.manrope_bold,
       },
       callNoteText: {
         color: colors.inputBg,
         fontSize: fontSize.font10,
-        fontFamily: fontType.NunitoRegular,
+        fontFamily: fontType.manrope,
         marginLeft: matrics.screenAverage*2/100
       }
 })

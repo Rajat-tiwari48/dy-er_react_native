@@ -1,5 +1,7 @@
 import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+import Colors from "../../../../Theme/Colors";
+import { fontSize } from "../../../../Theme/Fonts";
 
 const ClearCallHistoryScreen = ({ navigation }: any) => {
   return (
@@ -33,24 +35,24 @@ export default ClearCallHistoryScreen;
 const styles = StyleSheet.create({
   overlay: {
     flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.6)',
+    backgroundColor: Colors.rgba_0_0_0_06,
     justifyContent: 'center',
     alignItems: 'center',
   },
   card: {
-    backgroundColor: '#fff',
+    backgroundColor: Colors.hex_fff,
     borderRadius: 16,
     width: '80%',
     padding: 20,
   },
   title: {
-    fontSize: 16,
+    fontSize: fontSize.font16,
     fontWeight: '600',
     marginBottom: 8,
   },
   subtitle: {
-    fontSize: 13,
-    color: '#555',
+    fontSize: fontSize.font13,
+    color: Colors.hex_555,
     marginBottom: 20,
     lineHeight: 18,
   },
@@ -67,18 +69,18 @@ const styles = StyleSheet.create({
   },
   cancelBtn: {
     borderWidth: 1,
-    borderColor: '#000',
-    backgroundColor: '#fff',
+    borderColor: Colors.hex_000,
+    backgroundColor: Colors.hex_fff,
   },
   submitBtn: {
-    backgroundColor: '#000',
+    backgroundColor: Colors.hex_000,
   },
   cancelText: {
-    color: '#000',
+    color: Colors.hex_000,
     fontWeight: '500',
   },
   submitText: {
-    color: '#fff',
+    color: Colors.hex_fff,
     fontWeight: '500',
   },
 });

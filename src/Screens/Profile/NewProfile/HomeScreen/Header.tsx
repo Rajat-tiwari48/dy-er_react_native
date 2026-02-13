@@ -7,6 +7,8 @@ import {
   widthPercentageToDP as wp,
   heightPercentageToDP as hp,
 } from 'react-native-responsive-screen';
+import { fontType } from "../../../../Theme/Fonts";
+import Colors from "../../../../Theme/Colors";
 
 interface HeaderProps {
   name: string;
@@ -50,13 +52,13 @@ const Header: React.FC<HeaderProps> = ({name, status, profilePic}) => {
         <TouchableOpacity
           onPress={() => navigation.navigate('ScanScreen')}
           style={styles.iconWrapper}>
-          <QRIcon width={24} height={24} fill="#f5f5f5" />
+          <QRIcon width={24} height={24} fill={Colors.f5} />
         </TouchableOpacity>
 
         <TouchableOpacity
           onPress={() => navigation.navigate('Settings')}
           style={[styles.iconWrapper, {marginLeft: wp('2.5%')}]}>
-          <FilterIcon width={24} height={24} fill="#f5f5f5" />
+          <FilterIcon width={24} height={24} fill={Colors.f5} />
         </TouchableOpacity>
       </View>
     </View>
@@ -85,15 +87,15 @@ const styles = StyleSheet.create({
     marginRight: wp('3%'),
   },
   userName: {
-    fontFamily: 'Manrope',
+    fontFamily: fontType.Manrope,
     fontWeight: '700',
     fontSize: hp('2.3%'),
-    color: '#3D3D3D',
+    color: Colors.hex_3D3D3D,
     letterSpacing: -0.3,
   },
   userSubtitle: {
-    fontFamily: 'Manrope',
-    color: '#3D3D3D',
+    fontFamily: fontType.Manrope,
+    color: Colors.hex_3D3D3D,
     fontSize: hp('1.7%'),
     fontWeight: '400',
     marginTop: hp('0.3%'),
@@ -103,7 +105,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   iconWrapper: {
-    backgroundColor: '#F5F5F5',
+    backgroundColor: Colors.f5,
     borderRadius: wp('5%'),
     padding: hp('1.1%'),
     alignItems: 'center',

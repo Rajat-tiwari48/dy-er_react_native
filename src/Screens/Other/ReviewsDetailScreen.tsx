@@ -14,6 +14,7 @@ import {colors, fontSize, fontType, Icons, matrics} from '../../Theme';
 import {useSelector} from 'react-redux';
 import {BASE_URL} from '../../Utils/ApiConfig';
 import moment from 'moment';
+import Colors from "../../Theme/Colors";
 
 const ReviewsDetailScreen = () => {
   const navigation = useNavigation();
@@ -142,9 +143,9 @@ const ReviewsDetailScreen = () => {
 export default ReviewsDetailScreen;
 
 const styles = StyleSheet.create({
-  container: {flex: 1, backgroundColor: '#1E1E1E', alignItems: 'center'},
+  container: {flex: 1, backgroundColor: Colors.hex_1E1E1E, alignItems: 'center'},
   errorContainer: {flex: 1, justifyContent: 'center', alignItems: 'center'},
-  errorText: {color: 'red', fontSize: 16},
+  errorText: {color: 'red', fontSize: fontSize.font16},
   header: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -165,7 +166,7 @@ const styles = StyleSheet.create({
   },
   subtitle: {
     fontSize: fontSize.font13,
-    color: '#D3D3D3',
+    color: Colors.lightGray,
     fontFamily: fontType.NunitoRegular,
   },
   card: {
@@ -207,7 +208,7 @@ const styles = StyleSheet.create({
   progressBar: {
     flex: 1,
     height: 6,
-    backgroundColor: '#f2f2f2',
+    backgroundColor: Colors.hex_f2f2f2,
     borderRadius: 3,
     marginHorizontal: 10,
   },
@@ -237,7 +238,7 @@ const styles = StyleSheet.create({
   },
   reviewText: {
     fontSize: fontSize.font16,
-    color: '#777',
+    color: Colors.hex_777,
     fontFamily: fontType.NunitoRegular,
   },
   reviewTime: {
@@ -245,14 +246,14 @@ const styles = StyleSheet.create({
     fontFamily: fontType.NunitoRegular,
     marginHorizontal: '5%',
     textAlign: 'right',
-    color: '#999',
+    color: Colors.hex_999,
     marginTop: '3%',
   },
   noRatingText: {
     fontSize: fontSize.font16,
   
     fontFamily: fontType.NunitoRegular,
-    color: '#d9d9d9',
+    color: Colors.hex_d9d9d9,
     textAlign: 'center',
     marginTop: '100%',
   },

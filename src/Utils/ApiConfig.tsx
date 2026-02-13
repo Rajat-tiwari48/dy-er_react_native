@@ -1,8 +1,8 @@
-import axios, {AxiosRequestConfig, AxiosResponse} from 'axios';
+import axios, { AxiosRequestConfig, AxiosResponse } from 'axios';
 import store from '../Redux/Store';
 // import store from '../Redux/Store';
 
-export const BASE_URL: string = 'https://telephoneapi.testenvapp.com/user/';
+export const BASE_URL: string = 'https://api.dylrhunt.com/user/';
 // export const BASE_URL: string = "https://0989-2405-201-5800-81af-9d30-8a00-41d1-7e41.ngrok-free.app/user/"
 
 export const APIName: Record<string, any> = {
@@ -23,10 +23,10 @@ export const callApi = (
 ): Promise<any> => {
 
   const state = store.getState()
-  
+
   // console.log('url', url, method, data);
-    // console.log("state.user.userData?.token",JSON.stringify(state.user.userData));
-    
+  // console.log("state.user.userData?.token",JSON.stringify(state.user.userData));
+
 
   return new Promise(async (resolve, reject) => {
     let config: AxiosRequestConfig = {
@@ -40,15 +40,14 @@ export const callApi = (
       },
       data: JSON.stringify(data)
     };
-    if(method === 'GET')
-    { 
-      delete config.data 
+    if (method === 'GET') {
+      delete config.data
     }
 
     // console.log("config : ",config);
-    
 
- try {
+
+    try {
       const response: AxiosResponse = await axios(config);
       // console.log('=>>>>>>', JSON.stringify(response.data));
       if (response.status === 200) {
@@ -61,7 +60,7 @@ export const callApi = (
       }
     } catch (err) {
       // console.log("error==>",JSON.stringify(err));
-      
+
       //   let message = typeof err.response !== 'undefined' ? err.response.data.message : err.message;
       // console.warn('error2', err);
       reject(err);
@@ -76,7 +75,7 @@ export const callApiFormdata = (
 ): Promise<any> => {
   const state = store.getState()
   // console.log('url=>', url, method);
-  
+
   return new Promise(async (resolve, reject) => {
     let config: AxiosRequestConfig = {
       url: url,
@@ -101,9 +100,9 @@ export const callApiFormdata = (
           message: 'Network issue, Go back and try again.',
         });
       }
-    } catch (err:any) {
-      console.log("error "+url+"  s "+err)
-        let message = typeof err.response !== 'undefined' ? err.response.data.message : err.message;
+    } catch (err: any) {
+      console.log("error " + url + "  s " + err)
+      let message = typeof err.response !== 'undefined' ? err.response.data.message : err.message;
       console.warn('error1', message);
       reject({
         status: false,

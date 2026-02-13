@@ -5,6 +5,8 @@ import {
   widthPercentageToDP as wp,
   heightPercentageToDP as hp,
 } from 'react-native-responsive-screen';
+import { fontType } from "../../../../Theme/Fonts";
+import Colors from "../../../../Theme/Colors";
 
 interface ContactCardProps {
   name: string;
@@ -79,20 +81,20 @@ const styles = StyleSheet.create({
     height: wp(11),
     borderRadius: wp(3),
     marginRight: wp(4),
-    backgroundColor: '#f2f2f2',
+    backgroundColor: Colors.hex_f2f2f2,
   },
   name: {
     fontSize: hp(2),
     fontWeight: '600',
-    color: '#292929',
-    fontFamily: 'Manrope',
+    color: Colors.hex_292929,
+    fontFamily: fontType.Manrope,
     marginTop: -hp(0.3),
     paddingBottom: hp(0.4),
   },
   subtitle: {
     fontSize: hp(1.5),
-    color: '#3D3D3D',
+    color: Colors.hex_3D3D3D,
     fontWeight: '400',
-    fontFamily: 'Manrope',
+    fontFamily: fontType.Manrope,
   },
 });

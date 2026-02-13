@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { SafeAreaProvider } from "react-native-safe-area-context";
 import { NavigationContainer } from "@react-navigation/native";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 // import Login from "../Screens/Auth/Login";
@@ -13,7 +14,7 @@ import Splash from "../Screens/Auth/Splash";
 import FlashMessage from "react-native-flash-message";
 import mainStyle from "../Theme/Styles";
 import ScanScreen from "../Screens/Other/ScanScreen";
-import {  Alert, DeviceEventEmitter, NativeModules, Platform, View } from "react-native";
+import { Alert, DeviceEventEmitter, NativeModules, Platform, View, StatusBar } from "react-native";
 import ShortProfile from "../Screens/Profile/ShortProfile";
 import CompleteProfile from "../Screens/Profile/CompleteProfile";
 import MasterSearch from "../Screens/Other/MasterSearch/MasterSearch";
@@ -34,6 +35,7 @@ import CallHistory from "../Screens/TabScreens/RecentTab/CallHistory";
 import StatusDashboard from "../Screens/TabScreens/StatusTab/StatusView/StatusDashboard";
 import StatusListScreen from "../Screens/TabScreens/StatusTab/StatusListScreen/StatusListScreen";
 import StatusPagerView from "../Screens/TabScreens/StatusTab/StatusView/StatusPagerView";
+import * as NavigationService from "./NavigationService";
 import { navigationRef } from "./NavigationService";
 import StatusTimelineScreen from "../Screens/TabScreens/StatusTab/StatusTimeline/StatusTimelineScreen";
 import SuggestionList from "../Screens/TabScreens/TimelineTab/SuggestionList";
@@ -98,40 +100,53 @@ import BusinessAddress from "../Screens/Profile/NewProfile/screens/BusinessScree
 import MyBusinessProfile from "../Screens/Profile/NewProfile/screens/MyBusinessProfile";
 import MessagesScreen from "../Screens/Profile/NewProfile/screens/MessageScreen";
 import PersonalChatScreen from "../Screens/Profile/NewProfile/screens/MessageChatScreen";
+import HypesScreen from "../Screens/Profile/NewProfile/HypesPage";
+import Colors from "../Theme/Colors";
 
 export var GLOBAL_VARIABLE = false;
 
 const state = store.getState()
 const Stack = createNativeStackNavigator()
-var default_screen="Splash"
+var default_screen = "Splash"
 const { ContactsModule } = NativeModules;
-const StackNavigator=()=>{
+const HypesStack = () => (
+  <Stack.Navigator screenOptions={{ headerShown: false }}>
+    <Stack.Screen name="HypesMain" component={HypesScreen} />
+    <Stack.Screen
+      name="MyHypesScreen"
+      component={MyHypesScreen}
+      options={{ animation: 'slide_from_right' }}
+    />
+  </Stack.Navigator>
+);
+
+const StackNavigator = () => {
 
 
 
-    console.log("default_screen",default_screen);
+  console.log("default_screen", default_screen);
 
 
-    OneSignal.Debug.setLogLevel(LogLevel.Verbose);
-    OneSignal.initialize(url.OnesignalAppid);
-    OneSignal.Notifications.requestPermission(true);
+  OneSignal.Debug.setLogLevel(LogLevel.Verbose);
+  OneSignal.initialize(url.OnesignalAppid);
+  OneSignal.Notifications.requestPermission(true);
 
-    // Add the event listener
-    OneSignal.Notifications.addEventListener('click', handleNotificationClick);
+  // Add the event listener
+  OneSignal.Notifications.addEventListener('click', handleNotificationClick);
 
 
-  return(
+  return (
     <NavigationContainer ref={navigationRef}>
-      <Stack.Navigator 
+      <Stack.Navigator
         initialRouteName={default_screen}
         screenOptions={{
-          gestureEnabled:Platform.OS ==="ios"?true:false,  
+          gestureEnabled: Platform.OS === "ios" ? true : false,
           headerShown: false,
-          animation:"none"
-          }}>
+          animation: "none"
+        }}>
         <Stack.Screen name="Splash" component={Splash} />
         <Stack.Screen name="Blocklist" component={Blocklist} />
-        <Stack.Screen name="Spamlist" component={Spamlist}/>
+        <Stack.Screen name="Spamlist" component={Spamlist} />
         <Stack.Screen name="SettingScreen" component={SettingScreen} />
         <Stack.Screen name="Settingheader" component={Settingheader} />
         <Stack.Screen name="SettingListView" component={SettingListView} />
@@ -148,44 +163,43 @@ const StackNavigator=()=>{
         <Stack.Screen name="DialerScreen" component={DialerScreen} />
         <Stack.Screen name="SelectContact" component={SelectContact} />
         <Stack.Screen name="SharedContactProfile" component={SharedContactProfile} />
-        <Stack.Screen name="Welcome" component={Welcome}/>
-        <Stack.Screen name="GSTINScreen" component={GSTINScreen}/>
-        <Stack.Screen name="CongratsBusScreen" component={CongratsBusScreen}/>
-        <Stack.Screen name="BusinessAddress" component={BusinessAddress}/>
-        <Stack.Screen name="BusinessAds" component={BusinessAds}/>
-        <Stack.Screen name="ImageViewer" component={ImageViewer}/>
-        <Stack.Screen name="BusinessProfile" component={BusinessProfile}/>
-        <Stack.Screen name="CallHistory" component={CallHistory}/>
-        <Stack.Screen name="MyBusinessProfile" component={MyBusinessProfile}/>
-        <Stack.Screen name="StatusDashboard" component={StatusDashboard}/>
-        <Stack.Screen name="StatusListScreen" component={StatusListScreen}/>
-        <Stack.Screen name="StatusPagerView" component={StatusPagerView}/>
-        <Stack.Screen name="MyStatusList" component={MyStatusList}/>
-        <Stack.Screen name="StatusTimelineScreen" component={StatusTimelineScreen}/>
-        <Stack.Screen name="StatusPrivacyList" component={StatusPrivacyList}/>
-        <Stack.Screen name="SuggestionList" component={SuggestionList}/>
-        <Stack.Screen name="StatusSearchScreen" component={StatusSearchScreen}/>
-        <Stack.Screen name="StatusTextTimeline" component={StatusTextTimeline}/>
-        <Stack.Screen name="FavList" component={FavList}/>
-        <Stack.Screen name="StatusCameraScreen" component={StatusCameraScreen}/>
-        <Stack.Screen name="CreateContact" component={CreateContact}/>
-        <Stack.Screen name="FriendRequest" component={FriendRequest}/>
-        <Stack.Screen name ="LocationNotification" component={LocationNotification}/>
-        <Stack.Screen name ="ReviewScreen" component={ReviewScreen}/>
-        <Stack.Screen name ="ReviewsDetailScreen" component={ReviewsDetailScreen}/>
-        <Stack.Screen name ="ServiceSelectionScreen" component={ServiceSelectionScreen}/>
-        <Stack.Screen name ="MyHypesScreens" component={MyHypesScreen}/>
-        {/* <Stack.Screen name ="MessageScreen" component={MessagesScreen}/> */}
-        <Stack.Screen 
-  name="CompleteChatScreen" // Keep this name if you want to use the existing code snippet you sent
-  component={PersonalChatScreen} 
-/>
-        
+        <Stack.Screen name="Welcome" component={Welcome} />
+        <Stack.Screen name="GSTINScreen" component={GSTINScreen} />
+        <Stack.Screen name="CongratsBusScreen" component={CongratsBusScreen} />
+        <Stack.Screen name="BusinessAddress" component={BusinessAddress} />
+        <Stack.Screen name="BusinessAds" component={BusinessAds} />
+        <Stack.Screen name="ImageViewer" component={ImageViewer} />
+        <Stack.Screen name="BusinessProfile" component={BusinessProfile} />
+        <Stack.Screen name="CallHistory" component={CallHistory} />
+        <Stack.Screen name="MyBusinessProfile" component={MyBusinessProfile} />
+        <Stack.Screen name="StatusDashboard" component={StatusDashboard} />
+        <Stack.Screen name="StatusListScreen" component={StatusListScreen} />
+        <Stack.Screen name="StatusPagerView" component={StatusPagerView} />
+        <Stack.Screen name="MyStatusList" component={MyStatusList} />
+        <Stack.Screen name="StatusTimelineScreen" component={StatusTimelineScreen} />
+        <Stack.Screen name="StatusPrivacyList" component={StatusPrivacyList} />
+        <Stack.Screen name="SuggestionList" component={SuggestionList} />
+        <Stack.Screen name="StatusSearchScreen" component={StatusSearchScreen} />
+        <Stack.Screen name="StatusTextTimeline" component={StatusTextTimeline} />
+        <Stack.Screen name="FavList" component={FavList} />
+        <Stack.Screen name="StatusCameraScreen" component={StatusCameraScreen} />
+        <Stack.Screen name="CreateContact" component={CreateContact} />
+        <Stack.Screen name="FriendRequest" component={FriendRequest} />
+        <Stack.Screen name="LocationNotification" component={LocationNotification} />
+        <Stack.Screen name="ReviewScreen" component={ReviewScreen} />
+        <Stack.Screen name="ReviewsDetailScreen" component={ReviewsDetailScreen} />
+        <Stack.Screen name="ServiceSelectionScreen" component={ServiceSelectionScreen} />
+        <Stack.Screen name="MyHypesScreens" component={MyHypesScreen} />
+        <Stack.Screen name="HypesScreen" component={HypesStack} />
+        <Stack.Screen
+          name="CompleteChatScreen"
+          component={PersonalChatScreen}
+        />
         {/* <Stack.Screen name="CallHistoryList" component={CallHistoryList} /> */}
 
 
         {/* //new screens can be added here */}
-                <Stack.Screen name="MyProfileScreen2" component={MyProfileScreen} />
+        <Stack.Screen name="MyProfileScreen2" component={MyProfileScreen} />
         <Stack.Screen
           name="CreateBusinessStep1"
           component={CreateBusinessStep1}
@@ -232,7 +246,7 @@ const StackNavigator=()=>{
         <Stack.Screen
           name="AddOrEditContact"
           component={AddOrEditContactScreen}
-          options={{headerTitle: 'Contact'}}
+          options={{ headerTitle: 'Contact' }}
         />
 
 
@@ -242,22 +256,22 @@ const StackNavigator=()=>{
 }
 
 
-  const normalizePhoneNumber = (phoneNumber: string) => {
-    // Remove any non-numeric characters except the leading '+'
-    const cleanedNumber = phoneNumber.replace(/[^\d+]/g, '');
-    // console.log("cleanedNumber",cleanedNumber);
-    // Check for an international prefix or leading zero
-    if (cleanedNumber.startsWith('+91')) {
-      // Indian international format
-      return cleanedNumber.slice(3); // Remove '+91'
-    } else if (cleanedNumber.startsWith('0')) {
-      // Local format that starts with 0
-      return cleanedNumber.slice(1); // Remove leading '0'
-    }
-      // console.log("cleanedNumber",cleanedNumber);
-      
-    return cleanedNumber;
-  };
+const normalizePhoneNumber = (phoneNumber: string) => {
+  // Remove any non-numeric characters except the leading '+'
+  const cleanedNumber = phoneNumber.replace(/[^\d+]/g, '');
+  // console.log("cleanedNumber",cleanedNumber);
+  // Check for an international prefix or leading zero
+  if (cleanedNumber.startsWith('+91')) {
+    // Indian international format
+    return cleanedNumber.slice(3); // Remove '+91'
+  } else if (cleanedNumber.startsWith('0')) {
+    // Local format that starts with 0
+    return cleanedNumber.slice(1); // Remove leading '0'
+  }
+  // console.log("cleanedNumber",cleanedNumber);
+
+  return cleanedNumber;
+};
 
 
 
@@ -279,11 +293,11 @@ const checkAllNumbersInDB = (data: any) => {
 };
 
 
-const handleNotificationClick = (event:any) => {
-  console.log('Notification clicked:'+event);
+const handleNotificationClick = (event: any) => {
+  console.log('Notification clicked:' + event);
   // setNavigateBool(true)
 
-  console.log("state.user.userData",JSON.stringify(state.user.userData));
+  console.log("state.user.userData", JSON.stringify(state.user.userData));
   // const isLogin = state.user?.userData?.id !== undefined;
   // const userData = state.user?.userData
 
@@ -293,58 +307,56 @@ const handleNotificationClick = (event:any) => {
   //   console.log('userDta',JSON.stringify(userData));
 
   // }
-  
-  
-    GLOBAL_VARIABLE = true;
-
-     var phone_num = event.notification.additionalData.phoneNumber;
 
 
-     let numbr = checkAllNumbersInDB(phone_num);
-          
-      let data = getContactInLocalDBWithNumber(numbr);
-      
-     
-      if(data != null)
-      {
+  GLOBAL_VARIABLE = true;
 
-        console.log('Notification clicked:', event.notification.additionalData.phoneNumber);
+  var phone_num = event.notification.additionalData.phoneNumber;
+
+
+  let numbr = checkAllNumbersInDB(phone_num);
+
+  let data = getContactInLocalDBWithNumber(numbr);
+
+
+  if (data != null) {
+
+    console.log('Notification clicked:', event.notification.additionalData.phoneNumber);
+    navigationRef?.current?.navigate('CompleteProfile', {
+      data: data,
+      comingFrom: 'savedContact',
+      timeline: true
+    });
+  }
+  else {
+
+    ContactsModule.getContactByPhoneNumberFromFile(
+      phone_num,
+      (contact: any) => {
+        const parsedContact = JSON.parse(contact);
+
+
+        // alert("else part     "+JSON.stringify(parsedContact));
         navigationRef?.current?.navigate('CompleteProfile', {
-          data: data,
+          data: parsedContact,
           comingFrom: 'savedContact',
-          timeline:true
+          timeline: true
         });
+
+
+      },
+      (error: any) => {
+
       }
-      else
-      {
+    );
 
-        ContactsModule.getContactByPhoneNumberFromFile(
-          phone_num,
-          (contact:any) => {
-            const parsedContact = JSON.parse(contact);
-              
+  }
 
-            // alert("else part     "+JSON.stringify(parsedContact));
-            navigationRef?.current?.navigate('CompleteProfile', {
-              data: parsedContact,
-              comingFrom: 'savedContact',
-              timeline:true
-            });
-
-            
-          },
-          (error:any) => {
-            
-          }
-        );
-    
-      }
- 
 
 };
 
 
-const App=()=>{
+const App = () => {
 
   const [greeting, setGreeting] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -374,19 +386,19 @@ const App=()=>{
 
           const parsedData = JSON.parse(event.message);
           console.log('Parsed Event Data:', parsedData);
-          navigationRef?.current?.navigate('CompleteProfile', { data: parsedData, comingFrom: 'savedContact',  timeline: false,});
-        
+          navigationRef?.current?.navigate('CompleteProfile', { data: parsedData, comingFrom: 'savedContact', timeline: false, });
 
-        });  
+
+        });
 
         const subscription2 = DeviceEventEmitter.addListener('AddContactButtonClick', event => {
           const parsedData = JSON.parse(event.message);
           console.log('MyProfileButtonClick:', parsedData.phone_number);
 
-          navigationRef?.current?.navigate('CreateContact',{data:parsedData.phone_number});
-        });  
-        
-        
+          navigationRef?.current?.navigate('CreateContact', { data: parsedData.phone_number });
+        });
+
+
       } catch (error) {
         console.error("Failed to get intent:", error);
       } finally {
@@ -399,38 +411,34 @@ const App=()=>{
 
   if (loading) {
     return (
-      <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center',backgroundColor:'trasparent' }}>
-        {/* <ActivityIndicator size="large" color="#0000ff" /> */}
+      <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: 'transparent' }}>
+        {/* <ActivityIndicator size="large" color={Colors.hex_0000ff} /> */}
       </View>
     );
   }
 
-
   return (
-    <GestureHandlerRootView style={{ flex: 1 }}>
-       <ErrorBoundary>
-
-    <Provider store={store}>
-
-    <NetworkStatus />
-      <StackNavigator ref={navigatorRef => {
-            NavigationService.setTopLevelNavigator(navigatorRef);
-          }}/>
-      <FlashMessage
-        position={'center'}
-        floating={true}
-        duration={2000}
-        style={mainStyle.flashMessage}
-        textStyle={mainStyle.flashTitle} />  
-     {/* <NotificationPopup /> */}
-    </Provider>
-    </ErrorBoundary>
-
-    </GestureHandlerRootView>
+    <SafeAreaProvider>
+      <GestureHandlerRootView style={{ flex: 1 }}>
+        <ErrorBoundary>
+          <Provider store={store}>
+            <NetworkStatus />
+            <StackNavigator />
+            <FlashMessage
+              position={'center'}
+              floating={true}
+              duration={2000}
+              style={mainStyle.flashMessage}
+              textStyle={mainStyle.flashTitle} />
+            {/* <NotificationPopup /> */}
+          </Provider>
+        </ErrorBoundary>
+      </GestureHandlerRootView>
+    </SafeAreaProvider>
   );
 }
 
-export default App
+export default App;
 
 
 // import React, {useEffect, useState} from 'react';
@@ -841,7 +849,7 @@ export default App
 //           alignItems: 'center',
 //           backgroundColor: 'trasparent',
 //         }}>
-//         {/* <ActivityIndicator size="large" color="#0000ff" /> */}
+//         {/* <ActivityIndicator size="large" color={Colors.hex_0000ff} /> */}
 //       </View>
 //     );
 //   }

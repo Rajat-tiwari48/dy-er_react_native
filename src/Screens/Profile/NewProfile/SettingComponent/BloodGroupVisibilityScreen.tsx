@@ -1,6 +1,8 @@
 import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { useForm, Controller } from 'react-hook-form';
+import Colors from "../../../../Theme/Colors";
+import { fontSize } from "../../../../Theme/Fonts";
 
 type FormData = {
   visibility: string;
@@ -69,18 +71,18 @@ const BloodGroupVisibilityScreen = ({ navigation }: any) => {
 const styles = StyleSheet.create({
   overlay: {
     flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.5)',
+    backgroundColor: Colors.rgba_0_0_0_05,
     justifyContent: 'center',
     alignItems: 'center',
   },
   card: {
-    backgroundColor: '#fff',
+    backgroundColor: Colors.hex_fff,
     borderRadius: 16,
     width: '80%',
     padding: 20,
   },
   title: {
-    fontSize: 16,
+    fontSize: fontSize.font16,
     fontWeight: '600',
     marginBottom: 16,
   },
@@ -91,26 +93,26 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
   },
   optionText: {
-    fontSize: 14,
-    color: '#222',
+    fontSize: fontSize.font14,
+    color: Colors.hex_222,
   },
   radioOuter: {
     width: 20,
     height: 20,
     borderRadius: 10,
     borderWidth: 1.5,
-    borderColor: '#ccc',
+    borderColor: Colors.hex_ccc,
     alignItems: 'center',
     justifyContent: 'center',
   },
   radioOuterActive: {
-    borderColor: '#000',
+    borderColor: Colors.hex_000,
   },
   radioInner: {
     width: 10,
     height: 10,
     borderRadius: 5,
-    backgroundColor: '#000',
+    backgroundColor: Colors.hex_000,
   },
   btnContainer: {
     flexDirection: 'row',
@@ -126,18 +128,18 @@ const styles = StyleSheet.create({
   },
   cancelBtn: {
     borderWidth: 1,
-    borderColor: '#000',
-    backgroundColor: '#fff',
+    borderColor: Colors.hex_000,
+    backgroundColor: Colors.hex_fff,
   },
   submitBtn: {
-    backgroundColor: '#000',
+    backgroundColor: Colors.hex_000,
   },
   cancelText: {
-    color: '#000',
+    color: Colors.hex_000,
     fontWeight: '500',
   },
   submitText: {
-    color: '#fff',
+    color: Colors.hex_fff,
     fontWeight: '500',
   },
 });

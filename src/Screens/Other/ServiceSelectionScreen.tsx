@@ -3,36 +3,49 @@ import {
   View,
   Text,
   TouchableOpacity,
-  Image,
   StyleSheet,
   FlatList,
-  Pressable,
   ActivityIndicator,
+  SafeAreaView,
+  Dimensions,
 } from 'react-native';
 import {useNavigation, useRoute} from '@react-navigation/native';
-import {colors, fontSize, fontType, Icons, matrics, url} from '../../Theme';
-import {CustomButton, ProfileImage} from '../../Component';
-import FastImage from 'react-native-fast-image';
+import {colors, fontType, url} from '../../Theme'; 
+import {ProfileImage} from '../../Component';
 import axios from 'axios';
 import {BASE_URL} from '../../Utils/ApiConfig';
 import {useSelector} from 'react-redux';
-import moment from 'moment';
-import {showMessage} from '../../Utils';
 import NoserviceFound from '../../Component/PopUp/NoserviceFound';
+import Colors from "../../Theme/Colors";
+import { fontSize } from "../../Theme/Fonts";
+import { getServiceImage } from '../../Utils/ServiceImageMapping';
 
 const ServiceSelectionScreen = () => {
   const navigation: any = useNavigation();
+  const route: any = useRoute();
+  const userData = useSelector((state: any) => state.user.userData);
+
+  // 1️⃣ Get params
+  const {searchText} = route.params || {};
+
+  // 2️⃣ State
+  const [keyword, setKeyword] = useState(searchText || '');
   const [services, setServices] = useState([]);
   const [selectedService, setSelectedService] = useState<any>(null);
   const [loading, setLoading] = useState(true);
-  const userData = useSelector((state: any) => state.user.userData);
   const [calls, setCalls] = useState({keyword: '', time: '', _id: ''});
   const [isnoServiceFound, setNoServiceFound] = useState(false);
-  const [searchText, setSearchText] = useState('');
-  const route = useRoute<any>();
 
-   const fetchServices = async (query: string) => {
-    
+  // 3️⃣ Update keyword based on Search Text initially
+  useEffect(() => {
+    if (searchText) {
+      setKeyword(searchText);
+    }
+  }, [searchText]);
+
+  // 4️⃣ API Logic
+  useEffect(() => {
+    const fetchServices = async () => {
       try {
         const response = await axios.get(BASE_URL + 'getFeedbackServices', {
           headers: {
@@ -41,176 +54,170 @@ const ServiceSelectionScreen = () => {
             'bearer-token': userData?.token,
           },
         });
-        console.log('ressss', JSON.stringify(response.data.data));
 
-        setServices(response.data.data.calls);
+        const allServices = response.data.data.calls || [];
+        setServices(allServices);
         setCalls(response.data.data);
 
-        // If no services are available, navigate to NextScreen
+        // --- UPDATED LOGIC: Set Keyword to Category ---
+        if (allServices.length > 0) {
+            const firstCategory = allServices[0]?.details?.category;
+            if (firstCategory) {
+                setKeyword(firstCategory);
+            }
+        }
+        // ---------------------------------------------
+
+        // Keep original condition
         if (Object.values(response.data.data).length === 0) {
-          console.log('No services found, navigating...');
-          navigation.replace('MasterSearch', {tab: 'master'});
+          navigation.replace('MasterSearch', {
+            tab: 'master',
+            searchText: searchText || '',
+          });
         }
       } catch (error) {
         console.error('Error fetching services:', error);
-        navigation.replace('MasterSearch', {tab: 'master'});
+        navigation.replace('MasterSearch', {
+          tab: 'master',
+          searchText: searchText || '',
+        });
       } finally {
         setLoading(false);
       }
     };
 
-useEffect(() => {
-    if (route.params?.searchText) {
-      const query = route.params.searchText;
-      setSearchText(query);
-      fetchServices(query);
-    } else {
-      // If came here without text, maybe fetch all or empty
-      fetchServices('');
-    }
-  }, [route.params?.searchText]);
+    fetchServices();
+  }, []);
 
-  const renderItem = ({item, index}: any) => {
-    console.log('render itemm==> ', JSON.stringify(item));
+  // --- Handlers ---
+
+  const handleNext = () => {
+    if (selectedService) {
+      navigation.replace('ReviewScreen', {
+        selectedService: selectedService,
+        _id: calls._id,
+      });
+    }
+  };
+
+  const handleAskMeLater = () => {
+    navigation.replace('MasterSearch', {
+      tab: 'master',
+      searchText: searchText || '',
+    });
+  };
+
+  const submitRejection = () => {
+    setNoServiceFound(true);
+  };
+
+  // --- Render Item (Updated Dimensions) ---
+  const renderItem = ({item}: any) => {
     const isSelected = selectedService?.id === item.id;
+    const distance = '15.64 km away'; 
+
+    let imageSource = {uri: url.ImageURL + item.details.profile};
+    if (item.details.category) {
+      const localImg = getServiceImage(item.details.category);
+      if (localImg) imageSource = localImg;
+    }
 
     return (
-      <CustomButton
+      <TouchableOpacity
         onPress={() => setSelectedService(item)}
-        style={styles.resultCard}>
-        <Pressable>
-          <ProfileImage
-            source={{
-              uri: url.ImageURL + item.details.profile,
-            }}
-          />
-        </Pressable>
-        <View style={styles.resultCenterView}>
-          <Text style={styles.resultUsername}>{item.details.buisnessname}</Text>
-
-          <Text style={styles.categoryText}>
-            {item.details.category}   •   {'201 km away'}
-          </Text>
-          <View style={styles.ratingContainer}>
-            <Text style={styles.rating}>{'4'} ★</Text>
-            <Text style={styles.reviews}>
-              ({'202'}
-              {isSelected})
-            </Text>
+        activeOpacity={0.8}
+        // Apply specific dimensions: Width 310, Height 64
+        style={[
+            styles.itemRow, 
+            isSelected && styles.itemRowSelected
+        ]}>
+        
+        {/* Radio Button */}
+        <View style={styles.radioContainer}>
+          <View style={[styles.radioOuter, isSelected && styles.radioOuterSelected]}>
+            {isSelected && <View style={styles.radioInner} />}
           </View>
         </View>
 
-        <View style={styles.radioButton}>
-          {isSelected && <View style={styles.radioButtonInner} />}
+        {/* Image */}
+        <ProfileImage
+          source={imageSource}
+          style={styles.cardImage}
+          imageStyle={styles.cardImage}
+        />
+
+        {/* Text Content */}
+        <View style={styles.textContainer}>
+          <Text style={styles.businessName} numberOfLines={1}>
+            {item.details.buisnessname || 'Business Name'}
+          </Text>
+          <Text style={styles.categoryText} numberOfLines={1}>
+            {item.details.category || 'Service'} • {distance}
+          </Text>
         </View>
-      </CustomButton>
+      </TouchableOpacity>
     );
   };
 
-  const submitRejection = async () => {
-    const requestBody = {
-      review: '',
-      businessUserId: '',
-      rating: '',
-      trackId: calls._id,
-      status: 'rejected',
-    };
-
-    console.log('req', JSON.stringify(requestBody));
-
-    try {
-      const response = await axios.post(
-        BASE_URL + 'createRating',
-        requestBody,
-        {
-          headers: {
-            Accept: 'application/json',
-            'Content-Type': 'application/json',
-            'bearer-token': userData?.token,
-          },
-        },
-      );
-      console.log('response', JSON.stringify(response));
-
-      if (response.status === 200) {
-        // setSubmitDone(true);
-
-        setNoServiceFound(true);
-      } else {
-        showMessage('Error', response.data.message || 'Something went wrong.');
-        // Alert.alert("Error", response.data.message || "Something went wrong.");
-      }
-    } catch (error) {
-      showMessage('Error' + 'Network error. Please try again.');
-      // Alert.alert("Error", "Network error. Please try again.");
-    } finally {
-      setLoading(false);
-    }
-  };
-
   return (
-    <View
-      style={[
-        styles.container,
-        {backgroundColor: loading ? '#fff' : '#1E1E1E'},
-      ]}>
-      {/* Show loading indicator while fetching data */}
-      {loading ? (
-        <ActivityIndicator size="large" color="black" style={styles.loader} />
-      ) : (
-        <>
-          <View style={styles.header}>
-            <Text style={styles.headerText}>You Last Called For</Text>
-            <Text style={styles.serviceName}>
-              "{calls.keyword.charAt(0).toUpperCase() + calls.keyword.slice(1)}"
-            </Text>
-            {/* <Text style={styles.serviceInfo}>{moment.utc(calls.time).tz("Asia/Kolkata")moment(calls.time).format('MMMM D, YYYY h:mm A')}</Text> */}
-          </View>
+    <SafeAreaView style={styles.safeArea}>
+      <View style={styles.overlayContainer}>
+        {loading ? (
+          <ActivityIndicator size="large" color={Colors.hex_fff} />
+        ) : (
+          // Card Width: 342, Padding 16
+          <View style={styles.modalCard}>
+            
+            {/* Header Text */}
+            <View style={{marginBottom: 24}}>
+                <Text style={styles.titleText}>
+                You last called following businesses for{'\n'}
+                <Text style={styles.boldTitle}>"{keyword}"</Text>
+                </Text>
 
-          <View style={styles.card}>
-            <Text style={styles.sectionTitle}>Whose Service You Used:</Text>
+                <Text style={styles.subtitleText}>
+                Select whose services you availed:
+                </Text>
+            </View>
 
             {/* Service List */}
-            <View
-              style={{
-                backgroundColor: '#F5F7F6',
-                padding: '5%',
-                marginTop:'5%',
-                borderRadius: 20,
-              }}>
+            <View style={styles.listContainer}>
               <FlatList
                 data={services}
                 keyExtractor={(item: any) => item.id.toString()}
                 renderItem={renderItem}
+                showsVerticalScrollIndicator={false}
+                // Separator logic via styles marginBottom
               />
-              <TouchableOpacity
-                style={{marginTop: '4%'}}
-                onPress={() => submitRejection()}>
-                <Text style={styles.notFoundText}>
-                  Desired Service Not Found
-                </Text>
-              </TouchableOpacity>
             </View>
 
-            {/* Service Not Found Link */}
-
-            {/* Next Button */}
-            <TouchableOpacity
-              style={styles.nextButton}
-              onPress={() => {
-                if (selectedService) {
-                  navigation.replace('ReviewScreen', {
-                    selectedService: selectedService,
-                    _id: calls._id,
-                  });
-                }
-              }}
-              disabled={!selectedService}>
-              <Text style={styles.nextButtonText}>NEXT</Text>
+            {/* Desired Service Not Found */}
+            <TouchableOpacity 
+              style={styles.notFoundButton} 
+              onPress={submitRejection}>
+              <Text style={styles.notFoundText}>Desired service not found!</Text>
             </TouchableOpacity>
+
+            {/* Footer Actions */}
+            <View style={styles.footerRow}>
+              <TouchableOpacity onPress={handleAskMeLater} style={styles.askLaterBtn}>
+                <Text style={styles.askLaterText}>Ask me later</Text>
+              </TouchableOpacity>
+
+              {/* Next Button: Width 186, Height 44, Color #292929 */}
+              <TouchableOpacity 
+                style={[
+                    styles.nextButton, 
+                    !selectedService && {backgroundColor: Colors.hex_ccc} 
+                ]}
+                disabled={!selectedService}
+                onPress={handleNext}>
+                <Text style={styles.nextButtonText}>Next</Text>
+              </TouchableOpacity>
+            </View>
           </View>
-        </>
-      )}
+        )}
+      </View>
 
       <NoserviceFound
         visible={isnoServiceFound}
@@ -218,156 +225,169 @@ useEffect(() => {
           setNoServiceFound(false);
           navigation.replace('MasterSearch', {tab: 'master'});
         }}
-        // onPress={() => sendAsSms(message)}
       />
-    </View>
+    </SafeAreaView>
   );
 };
 
 export default ServiceSelectionScreen;
 
 const styles = StyleSheet.create({
-  container: {
+  safeArea: {
     flex: 1,
-    backgroundColor: '#1E1E1E',
-    alignItems: 'center',
+    backgroundColor: 'transparent', 
   },
-  header: {
+  overlayContainer: {
+    flex: 1,
+    justifyContent: 'center',
     alignItems: 'center',
-    marginBottom: '10%',
-    marginTop: '25%',
+    paddingHorizontal: 16,
+    backgroundColor: Colors.hex_0000007A, // Opacity background as requested
   },
-  radioButton: {
+  
+  // --- CARD STYLES ---
+  modalCard: {
+    width: 342,
+    backgroundColor: Colors.hex_fff,
+    borderRadius: 16,
+    padding: 16,
+    // Gap is handled via margins in children for compatibility
+  },
+  
+  // Text Styles
+  titleText: {
+    fontSize: fontSize.font16,
+    color: Colors.hex_333,
+    fontFamily: fontType.NunitoRegular,
+    marginBottom: 8,
+    lineHeight: 22,
+  },
+  boldTitle: {
+    fontFamily: fontType.NunitoBold,
+    fontWeight: 'bold',
+    color: Colors.hex_000,
+  },
+  subtitleText: {
+    fontSize: fontSize.font14,
+    color: Colors.hex_666,
+    fontFamily: fontType.NunitoRegular,
+  },
+
+  // List Styles
+  listContainer: {
+    maxHeight: 250, 
+    marginBottom: 24, // Gap 24
+  },
+
+  // --- ITEM STYLES (Width 310, Height 64) ---
+  itemRow: {
+    width: 310,
+    height: 64,
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: Colors.hex_fff, 
+    borderRadius: 16,
+    padding: 12,
+    marginBottom: 12, // Gap 12
+    borderWidth: 1,
+    borderColor: Colors.hex_E5E5E5, // Default light border
+  },
+  itemRowSelected: {
+    borderColor: Colors.hex_000, // Highlight border when selected
+    backgroundColor: Colors.hex_f9f9f9,
+  },
+  
+  // Radio
+  radioContainer: {
+    marginRight: 12,
+  },
+  radioOuter: {
     width: 20,
     height: 20,
     borderRadius: 10,
     borderWidth: 2,
-    borderColor: 'black',
+    borderColor: Colors.hex_d9d9d9,
     alignItems: 'center',
     justifyContent: 'center',
-    marginRight: 10,
   },
-  radioButtonInner: {
-    width: 12,
-    height: 12,
-    borderRadius: 6,
-    backgroundColor: 'black',
+  radioOuterSelected: {
+    borderColor: Colors.hex_000,
   },
-  loader: {
-    marginTop: '100%',
+  radioInner: {
+    width: 10,
+    height: 10,
+    borderRadius: 5,
+    backgroundColor: Colors.hex_000,
   },
-  serviceImage: {
-    width: 50,
-    height: 50,
-    borderRadius: 10,
-    marginHorizontal: '5%',
+
+  // Image & Text
+  cardImage: {
+    width: 40,
+    height: 40,
+    borderRadius: 8,
+    marginRight: 12,
   },
-  headerText: {
-    color: '#D3D3D3',
-    fontSize: 14,
-    fontFamily: 'Nunito-Regular',
-  },
-  serviceName: {
-    fontSize: 18,
-    fontFamily: 'Nunito-Bold',
-    color: 'white',
-    marginTop: 5,
-  },
-  serviceInfo: {
-    fontSize: 12,
-    fontFamily: 'Nunito-Regular',
-    color: '#D3D3D3',
-    marginTop: '3%',
-  },
-  card: {
-    backgroundColor: 'white',
-    width: '100%',
-    padding: 20,
-    borderTopRightRadius: 40,
-    borderTopLeftRadius:40,
-    alignContent: 'center',
-    shadowColor: '#000',
-    shadowOpacity: 0.1,
-    shadowRadius: 10,
-    elevation: 5,
+  textContainer: {
     flex: 1,
   },
-  resultCenterView: {
-    flex: 1,
-  },
-  resultUsername: {
-    color: colors.pureBlack,
+  businessName: {
     fontSize: fontSize.font14,
     fontFamily: fontType.NunitoBold,
+    color: Colors.hex_000,
+    marginBottom: 2,
   },
   categoryText: {
-    color: colors.dimBlack,
     fontSize: fontSize.font11,
-    fontFamily: fontType.NunitoBold,
-    marginVertical: '3%',
+    fontFamily: fontType.NunitoRegular,
+    color: Colors.hex_666,
   },
-  ratingContainer: {
-    flexDirection: 'row',
+
+  // Not Found Button
+  notFoundButton: {
+    width: '100%',
+    paddingVertical: 14,
+    borderRadius: 30,
+    borderWidth: 1,
+    borderColor: Colors.hex_E5E5E5,
     alignItems: 'center',
-    marginTop: 5,
+    justifyContent: 'center',
+    marginBottom: 24, // Gap 24
   },
-  rating: {
-    backgroundColor: '#000',
-    color: 'white',
-    fontSize: fontSize.font10,
-    paddingVertical: 2,
-    paddingHorizontal: 8,
-    borderRadius: 10,
-    fontWeight: 'bold',
-    overflow: 'hidden',
-  },
-  reviews: {
-    fontSize: fontSize.font12,
-    color: '#6C757D',
-    marginLeft: 5,
-  },
-
-  //SearchResultList
-  resultCard: {
-    backgroundColor: '#fff',
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginHorizontal: (matrics.screenAverage * 0.5) / 100,
-    padding: (matrics.screenAverage * 2) / 100,
-    paddingLeft: 0,
-    marginTop: '3%',
-    borderRadius: (matrics.screenAverage * 4) / 100,
-    flex: 1,
-  },
-
-  sectionTitle: {
-    fontSize: 16,
-    fontFamily: 'Nunito-Bold',
-    color: 'black',
-    textAlign: 'center',
-    marginBottom: 10,
-  },
-
   notFoundText: {
-    fontSize: 14,
-    fontFamily: 'Nunito-Regular',
-    color: '#929292',
-    textDecorationLine: 'underline',
-    marginVertical: 10,
-    textAlign: 'center',
+    fontSize: fontSize.font14,
+    color: Colors.hex_333,
+    fontFamily: fontType.NunitoRegular,
   },
-  nextButton: {
-    backgroundColor: 'black',
-    paddingVertical: '3.5%',
-    paddingHorizontal: '7%',
-    borderRadius: 15,
-    marginHorizontal: '30%',
+
+  // Footer
+  footerRow: {
+    flexDirection: 'row',
     alignItems: 'center',
-    marginTop: '10%',
+    justifyContent: 'space-between',
+  },
+  askLaterBtn: {
+    flex: 1,
+    alignItems: 'center',
+  },
+  askLaterText: {
+    fontSize: fontSize.font15,
+    color: Colors.hex_333,
+    fontFamily: fontType.NunitoRegular,
+    textDecorationLine: 'underline',
+  },
+  
+  // --- NEXT BUTTON (Width 186, Height 44) ---
+  nextButton: {
+    width: 186,
+    height: 44,
+    backgroundColor: Colors.hex_292929, // Specified Color
+    borderRadius: 16,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   nextButtonText: {
-    color: colors.lightWhite,
-    fontSize: fontSize.font18,
-    fontFamily: fontType.NunitoRegular,
+    color: Colors.hex_fff,
+    fontSize: fontSize.font16,
+    fontFamily: fontType.NunitoBold,
   },
 });

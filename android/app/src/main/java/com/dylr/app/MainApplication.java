@@ -1,6 +1,8 @@
 package com.dylr.app;
 
 import android.app.Application;
+import android.content.Context;
+
 
 import com.facebook.react.PackageList;
 import com.facebook.react.ReactApplication;
@@ -90,29 +92,44 @@ public class MainApplication extends Application implements ReactApplication {
     return mReactNativeHost;
   }
 
-  @Override
-  public void onCreate() {
-    super.onCreate();
+ 
+@Override
+public void onCreate() {
+  super.onCreate();
 
-      ReactInstanceManager reactInstanceManager = mReactNativeHost.getReactInstanceManager();
-      ReactApplicationContext reactContext = (ReactApplicationContext) reactInstanceManager.getCurrentReactContext();
-      if (reactContext != null) {
-          TokenModule.setReactContext(reactContext);
-      }
-    RNBranchModule.enableLogging();
-    RNBranchModule.getAutoInstance(this);
-    SoLoader.init(this, /* native exopackage */ false);
-    if (BuildConfig.IS_NEW_ARCHITECTURE_ENABLED) {
-      // If you opted-in for the New Architecture, we load the native entry point for this app.
-      DefaultNewArchitectureEntryPoint.load();
-    }
-    ReactNativeFlipper.initializeFlipper(this, getReactNativeHost().getReactInstanceManager());
-
-
+  ReactInstanceManager reactInstanceManager = mReactNativeHost.getReactInstanceManager();
+  ReactApplicationContext reactContext =
+      (ReactApplicationContext) reactInstanceManager.getCurrentReactContext();
+  if (reactContext != null) {
+    TokenModule.setReactContext(reactContext);
   }
-    public ReactInstanceManager getReactInstanceManager() {
-        return mReactNativeHost.getReactInstanceManager();
+
+  RNBranchModule.enableLogging();
+  RNBranchModule.getAutoInstance(this);
+
+  SoLoader.init(this, /* native exopackage */ false);
+
+  if (BuildConfig.IS_NEW_ARCHITECTURE_ENABLED) {
+    DefaultNewArchitectureEntryPoint.load();
+  }
+
+  // ✅ Flipper (DEBUG only, reflection-safe)
+  if (BuildConfig.DEBUG) {
+    try {
+      Class<?> flipperClass = Class.forName("com.dylr.app.ReactNativeFlipper");
+      flipperClass
+          .getMethod(
+              "initializeFlipper",
+              Context.class,
+              ReactInstanceManager.class
+          )
+          .invoke(null, this, getReactNativeHost().getReactInstanceManager());
+    } catch (Exception e) {
+      e.printStackTrace();
     }
+  }
+}
+
 
    public void setCallLogModule(CallLogModule module) {
         this.callLogModule = module;

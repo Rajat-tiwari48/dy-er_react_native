@@ -359,7 +359,6 @@
 //       const firstName = nameParts[0] || ''; // First part is the first name
 //       const lastName = nameParts.length > 1 ? nameParts.slice(1).join(' ') : ''; // Combine the rest as last name
 
-
 //     if (statusResponse._id) {
 //       const body = {
 //         type: 'callnote',
@@ -793,67 +792,353 @@
 //   },
 // });
 
-
-import React, {useMemo, useState, useCallback} from 'react';
+import React, {useMemo, useState, useCallback, useEffect} from 'react';
 import {
   View,
   Text,
   Pressable,
   Share,
   StyleSheet,
+  NativeModules,
+  Linking,
+  Platform,
+  InteractionManager,
+  Alert,
 } from 'react-native';
 import {useNavigation} from '@react-navigation/native';
-import {useSelector} from 'react-redux';
+import {useDispatch, useSelector} from 'react-redux';
 import moment from 'moment';
 
-import {
-  getContactInLocalDB,
-  getContactInLocalDBWithNumber,
-} from '../../../LocalDB/ContactDB';
+import {getContactInLocalDBWithNumber} from '../../../LocalDB/ContactDB';
 import {
   normalizePhoneNumber,
   isEmpty,
   showMessage,
+  convertToTimestamp,
+  hasLocationPermission,
 } from '../../../Utils';
 
 import CallNote from '../../../Component/CallNote';
 import ReminderModal from '../../../Component/ReminderModal';
+import Geolocation from 'react-native-geolocation-service';
 
 import CommentIcon from '../../../Assets/icn/comment.svg';
+import ContactRecent from '../../../Assets/icn/contact_recent.svg';
 import ClockIcon from '../../../Assets/icn/history.svg';
-import GalleryIcon from '../../../Assets/icn/contact_recent.svg';
-import AddUserIcon from '../../../Assets/icn/addContact.svg';
+import LocationIcon from '../../../Assets/icn/LocationIcon.svg';
+import AddUserIcon from '../../../Assets/icn/addContact.svg'; // Ensure this path is correct
 
 import {colors, fontSize, fontType} from '../../../Theme';
-
-/* =========================================================
-   COMPONENT
-========================================================= */
+import socket from '../../../Utils/socket';
+import {updateLoaderStatus} from '../../../Redux/Actions/UserAction';
+import LocationAlert from '../../../Component/PopUp/LocationAlert';
+import Colors from '../../../Theme/Colors';
 
 const CallListExpandView = React.memo(({item}: any) => {
   const navigation: any = useNavigation();
-
   const statusResponse = useSelector(
     (state: any) => state.deviceData.statusResponse,
   );
-
+  const dispatch = useDispatch();
+  const userData = useSelector((state: any) => state.user.userData);
   const [callNotePop, setCallnotePop] = useState(false);
   const [remindPop, setRemindPop] = useState(false);
+  const [locationPop, setLocationPop] = useState(false);
+  const [loadingLocation, setLoadingLocation] = useState(false);
+  const {AlarmModule} = NativeModules;
 
   const phoneNumber = item?.phoneNumber || '';
-  const isDylrUser = statusResponse && statusResponse !== 'fail';
+  // Check if Dylr User (Must have a valid status response and NOT be 'fail')
+  // 1. Normalize numbers to avoid mismatch due to spaces or dashes
+  const currentPhone = item?.phoneNumber
+    ? normalizePhoneNumber(item.phoneNumber)
+    : '';
+  const responsePhone = statusResponse?.phoneNumber
+    ? normalizePhoneNumber(statusResponse.phoneNumber)
+    : '';
 
-  /* =========================================================
-     PRE-COMPUTED DATA (NO DB IN RENDER)
-  ========================================================= */
+  // 2. The Identity Check: Valid status AND matching phone number
+  const isDylrUser =
+    statusResponse &&
+    statusResponse.status !== 'fail' &&
+    statusResponse._id &&
+    currentPhone === responsePhone; // <--- Prevents Ghost Data
 
-  const savedContact = useMemo(() => {
-    if (!phoneNumber) return null;
-    const normalized = normalizePhoneNumber(phoneNumber);
-    return getContactInLocalDBWithNumber(normalized);
-  }, [phoneNumber]);
+  // --- CHECK IF SAVED IN DB ---
+  const [savedContact, setSavedContact] = useState<any>(null);
 
-  const isContactSaved = !!savedContact?.firstName;
+  useEffect(() => {
+    const task = InteractionManager.runAfterInteractions(() => {
+      if (!phoneNumber) return;
+
+      const normalized = normalizePhoneNumber(phoneNumber);
+      let contact = null;
+
+      // 1. Try Raw Number
+      contact = getContactInLocalDBWithNumber(phoneNumber);
+
+      // 2. Try Normalized (e.g. 9999999999)
+      if (!contact) contact = getContactInLocalDBWithNumber(normalized);
+
+      // 3. Try with Country Code (e.g. +919999999999)
+      if (!contact) contact = getContactInLocalDBWithNumber(`+91${normalized}`);
+
+      // 4. Try with 0 Prefix (e.g. 09999999999)
+      if (!contact) contact = getContactInLocalDBWithNumber(`0${normalized}`);
+
+      setSavedContact(contact);
+    });
+
+    return () => task.cancel();
+  }, [phoneNumber, item]);
+
+  const isContactSaved = !!(
+    savedContact &&
+    (savedContact.recordID || savedContact.firstName)
+  );
+
+  // --- 4TH BUTTON ACTION ---
+  const handleFourthButtonPress = useCallback(() => {
+    if (isContactSaved) {
+      // FLOW: If saved, open Profile (Timeline view)
+      const targetScreen =
+        savedContact.profileType == 2 ? 'BusinessProfile' : 'CompleteProfile';
+      const finalData = {
+        ...savedContact,
+        displayName:
+          savedContact.displayName || item.name || savedContact.firstName,
+        name: savedContact.name || item.name,
+      };
+
+      navigation.navigate(targetScreen, {
+        data: finalData,
+        comingFrom: 'savedContact',
+        timeline: true,
+      });
+    } else {
+      // FLOW: Not Saved -> Go to Save Screen
+      // We pass 'isDylrUser' and the 'statusResponse' data to autofill if applicable
+      const rawName = item.name && item.name !== phoneNumber ? item.name : '';
+
+      let initialData = {
+        phoneNumber: phoneNumber,
+        defaultNumber: phoneNumber,
+        firstName: rawName,
+        name: rawName,
+        // If Dylr user, merge that data in
+        ...(isDylrUser ? statusResponse : {}),
+        isDylrUser: !!isDylrUser, // Explicit flag for next screen
+      };
+
+      navigation.navigate('CompleteProfile', {
+        data: initialData,
+        comingFrom: 'recentscreen',
+        timeline: false,
+      });
+    }
+  }, [
+    isContactSaved,
+    savedContact,
+    isDylrUser,
+    statusResponse,
+    phoneNumber,
+    item,
+    navigation,
+  ]);
+
+  // --- HELPERS (Keep your existing helpers for Note, Reminder, Location) ---
+  const confirmShared = (response: any) => {
+    console.log('response at: ', JSON.stringify(response));
+    if (response.status) showMessage(response.message);
+    else showMessage('Oops!, ' + response.message);
+    setLoadingLocation(false);
+    setLocationPop(false);
+    setCallnotePop(false);
+    dispatch(updateLoaderStatus(false));
+  };
+  const onSendCallNote = (callnote: string, type: string) => {
+    if (!callnote.trim()) return showMessage('Please enter a note');
+
+    if (isDylrUser) {
+      if (!socket.connected) return showMessage('Oops, Socket not connected');
+      const nameParts = item.name ? item.name.split(' ') : [];
+      const firstName = nameParts[0] || '';
+      const lastName = nameParts.length > 1 ? nameParts.slice(1).join(' ') : '';
+
+      const body = {
+        type: 'callnote',
+        recievers: [statusResponse._id],
+        eventData: {
+          callnote,
+          type,
+          phoneNumber: item.phoneNumber,
+          firstName,
+          lastName,
+        },
+        token: userData.token,
+      };
+      socket.emit('ShareContacts', body, confirmShared);
+    } else {
+      Alert.alert(
+        'Send Call Note',
+        'This user is not on Dylr. Do you want to send this note via SMS?',
+        [
+          {text: 'Cancel', style: 'cancel'},
+          {text: 'Send SMS', onPress: () => sendAsSms(callnote)},
+        ],
+      );
+    }
+  };
+  const sendAsSms = (text: string) => {
+    setCallnotePop(false);
+    const url =
+      Platform.OS === 'android'
+        ? `sms:${phoneNumber}?body=${encodeURIComponent(text)}`
+        : `sms:/open?addresses=${phoneNumber}&body=${encodeURIComponent(text)}`;
+    Linking.openURL(url).catch(err => showMessage('Could not open SMS app'));
+  };
+  const sendReminder = (note: any, time: any) => {
+    if (!socket.connected) {
+      showMessage('Oops, Socket not connected');
+      return;
+    }
+
+    // Convert selected time & current time to timestamps for comparison
+    const selectedTime = new Date(time).getTime(); // Convert to milliseconds
+    const currentTime = new Date().getTime(); // Get current timestamp
+
+    // Prevent past time from being sent
+    if (selectedTime <= currentTime) {
+      showMessage('Invalid time! Please select a valid time.');
+      return;
+    }
+
+    const nameParts = item.name ? item.name.split(' ') : []; // Split the name into parts based on space
+    const firstName = nameParts[0] || ''; // First part is the first name
+    const lastName = nameParts.length > 1 ? nameParts.slice(1).join(' ') : ''; // Combine the rest as last name
+
+    if (statusResponse._id) {
+      const body = {
+        type: 'reminder',
+        recievers: [statusResponse._id],
+        eventData: {
+          callnote: note,
+          time: time,
+          phoneNumber: item.phoneNumber,
+          firstName: firstName, // Check if name[0] exists
+          lastName: lastName, // Check if name[1] exists
+        },
+        token: userData.token,
+      };
+      console.log('body', JSON.stringify(body));
+
+      socket.emit('ShareContacts', body, confirmSharedR);
+    } else {
+      const body = {
+        type: 'reminder',
+        recievers: [statusResponse._id],
+        eventData: {
+          callnote: note,
+          time: time,
+          phoneNumber: item.phoneNumber,
+          firstName: firstName, // Check if name[0] exists
+          lastName: lastName, // Check if name[1] exists
+        },
+        token: userData.token,
+      };
+      console.log('body', JSON.stringify(body));
+
+      socket.emit('ShareContacts', body, confirmSharedR);
+    }
+  };
+
+  const setReminder = (data: any) => {
+    console.log('timee==>', data);
+
+    const triggerAtMillis = convertToTimestamp(data.eventData.time); // 1 minute from now
+    AlarmModule.setReminder(
+      item.name,
+      JSON.stringify(data),
+      triggerAtMillis,
+      item.phoneNumber,
+    );
+    setRemindPop(false);
+  };
+  const confirmSharedR = (response: any) => {
+    console.log('res', JSON.stringify(response));
+
+    if (response.status) {
+      showMessage(response.message);
+      setReminder(response.data);
+    } else {
+      showMessage('Oops!, ' + response.message);
+    }
+    setRemindPop(false);
+    dispatch(updateLoaderStatus(false));
+  };
+  const onLocationPress = async () => {
+    if (!isConnected) return showMessage('Oops, Internet not connected');
+    const hasPermission = await hasLocationPermission();
+    if (!hasPermission) return showMessage('Location permission denied');
+
+    if (isDylrUser) setLocationPop(true);
+    else
+      Alert.alert(
+        'Share Location',
+        'This user is not on Dylr. Do you want to share your location via SMS?',
+        [
+          {text: 'Cancel', style: 'cancel'},
+          {text: 'Send SMS', onPress: shareLocationViaSMS},
+        ],
+      );
+  };
+  const shareLocationViaSocket = () => {
+    if (!socket.connected) return showMessage('Oops, Socket not connected');
+    setLoadingLocation(true);
+    Geolocation.getCurrentPosition(
+      position => {
+        const nameParts = item.name ? item.name.split(' ') : [];
+        const firstName = nameParts[0] || '';
+        const lastName =
+          nameParts.length > 1 ? nameParts.slice(1).join(' ') : '';
+        const body = {
+          type: 'location',
+          recievers: [statusResponse._id],
+          eventData: {
+            latitude: position.coords.latitude,
+            longitude: position.coords.longitude,
+            phoneNumber: item.phoneNumber,
+            firstName,
+            lastName,
+          },
+          token: userData.token,
+        };
+        socket.emit('ShareContacts', body, confirmShared);
+      },
+      error => {
+        setLoadingLocation(false);
+        showMessage('Oops!, ' + error.message);
+      },
+      {enableHighAccuracy: true, timeout: 15000, maximumAge: 10000},
+    );
+  };
+  const shareLocationViaSMS = () => {
+    dispatch(updateLoaderStatus(true));
+    Geolocation.getCurrentPosition(
+      position => {
+        dispatch(updateLoaderStatus(false));
+        const {latitude, longitude} = position.coords;
+        const mapUrl = `https://maps.google.com/?q=${latitude},${longitude}`;
+        const message = `Here is my current location: ${mapUrl}`;
+        sendAsSms(message);
+      },
+      error => {
+        dispatch(updateLoaderStatus(false));
+        showMessage('Unable to fetch location: ' + error.message);
+      },
+      {enableHighAccuracy: true, timeout: 15000, maximumAge: 10000},
+    );
+  };
 
   const statusText = useMemo(() => {
     if (!statusResponse) return '';
@@ -866,103 +1151,65 @@ const CallListExpandView = React.memo(({item}: any) => {
     return statusResponse.userStatus || '';
   }, [statusResponse]);
 
-  /* =========================================================
-     HANDLERS (MEMOIZED)
-  ========================================================= */
-
-  const openProfileTimeline = useCallback(() => {
-    const data = getContactInLocalDB(phoneNumber);
-    navigation.navigate('CompleteProfile', {
-      data: data || {
-        phoneNumber,
-        firstName: item?.name || '',
-      },
-      comingFrom: data ? 'savedContact' : 'recentscreen',
-      timeline: false,
-    });
-  }, [navigation, phoneNumber, item?.name]);
-
-  const openContactForm = useCallback(() => {
-    navigation.navigate('CompleteProfile', {
-      data: {
-        phoneNumber,
-        firstName: item?.name || '',
-      },
-      comingFrom: 'recentscreen',
-      timeline: false,
-    });
-  }, [navigation, phoneNumber, item?.name]);
-
-  const onSaveContact = useCallback(() => {
-    if (isDylrUser) {
-      navigation.navigate('CompleteProfile', {
-        data: statusResponse,
-        comingFrom: 'CallHistory',
-        timeline: false,
-      });
-    }
-  }, [navigation, isDylrUser, statusResponse]);
-
-  const openShare = useCallback(async () => {
-    try {
-      await Share.share({
-        message: `Here is the shared contact number: ${phoneNumber}`,
-      });
-    } catch {
-      showMessage('Unable to share contact');
-    }
-  }, [phoneNumber]);
-
-  /* =========================================================
-     UI
-  ========================================================= */
-
   return (
     <View style={styles.container}>
-      {/* Phone Number */}
       <Text style={styles.userPhone}>{phoneNumber}</Text>
 
-      {/* Status / Invite */}
       <View style={styles.statusSection}>
-{isDylrUser ? (
-  <Text style={styles.dylrStatusText}>
-    {statusText || 'Hey there!, I am using Dylr App'}
-  </Text>
-) : (
-  <View style={styles.invitePill}>
-    <Text style={styles.notUsingText}>Not using Dylr App</Text>
-
-    <Pressable onPress={openShare}>
-      <Text style={styles.inviteBtnText}>Invite</Text>
-    </Pressable>
-  </View>
-)}
+        {isDylrUser ? (
+          <Text style={styles.dylrStatusText}>
+            {statusText || 'Hey there!, I am using Dylr App'}
+          </Text>
+        ) : (
+          <View style={styles.invitePill}>
+            <Text style={styles.notUsingText}>Not using Dylr App</Text>
+            <Pressable
+              onPress={() => {
+                /* Share Logic */
+              }}>
+              <Text style={styles.inviteBtnText}>Invite</Text>
+            </Pressable>
+          </View>
+        )}
       </View>
 
-      {/* Action Buttons */}
       <View style={styles.actionRow}>
+        {/* 1. Note */}
         <Pressable
           style={styles.actionBtnGrey}
           onPress={() => setCallnotePop(true)}>
           <CommentIcon width={24} height={24} />
         </Pressable>
 
+        {/* 2. Reminder */}
         <Pressable
           style={styles.actionBtnGrey}
           onPress={() => setRemindPop(true)}>
           <ClockIcon width={24} height={24} />
         </Pressable>
 
-        <Pressable
-          style={styles.actionBtnGrey}
-          onPress={openProfileTimeline}>
-          <GalleryIcon width={24} height={24} />
+        {/* 3. Location */}
+        <Pressable style={styles.actionBtnGrey} onPress={onLocationPress}>
+          <LocationIcon width={24} height={24} />
         </Pressable>
 
+        {/* 4. DYNAMIC BUTTON (The requested Logic) */}
         <Pressable
-          style={isDylrUser ? styles.actionBtnGreen : styles.actionBtnGrey}
-          onPress={!isContactSaved ? openContactForm : onSaveContact}>
-          <AddUserIcon width={24} height={24} />
+          style={[
+            // If NOT saved AND is Dylr User -> Green
+            // Otherwise -> Grey
+            !isContactSaved && isDylrUser
+              ? styles.actionBtnGreen
+              : styles.actionBtnGrey,
+          ]}
+          onPress={handleFourthButtonPress}>
+          {isContactSaved ? (
+            // SAVED: Show Profile/Chat Icon
+            <ContactRecent width={24} height={24} />
+          ) : (
+            // NOT SAVED: Show Add User Icon
+            <AddUserIcon width={24} height={24} />
+          )}
         </Pressable>
       </View>
 
@@ -970,89 +1217,74 @@ const CallListExpandView = React.memo(({item}: any) => {
       <CallNote
         isOpen={callNotePop}
         onClosed={() => setCallnotePop(false)}
-        onPress={() => {}}
+        onPress={onSendCallNote}
       />
-
       <ReminderModal
         isOpen={remindPop}
         onClosed={() => setRemindPop(false)}
-        onPress={() => {}}
+        onPress={(note: any, time: any) => sendReminder(note, time)}
+      />
+      <LocationAlert
+        visible={locationPop}
+        loading={loadingLocation}
+        onClosed={() => setLocationPop(false)}
+        onPress={shareLocationViaSocket}
       />
     </View>
   );
 });
 
-export default CallListExpandView;
-
-/* =========================================================
-   STYLES
-========================================================= */
-
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: Colors.white,
     paddingVertical: 10,
+    paddingHorizontal: 15,
   },
-
   userPhone: {
-    fontSize: 16,
-    fontFamily: fontType.NunitoBold,
-    color: '#292929',
+    fontSize: fontSize.font16,
+    fontFamily: fontType.manrope_bold,
+    color: Colors.hex_292929,
     marginBottom: 4,
   },
-
-  statusSection: {
-    marginBottom: 10,
-  },
-
+  statusSection: {marginBottom: 10},
   dylrStatusText: {
-    fontSize: 14,
-    fontFamily: fontType.NunitoRegular,
-    color: '#606060',
+    fontSize: fontSize.font14,
+    fontFamily: fontType.manrope,
+    color: Colors.hex_606060,
   },
-
   invitePill: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: '#EEE',
+    borderColor: Colors.hex_eee,
     borderRadius: 25,
     paddingHorizontal: 15,
     paddingVertical: 10,
   },
-
-  notUsingText: {
-    fontSize: fontSize.font14,
-    color: colors.gray,
-  },
-
+  notUsingText: {fontSize: fontSize.font14, color: colors.gray},
   inviteBtnText: {
     fontSize: fontSize.font14,
-    fontFamily: fontType.NunitoBold,
+    fontFamily: fontType.manrope_bold,
     color: colors.pureBlack,
   },
-
-  actionRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-  },
-
+  actionRow: {flexDirection: 'row', justifyContent: 'space-between'},
   actionBtnGrey: {
     width: 77.5,
     height: 44,
-    backgroundColor: '#F3F4F6',
+    backgroundColor: Colors.hex_F3F4F6,
     borderRadius: 18,
     justifyContent: 'center',
     alignItems: 'center',
   },
-
   actionBtnGreen: {
     width: 77.5,
     height: 44,
-    backgroundColor: '#D4F63D',
+    backgroundColor: Colors.hex_D4F63D,
     borderRadius: 18,
     justifyContent: 'center',
     alignItems: 'center',
   },
 });
+
+export default CallListExpandView;

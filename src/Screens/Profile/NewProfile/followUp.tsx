@@ -1,6 +1,8 @@
 import React from "react";
 import { View, ScrollView, StyleSheet, Text, TextInput } from "react-native";
 import FollowUpCard from "./components/FollowUpCard";
+import Colors from "../../../Theme/Colors";
+import { fontSize } from "../../../Theme/Fonts";
 
 const FollowUpScreen = () => {
   const followUps: {
@@ -40,7 +42,7 @@ const FollowUpScreen = () => {
       <TextInput
         placeholder="Search follow-ups"
         style={styles.searchInput}
-        placeholderTextColor="#999"
+        placeholderTextColor={Colors.hex_999}
       />
 
       <ScrollView showsVerticalScrollIndicator={false}>
@@ -55,21 +57,21 @@ const FollowUpScreen = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#F9FAFB",
+    backgroundColor: Colors.hex_F9FAFB,
     padding: 16,
   },
   header: {
-    fontSize: 18,
+    fontSize: fontSize.font18,
     fontWeight: "700",
     marginBottom: 8,
   },
   searchInput: {
-    backgroundColor: "#fff",
+    backgroundColor: Colors.hex_fff,
     borderRadius: 12,
     padding: 10,
     marginBottom: 12,
     borderWidth: 1,
-    borderColor: "#E5E7EB",
+    borderColor: Colors.hex_E5E7EB,
   },
 });
 

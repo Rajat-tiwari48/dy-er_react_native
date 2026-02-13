@@ -1,5 +1,6 @@
 import React, { useRef, useState } from "react";
-import { View, Text, ScrollView, StyleSheet, Pressable, StatusBar, TouchableOpacity,TextInput  } from "react-native"
+import { View, Text, ScrollView, StyleSheet, Pressable, TouchableOpacity,TextInput  } from "react-native"
+import FocusAwareStatusBar from "../../../../../Component/FocusAwareStatusBar";
 import { BottomSheet, Button, Container, GooglePlaces, InputField, OtpInput } from "../../../../../Component";
 import { Icons, Images, colors, fontSize, fontType, matrics } from "../../../../../Theme";
 
@@ -18,6 +19,7 @@ import CompleteGooglePlace from "../../../../../Component/CompleteGooglePlace";
 import countryCodes from "../../../../../Utils/CountryCodes"; // adjust path if needed
 import LoactionIcon from '../../../../../Assets/icn/LocationIcon.svg';
 import DownIcon from '../../../../../Assets/icn/LocationIcon.svg';
+import Colors from "../../../../../Theme/Colors";
 
 interface business {
     "name": string,
@@ -300,6 +302,7 @@ const filteredCountries = Array.isArray(countryCodes)
 
  return (
   <View style={styles.screen}>
+    <FocusAwareStatusBar backgroundColor={Colors.hex_0000007A} barStyle="light-content" />
     <View style={styles.card}>
 
       {/* Header */}
@@ -316,10 +319,10 @@ const filteredCountries = Array.isArray(countryCodes)
     {/* Placeholder / Selected Address */}
     <Text style={{
         flex:1,
-        color: currentCity.address === "Pick your Office Location" ? "#666666" : "#666666",
-        fontSize:14,
+        color: currentCity.address === "Pick your Office Location" ? Colors.hex_666666 : Colors.hex_666666,
+        fontSize: fontSize.font14,
         fontWeight:"400",
-        fontFamily:"manrope"
+        fontFamily: fontType.manrope
     }}>
         {currentCity.address}
     </Text>
@@ -335,13 +338,13 @@ const filteredCountries = Array.isArray(countryCodes)
 <TextInput
   style={styles.addressField}
   placeholder="Type your office address"
-  placeholderTextColor="#666666"
+  placeholderTextColor={Colors.hex_666666}
   value={companyAddress}
   onChangeText={setCompanyAddress}
   onSubmitEditing={()=>mobileRef.current?.focus()}
 />
 
-<Text style={{fontSize:14,fontWeight:"400",marginBottom:1, color:"#666666"}}>Office Contact Number</Text>
+<Text style={{fontSize: fontSize.font14,fontWeight:"400",marginBottom:1, color:Colors.hex_666666}}>Office Contact Number</Text>
 
 {/* 📌 Phone Section */}
 <View style={styles.phoneRow}>
@@ -377,7 +380,7 @@ const filteredCountries = Array.isArray(countryCodes)
                 setSearchTxt("");
               }}
             >
-              <Text style={{fontSize:14, color:"#666666" , fontWeight:"400"}}>{item.dial_code}</Text>
+              <Text style={{fontSize: fontSize.font14, color:Colors.hex_666666 , fontWeight:"400"}}>{item.dial_code}</Text>
               <DownIcon width={12} height={12} style={{marginLeft:6}} /> 
             </Pressable>
           ))}
@@ -459,22 +462,22 @@ const styles = StyleSheet.create({
   addressField:{
   height:50,
   borderWidth:1,
-  borderColor:"#E0E0E0",
+  borderColor:Colors.hex_e0e0e0,
   borderRadius:16,
-  backgroundColor:"#fff",
+  backgroundColor:Colors.hex_fff,
   paddingHorizontal:14,
-  fontSize:14,
+  fontSize: fontSize.font14,
   marginBottom:10,
-  color:"#666666",
-  fontFamily:'manrope',
+  color:Colors.hex_666666,
+  fontFamily: fontType.manrope,
   fontWeight:'400'
 },
 
   label:{
-  fontSize:14,
+  fontSize: fontSize.font14,
   fontWeight:"400",
   marginBottom:6,
-  color:"#666666"
+  color:Colors.hex_666666
 },
 
 locationField:{
@@ -482,12 +485,12 @@ locationField:{
   alignItems:"center",
   borderWidth:1,
   borderRadius:16,
-  borderColor:"#E0E0E0",
-  backgroundColor:"#fff",
+  borderColor:Colors.hex_e0e0e0,
+  backgroundColor:Colors.hex_fff,
   paddingHorizontal:14,
   height:50,
   marginBottom:12,
-  color:"#666666"
+  color:Colors.hex_666666
 },
 
   // 📌 Place inside StyleSheet
@@ -501,23 +504,23 @@ codeInput:{
   width:80,
   height:50,
   borderWidth:1,
-  borderColor:"#E0E0E0",
+  borderColor:Colors.hex_e0e0e0,
   borderRadius:14,
   textAlign:"center",
-  fontSize:16,
-  backgroundColor:"#fff",
+  fontSize: fontSize.font16,
+  backgroundColor:Colors.hex_fff,
   fontWeight:"400",
-  fontFamily:"manrope",
-  color:"#666666"
+  fontFamily: fontType.manrope,
+  color:Colors.hex_666666
 },
 
 dropdownBox:{
   position:"absolute",
   top:52,
   width:80,
-  backgroundColor:"#fff",
+  backgroundColor:Colors.hex_fff,
   borderWidth:1,
-  borderColor:"#cfcfcf",
+  borderColor:Colors.hex_cfcfcf,
   borderRadius:10,
   zIndex:999,
   elevation:8,
@@ -528,43 +531,43 @@ dropItem:{
   paddingVertical:10,
   alignItems:"center",
   borderBottomWidth:0.5,
-  borderColor:"#eee"
+  borderColor:Colors.hex_eee
 },
 
 scrollNote:{
   textAlign:"center",
   paddingVertical:6,
-  fontSize:12,
-  color:"#888"
+  fontSize: fontSize.font12,
+  color:Colors.hex_888
 },
 
 mobileInput:{
   flex:1,
   height:50,
   borderWidth:1,
-  borderColor:"#dcdcdc",
+  borderColor:Colors.hex_dcdcdc,
   borderRadius:14,
   marginLeft:10,
   paddingHorizontal:12,
-  fontSize:16,
-  backgroundColor:"#fff"
+  fontSize: fontSize.font16,
+  backgroundColor:Colors.hex_fff
 },
 
 
 searchInput:{
   borderBottomWidth:1,
-  borderColor:"#eee",
+  borderColor:Colors.hex_eee,
   padding:8,
-  fontSize:13
+  fontSize: fontSize.font13
 },
 
 mobileInputBox:{
   flex:1,
   height:50,
-  backgroundColor:"#fff",
+  backgroundColor:Colors.hex_fff,
   borderRadius:16,
   borderWidth:1,
-  borderColor:"#E1E1E1",
+  borderColor:Colors.hex_e1e1e1,
   paddingHorizontal:14,
   justifyContent:"center",
 },
@@ -572,78 +575,78 @@ mobileInputBox:{
 
   screen:{
     flex:1,
-    backgroundColor:"#0000007A",
+    backgroundColor:Colors.hex_0000007A,
     justifyContent:"center",
     alignItems:"center"
   },
   card:{
     width:"85%",
-    backgroundColor:"#fff",
+    backgroundColor:Colors.hex_fff,
     borderRadius:20,
     paddingVertical:25,
     paddingHorizontal:18,
   },
 
   /** Headers */
-  title:{fontSize:16,fontWeight:"700",marginBottom:4,color:"#3D3D3D"},
-  subtitle:{fontSize:14,color:"#3D3D3D",marginBottom:16},
+  title:{fontSize: fontSize.font16,fontWeight:"700",marginBottom:4,color:Colors.hex_3D3D3D},
+  subtitle:{fontSize: fontSize.font14,color:Colors.hex_3D3D3D,marginBottom:16},
 
   /** Input Common */
   fieldBox:{
-    backgroundColor:"#ffffff",
+    backgroundColor:Colors.white,
     borderRadius:16,
     paddingHorizontal:14,
     marginBottom:5,
   },
-  inputText:{fontSize:14,paddingVertical:10},
+  inputText:{fontSize: fontSize.font14,paddingVertical:10},
 
   /** OTP Buttons */
   sendBtn:{
-    backgroundColor:"#2E2D2B",
+    backgroundColor:Colors.hex_2E2D2B,
     paddingVertical:12,
     borderRadius:16,
     alignItems:"center",
     marginTop:10,
   },
-  sendTxt:{color:"#fff",fontSize:15,fontWeight:"600"},
-  otpText:{marginTop:10,fontSize:13,color:"#555"},
+  sendTxt:{color:Colors.hex_fff,fontSize: fontSize.font15,fontWeight:"600"},
+  otpText:{marginTop:10,fontSize: fontSize.font13,color:Colors.hex_555},
   resendRow:{flexDirection:"row",alignItems:"center",marginTop:10},
   resendIcon:{width:16,height:16,resizeMode:"contain"},
-  resendText:{marginLeft:6,fontSize:13,fontWeight:"600",color:"#222"},
+  resendText:{marginLeft:6,fontSize: fontSize.font13,fontWeight:"600",color:Colors.hex_222},
 
   /** Submit */
   submitBtn:{
-    backgroundColor:"#2E2D2B",
+    backgroundColor:Colors.hex_2E2D2B,
     paddingVertical:12,
     borderRadius:16,
     alignItems:"center",
     justifyContent:"center",
     marginTop:20,
   },
-  submitTxt:{color:"#fff",fontSize:15,fontWeight:"700"},
+  submitTxt:{color:Colors.hex_fff,fontSize: fontSize.font15,fontWeight:"700"},
 
 
   codeContainer:{
     width:85,
     height:50,
-    backgroundColor:"#fff",
+    backgroundColor:Colors.hex_fff,
     borderRadius:16,
     borderWidth:1,
-    borderColor:"#E1E1E1",
+    borderColor:Colors.hex_e1e1e1,
     flexDirection:"row",
     alignItems:"center",
     justifyContent:"center",
     paddingHorizontal:8,
   },
-  codeText:{fontSize:14,fontWeight:"600",color:"#000"},
+  codeText:{fontSize: fontSize.font14,fontWeight:"600",color:Colors.hex_000},
   arrowIcon:{width:10,height:10,marginLeft:6,resizeMode:"contain"},
 
   mobileContainer:{
     height:50,
     borderWidth:1,
     borderRadius:16,
-    borderColor:"#E1E1E1",
-    backgroundColor:"#fff",
+    borderColor:Colors.hex_e1e1e1,
+    backgroundColor:Colors.hex_fff,
     marginLeft:10,
     justifyContent:"center",
     paddingHorizontal:12
@@ -655,13 +658,13 @@ mobileInputBox:{
     paddingVertical:14,
     paddingHorizontal:20,
     borderBottomWidth:0.6,
-    borderBottomColor:"#ddd"
+    borderBottomColor:Colors.hex_ddd
   },
-  countryText:{fontSize:14,color:"#000"},
+  countryText:{fontSize: fontSize.font14,color:Colors.hex_000},
   searchBox:{
   padding:12,
   paddingBottom:0,
-  backgroundColor:"#fff"
+  backgroundColor:Colors.hex_fff
 }
 
 });

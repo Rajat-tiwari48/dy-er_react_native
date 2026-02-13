@@ -1,0 +1,4 @@
+    Default: "Default",
+    Manrope: "Manrope",
+    Nunito_Regular: "Nunito-Regular",
+    manrope: "manrope",

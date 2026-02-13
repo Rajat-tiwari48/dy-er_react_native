@@ -6,6 +6,7 @@ import { Linking ,Modal } from 'react-native';
 import axios from 'axios';
 import { colors, fontSize, fontType, Icons } from '../Theme';
 import PopupContainer from './PopupContainer';
+import Colors from "../Theme/Colors";
 
 const CompleteGooglePlace = (props: any) => {
   const { isOpen, onClosed, onPress } = props;
@@ -195,6 +196,6 @@ const autoCompleteStyles = {
     color: colors.baseBlack,
   },
   predefinedPlacesDescription: {
-    color: '#1faadb',
+    color: Colors.hex_1faadb,
   },
 };

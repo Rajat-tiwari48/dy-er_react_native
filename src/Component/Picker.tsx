@@ -1,6 +1,7 @@
 import React, { useRef, useEffect } from 'react';
 import { StyleSheet, Text, View, Animated } from 'react-native';
 import { colors, fontSize, fontType, matrics } from '../Theme';
+import Colors from "../Theme/Colors";
 
 const Picker = (props) => {
   const itemHeight = 35;
@@ -89,7 +90,7 @@ const styles = StyleSheet.create({
     fontFamily: fontType.NunitoRegular,
     fontWeight: '700',
     textAlign: 'center',
-    color: '#000',
+    color: Colors.hex_000,
   },
   view: {
     height: (matrics.screenAverage * 15) / 100,
@@ -111,8 +112,8 @@ const styles = StyleSheet.create({
     zIndex: 99,
   },
   buttonText: {
-    color: '#007AFF',
+    color: Colors.hex_007AFF,
     fontWeight: '600',
-    fontSize: 16,
+    fontSize: fontSize.font16,
   },
 });

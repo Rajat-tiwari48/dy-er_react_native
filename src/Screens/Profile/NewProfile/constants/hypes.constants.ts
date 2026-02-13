@@ -1,8 +1,9 @@
+import Colors from "../../../../Theme/Colors";
 // // constants/hypes.constants.ts
 // export const HYPES_CONSTANTS = {
 //   // Avatar Ring Colors
-//   RING_ACTIVE_COLOR: '#21C02E',
-//   RING_VIEWED_COLOR: '#A3A3A3',
+//   RING_ACTIVE_COLOR: Colors.hex_21C02E,
+//   RING_VIEWED_COLOR: Colors.hex_A3A3A3,
   
 //   // Avatar Sizes
 //   DEFAULT_AVATAR_SIZE: 56,
@@ -10,8 +11,8 @@
 //   CARD_AVATAR_SIZE: 56,
   
 //   // FAB Colors
-//   FAB_BACKGROUND_COLOR: '#3D3D3D',
-//   FAB_ICON_COLOR: '#ffffff',
+//   FAB_BACKGROUND_COLOR: Colors.hex_3D3D3D,
+//   FAB_ICON_COLOR: Colors.white,
   
 //   // Spacing
 //   CARD_SPACING: 12,

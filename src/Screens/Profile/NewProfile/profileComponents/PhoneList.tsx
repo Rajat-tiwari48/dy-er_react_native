@@ -12,6 +12,8 @@ import CallIcon from '../../../../Assets/icn/caller.svg';
 import CopyIcon from '../../../../Assets/icn/CopyIcon.svg';
 import StarIconFilled from '../../../../Assets/icn/StarIconFilled.svg';
 import StarIcon from '../../../../Assets/icn/StarIcon.svg';
+import Colors from "../../../../Theme/Colors";
+import { fontSize, fontType } from "../../../../Theme/Fonts";
 
 const normalizeForCompare = (num?: string) => {
   if (!num) return '';
@@ -95,7 +97,7 @@ const PhoneList: React.FC<PhoneListProps> = ({
             keyboardType="phone-pad"
             style={[
        styles.input,
-       editable && { borderBottomColor: '#1E90FF', borderBottomWidth: 2 }
+       editable && { borderBottomColor: Colors.hex_1E90FF, borderBottomWidth: 2 }
     ]}
             placeholder="Enter number"
           />
@@ -150,7 +152,7 @@ const PhoneList: React.FC<PhoneListProps> = ({
           />
 
           <TouchableOpacity onPress={addNewNumber} style={styles.addBtn}>
-            <Text style={{ fontSize: 18, fontWeight: '600' }}>＋</Text>
+            <Text style={{ fontSize: fontSize.font18, fontWeight: '600' }}>＋</Text>
           </TouchableOpacity>
         </View>
       )}
@@ -166,21 +168,21 @@ const styles = StyleSheet.create({
     marginTop: 16,
   },
   title: {
-    fontSize: 16,
-    color: '#7A7A7A',
-    fontFamily: 'Manrope',
+    fontSize: fontSize.font16,
+    color: Colors.hex_7A7A7A,
+    fontFamily: fontType.Manrope,
     marginBottom: 10,
   },
   phoneCard: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#FFFFFF',
+    backgroundColor: Colors.white,
     borderRadius: 14,
     paddingHorizontal: 14,
     paddingVertical: 14,
     justifyContent: 'space-between',
     borderWidth: 1,
-    borderColor: '#F0F0F0',
+    borderColor: Colors.hex_f0f0f0,
   },
   left: {
     flexDirection: 'row',
@@ -188,21 +190,21 @@ const styles = StyleSheet.create({
     gap: 12,
   },
   phoneText: {
-    fontSize: 15,
-    color: '#2E2E2E',
+    fontSize: fontSize.font15,
+    color: Colors.hex_2E2E2E,
     fontWeight: '600',
-    fontFamily: 'Manrope',
+    fontFamily: fontType.Manrope,
   },
   starBox: {
-    backgroundColor: '#F7F7F7',
+    backgroundColor: Colors.hex_F7F7F7,
     padding: 8,
     borderRadius: 12,
   },
   input: {
-  fontSize: 15,
-  color: '#2E2E2E',
+  fontSize: fontSize.font15,
+  color: Colors.hex_2E2E2E,
   fontWeight: '600',
-  fontFamily: 'Manrope',
+  fontFamily: fontType.Manrope,
   minWidth: 140,
   paddingVertical: 4,
   
@@ -214,7 +216,7 @@ addBox: {
 },
 
 addBtn: {
-  backgroundColor: '#EFEFEF',
+  backgroundColor: Colors.grayDark,
   paddingHorizontal: 14,
   paddingVertical: 8,
   borderRadius: 10,

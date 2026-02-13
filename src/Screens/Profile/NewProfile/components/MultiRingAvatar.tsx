@@ -2,6 +2,7 @@ import React from "react";
 import { View, Image, StyleSheet } from "react-native";
 import Svg, { Circle } from "react-native-svg";
 import { widthPercentageToDP as wp } from "react-native-responsive-screen";
+import Colors from "../../../../Theme/Colors";
 
 interface MultiRingAvatarProps {
   image: string;
@@ -17,8 +18,8 @@ const MultiRingAvatar = ({
   total,
   viewed,
   size = wp("12%"),
-  activeColor = "#21C02E",
-  viewedColor = "#D3D3D3",
+  activeColor = Colors.hex_21C02E,
+  viewedColor = Colors.lightGray,
 }: MultiRingAvatarProps) => {
   const stroke = wp("0.7%");
   const gap = wp("1%");

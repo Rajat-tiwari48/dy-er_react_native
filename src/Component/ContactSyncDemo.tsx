@@ -10,6 +10,8 @@ import {
 } from 'react-native';
 import { NativeModules } from 'react-native';
 import contactSync from '../Utils/contactSync';
+import Colors from "../Theme/Colors";
+import { fontSize } from "../Theme/Fonts";
 
 const { ContactsModule } = NativeModules;
 
@@ -128,31 +130,31 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     padding: 20,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: Colors.f5,
   },
   title: {
-    fontSize: 24,
+    fontSize: fontSize.font24,
     fontWeight: 'bold',
     textAlign: 'center',
     marginBottom: 20,
-    color: '#333',
+    color: Colors.hex_333,
   },
   statusContainer: {
     flexDirection: 'row',
     justifyContent: 'center',
     marginBottom: 20,
     padding: 10,
-    backgroundColor: '#e8f4f8',
+    backgroundColor: Colors.hex_e8f4f8,
     borderRadius: 8,
   },
   statusLabel: {
-    fontSize: 16,
+    fontSize: fontSize.font16,
     fontWeight: '600',
-    color: '#333',
+    color: Colors.hex_333,
   },
   statusValue: {
-    fontSize: 16,
-    color: '#007AFF',
+    fontSize: fontSize.font16,
+    color: Colors.hex_007AFF,
     fontWeight: 'bold',
   },
   section: {
@@ -160,28 +162,28 @@ const styles = StyleSheet.create({
     padding: 15,
     marginBottom: 15,
     borderRadius: 8,
-    shadowColor: '#000',
+    shadowColor: Colors.hex_000,
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 4,
     elevation: 3,
   },
   sectionTitle: {
-    fontSize: 18,
+    fontSize: fontSize.font18,
     fontWeight: '600',
     marginBottom: 15,
-    color: '#333',
+    color: Colors.hex_333,
   },
   input: {
     borderWidth: 1,
-    borderColor: '#ddd',
+    borderColor: Colors.hex_ddd,
     padding: 12,
     marginBottom: 10,
     borderRadius: 6,
-    fontSize: 16,
+    fontSize: fontSize.font16,
   },
   button: {
-    backgroundColor: '#007AFF',
+    backgroundColor: Colors.hex_007AFF,
     padding: 15,
     borderRadius: 8,
     alignItems: 'center',
@@ -189,12 +191,12 @@ const styles = StyleSheet.create({
   },
   buttonText: {
     color: 'white',
-    fontSize: 16,
+    fontSize: fontSize.font16,
     fontWeight: '600',
   },
   infoText: {
-    fontSize: 14,
-    color: '#666',
+    fontSize: fontSize.font14,
+    color: Colors.hex_666,
     lineHeight: 20,
   },
 });

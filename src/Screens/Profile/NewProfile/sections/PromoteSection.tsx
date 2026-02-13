@@ -52,9 +52,9 @@
 // export default PromoteSection;
 
 // const styles = StyleSheet.create({
-//   container: {flex: 1, backgroundColor: '#fff', padding: 16},
+//   container: {flex: 1, backgroundColor: Colors.hex_fff, padding: 16},
 //   infoBox: {
-//     backgroundColor: '#f8f8f8',
+//     backgroundColor: Colors.hex_f8f8f8,
 //     borderRadius: 12,
 //     padding: 14,
 //     marginBottom: 20,
@@ -62,16 +62,16 @@
 //   },
 //   infoTitle: {
 //     fontWeight: '500',
-//     color: '#7A7A7A',
+//     color: Colors.hex_7A7A7A,
 //     marginBottom: 4,
-//     fontFamily: 'Manrope',
-//     fontSize: 16,
+//     fontFamily: fontType.Manrope,
+//     fontSize: fontSize.font16,
 //     padding: 5,
 //   },
 //   infoText: {
-//     color: '#666666',
-//     fontSize: 14,
-//     fontFamily: 'Manrope',
+//     color: Colors.hex_666666,
+//     fontSize: fontSize.font14,
+//     fontFamily: fontType.Manrope,
 //     fontWeight: '400',
 //     paddingLeft: 1,
 //   },
@@ -110,6 +110,8 @@ import SavedIcon from '../../../../Assets/icn/SavedIcon.svg';
 import CallIcon from '../../../../Assets/icn/caller.svg';
 import QrScanIcon from '../../../../Assets/icn/qr.svg'; 
 import InfoIcon from '../../../../Assets/icn/InfoIcon.svg'; 
+import Colors from "../../../../Theme/Colors";
+import { fontSize, fontType } from "../../../../Theme/Fonts";
 
 const { width } = Dimensions.get('window');
 
@@ -120,7 +122,7 @@ const HexagonMarker = () => {
       <Svg height="24" width="24" viewBox="0 0 24 24">
         <Polygon
           points="12,2 22,7 22,17 12,22 2,17 2,7"
-          fill="#333333" // Dark grey/black color from screenshot
+          fill={Colors.hex_333333} // Dark grey/black color from screenshot
         />
       </Svg>
     </View>
@@ -236,8 +238,8 @@ const Promote = (props: any) => {
               step={1}
               allowOverlap={false}
               snapped
-              selectedStyle={{ backgroundColor: '#333' }} // Dark track
-              unselectedStyle={{ backgroundColor: '#E0E0E0' }} // Light track
+              selectedStyle={{ backgroundColor: Colors.hex_333 }} // Dark track
+              unselectedStyle={{ backgroundColor: Colors.hex_e0e0e0 }} // Light track
               trackStyle={{ height: 6, borderRadius: 3 }}
               customMarker={HexagonMarker} // ✅ Hexagon Marker
               markerStyle={{ height: 24, width: 24 }} // Ensure space for marker
@@ -260,7 +262,7 @@ const Promote = (props: any) => {
             disabled={loading}
           >
             {loading ? (
-              <ActivityIndicator size="small" color="#fff" />
+              <ActivityIndicator size="small" color={Colors.hex_fff} />
             ) : (
               <Text style={styles.updateButtonText}>Update Radius</Text>
             )}
@@ -330,7 +332,7 @@ const Promote = (props: any) => {
 
       {/* --- Section 4: Do You Know? --- */}
       <Text style={styles.sectionTitle}>Do You Know?</Text>
-      <View style={[styles.cardContainer, { backgroundColor: '#F2F2F2' }]}> 
+      <View style={[styles.cardContainer, { backgroundColor: Colors.hex_f2f2f2 }]}> 
         <Text style={styles.doYouKnowText}>
           You can keep continue to reach thousands of new customers by leveraging free ads for next two weeks. 
           Simply have five users download our app within a week by scanning the QR code below. Let's start!
@@ -362,20 +364,20 @@ const styles = StyleSheet.create({
     marginBottom: 10,
   },
   headerTitle: {
-    fontSize: 16,
-    color: '#7A7A7A',
-    fontFamily: 'Manrope-Medium',
+    fontSize: fontSize.font16,
+    color: Colors.hex_7A7A7A,
+    fontFamily: fontType.manrope_medium,
   },
   freeBadge: {
-    fontSize: 16,
+    fontSize: fontSize.font16,
     fontWeight: 'bold',
-    color: '#333',
-    fontFamily: 'Manrope-Bold',
+    color: Colors.hex_333,
+    fontFamily: fontType.manrope_bold,
   },
 
   // Cards
   cardContainer: {
-    backgroundColor: '#F9F9F9', //
+    backgroundColor: Colors.hex_f9f9f9, //
     borderRadius: 16,
     padding: 16,
     marginBottom: 20,
@@ -389,15 +391,15 @@ const styles = StyleSheet.create({
     marginBottom: 5,
   },
   cardTitle: {
-    fontSize: 14,
-    color: '#333',
-    fontFamily: 'Manrope-SemiBold',
+    fontSize: fontSize.font14,
+    color: Colors.hex_333,
+    fontFamily: fontType.manrope_semibold,
   },
   radiusValue: {
-    fontSize: 18,
+    fontSize: fontSize.font18,
     fontWeight: 'bold',
-    color: '#333',
-    fontFamily: 'Manrope-Bold',
+    color: Colors.hex_333,
+    fontFamily: fontType.manrope_bold,
   },
   sliderWrapper: {
     alignItems: 'center',
@@ -412,31 +414,31 @@ const styles = StyleSheet.create({
   },
   infoText: {
     flex: 1,
-    fontSize: 12,
-    color: '#666',
-    fontFamily: 'Manrope-Regular',
+    fontSize: fontSize.font12,
+    color: Colors.hex_666,
+    fontFamily: fontType.manrope_regular,
     lineHeight: 18,
   },
   updateButton: {
-    backgroundColor: '#333',
+    backgroundColor: Colors.hex_333,
     borderRadius: 8,
     paddingVertical: 10,
     alignItems: 'center',
     marginTop: 15,
   },
   updateButtonText: {
-    color: '#fff',
+    color: Colors.hex_fff,
     fontWeight: '600',
-    fontSize: 14,
-    fontFamily: 'Manrope-SemiBold',
+    fontSize: fontSize.font14,
+    fontFamily: fontType.manrope_semibold,
   },
 
   // Stats Grid
   sectionTitle: {
-    fontSize: 16,
-    color: '#7A7A7A',
+    fontSize: fontSize.font16,
+    color: Colors.hex_7A7A7A,
     marginBottom: 12,
-    fontFamily: 'Manrope-Medium',
+    fontFamily: fontType.manrope_medium,
   },
   statsGrid: {
     flexDirection: 'row',
@@ -447,7 +449,7 @@ const styles = StyleSheet.create({
   },
   statCard: {
     width: '48%', 
-    backgroundColor: '#F9F9F9',
+    backgroundColor: Colors.hex_f9f9f9,
     borderRadius: 16,
     padding: 16,
   },
@@ -458,14 +460,14 @@ const styles = StyleSheet.create({
     marginBottom: 8,
   },
   statNumber: {
-    fontSize: 18,
+    fontSize: fontSize.font18,
     fontWeight: 'bold',
-    color: '#333',
+    color: Colors.hex_333,
   },
   statLabel: {
-    fontSize: 14,
-    color: '#333',
-    fontFamily: 'Manrope-SemiBold',
+    fontSize: fontSize.font14,
+    color: Colors.hex_333,
+    fontFamily: fontType.manrope_semibold,
   },
 
   // Invites
@@ -475,34 +477,34 @@ const styles = StyleSheet.create({
     marginBottom: 8,
   },
   inviteCount: {
-    fontSize: 18,
+    fontSize: fontSize.font18,
     fontWeight: 'bold',
-    color: '#333',
+    color: Colors.hex_333,
   },
   inviteTitle: {
-    fontSize: 14,
-    color: '#333',
-    fontFamily: 'Manrope-SemiBold',
+    fontSize: fontSize.font14,
+    color: Colors.hex_333,
+    fontFamily: fontType.manrope_semibold,
   },
   inviteButton: {
-    backgroundColor: '#333',
+    backgroundColor: Colors.hex_333,
     borderRadius: 12,
     paddingVertical: 14,
     alignItems: 'center',
     marginTop: 16,
   },
   inviteButtonText: {
-    color: '#fff',
-    fontSize: 16,
+    color: Colors.hex_fff,
+    fontSize: fontSize.font16,
     fontWeight: '600',
-    fontFamily: 'Manrope-SemiBold',
+    fontFamily: fontType.manrope_semibold,
   },
 
   // Do You Know
   doYouKnowText: {
-    fontSize: 13,
-    color: '#666',
+    fontSize: fontSize.font13,
+    color: Colors.hex_666,
     lineHeight: 20,
-    fontFamily: 'Manrope-Regular',
+    fontFamily: fontType.manrope_regular,
   }
 });

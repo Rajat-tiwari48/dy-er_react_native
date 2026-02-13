@@ -1,6 +1,8 @@
 import React from 'react';
 import {View, Text, StyleSheet, Image} from 'react-native';
 import Icon from 'react-native-vector-icons/FontAwesome';
+import Colors from "../../../../Theme/Colors";
+import { fontSize } from "../../../../Theme/Fonts";
 
 interface ReviewProps {
   user: string;
@@ -43,7 +45,7 @@ const ReviewCard: React.FC<ReviewProps> = ({
             key={star}
             name={star <= rating ? 'star' : 'star-o'}
             size={18}
-            color={star <= rating ? '#FFC107' : '#C7C7C7'}
+            color={star <= rating ? Colors.hex_FFC107 : Colors.hex_C7C7C7}
           />
         ))}
       </View>
@@ -60,18 +62,18 @@ export default ReviewCard;
 
 const styles = StyleSheet.create({
   card: {
-    backgroundColor: '#fff',
+    backgroundColor: Colors.hex_fff,
     borderRadius: 12,
     padding: 12,
     marginBottom: 12,
     elevation: 1,
     borderWidth: 1,
-    borderColor: '#EAEAEA',
+    borderColor: Colors.hex_EAEAEA,
   },
   row: {flexDirection: 'row', alignItems: 'center', marginBottom: 8},
   avatar: {width: 40, height: 40, borderRadius: 20, marginRight: 10},
-  userName: {fontWeight: '600', fontSize: 15},
-  date: {fontSize: 12, color: '#888'},
+  userName: {fontWeight: '600', fontSize: fontSize.font15},
+  date: {fontSize: fontSize.font12, color: Colors.hex_888},
   ratingRow: {flexDirection: 'row', marginVertical: 6},
-  reviewText: {fontSize: 14, color: '#444'},
+  reviewText: {fontSize: fontSize.font14, color: Colors.hex_444},
 });

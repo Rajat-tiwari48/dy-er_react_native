@@ -1,3 +1,4 @@
+import Colors from "../../../Theme/Colors";
 //  // ReminderComponent.js
 //  import React, {useCallback, useEffect, useState} from 'react';
 //  import { FlatList, NativeModules, Platform, Pressable, StatusBar, StyleSheet, Text } from 'react-native';
@@ -487,7 +488,7 @@
 //      fontSize: fontSize.font16,
 //    },
 //    leftView: {
-//      backgroundColor: 'rgba(0, 119, 12, 0.3)', // Set background color with opacity
+//      backgroundColor: Colors.rgba_0_119_12_03, // Set background color with opacity
 //      flex: 1,
 //      justifyContent: 'center', // Centers content vertically
 //      alignItems: 'flex-end', // Aligns content to the right
@@ -584,7 +585,7 @@
 //      justifyContent: 'center',
 //      flex: 1,
 //      marginHorizontal: '3%',
-//      backgroundColor: '#1f1f1f',
+//      backgroundColor: Colors.hex_1f1f1f,
 //      borderRadius: 20,
 //      marginVertical: 5,
 //      paddingVertical: '2%',
@@ -614,14 +615,14 @@
 //      backgroundColor: 'red',
 //    },
 //    cardTitle: {
-//      color: '#fff',
+//      color: Colors.hex_fff,
 //      fontSize: fontSize.font14,
 //      fontFamily: fontType.Proxima_reg,
 //      marginBottom: 8,
 //    },
 //    inputContainer: {
 //      flexDirection: 'row',
-//      backgroundColor: '#fff',
+//      backgroundColor: Colors.hex_fff,
 //      paddingHorizontal: '20%',
 //      paddingLeft: '5%',
 //      fontFamily: fontType.Proxima_reg,
@@ -637,7 +638,7 @@
 //    },
 //    input: {
 //      flexDirection: 'row',
-//      backgroundColor: '#fff',
+//      backgroundColor: Colors.hex_fff,
 //      fontFamily: fontType.Proxima_reg,
 //      fontSize: fontSize.font12,
 //      textAlignVertical: 'center',
@@ -645,18 +646,18 @@
 //      height: (matrics.screenWidth * 4) / 100,
 //    },
 //    followUpText: {
-//      color: '#ccc',
-//      fontSize: 14,
+//      color: Colors.hex_ccc,
+//      fontSize: fontSize.font14,
 //    },
 //    time2: {
-//      color: '#fff',
-//      fontSize: 12,
+//      color: Colors.hex_fff,
+//      fontSize: fontSize.font12,
 //      fontWeight: 'bold',
 //      marginTop: 4,
 //    },
 //    date: {
-//      color: '#ccc',
-//      fontSize: 14,
+//      color: Colors.hex_ccc,
+//      fontSize: fontSize.font14,
 //      marginTop: 4,
 //    },
 //  });

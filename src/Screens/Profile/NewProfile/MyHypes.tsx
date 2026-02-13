@@ -10,6 +10,7 @@ import {
 import { widthPercentageToDP as wp, heightPercentageToDP as hp } from "react-native-responsive-screen";
 import MultiRingAvatar from "./components/MultiRingAvatar";
 import FloatingActionMenu from "./components/FloatingActionMenu";
+import Colors from "../../../Theme/Colors";
 
 const hypesData = [
   {
@@ -66,7 +67,7 @@ const MyHypesScreen = () => {
       {/* Floating Action Menu with Animation */}
       <FloatingActionMenu
         mainIcon={require("../../../Assets/icn/add.png")}
-        color="#3D3D3D"
+        color={Colors.hex_3D3D3D}
         bottomOffset={hp("10%")}  
         buttons={[
           {
@@ -88,7 +89,7 @@ export default MyHypesScreen;
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#fff",
+    backgroundColor: Colors.hex_fff,
     paddingHorizontal: wp("5%"),
     paddingTop: hp("3%"),
   },
@@ -101,16 +102,16 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     marginBottom: hp("2%"),
-    backgroundColor: "#fff",
+    backgroundColor: Colors.hex_fff,
   },
   name: {
     fontSize: wp("4%"),
     fontWeight: "500",
-    color: "#000",
+    color: Colors.hex_000,
   },
   time: {
     fontSize: wp("3.3%"),
-    color: "#888",
+    color: Colors.hex_888,
     marginTop: 2,
   },
   moreBtn: {

@@ -11,6 +11,8 @@ import {
   Easing,
   Pressable,
 } from 'react-native';
+import { fontSize, fontType } from "../../../../Theme/Fonts";
+import Colors from "../../../../Theme/Colors";
 
 const ITEM_HEIGHT = 36;
 const VISIBLE_ITEMS = 3;
@@ -57,7 +59,7 @@ const ToggleSwitch = ({
 
   const backgroundColor = anim.interpolate({
     inputRange: [0, 1],
-    outputRange: ['#E0E0E0', '#4ABD96'],
+    outputRange: [Colors.hex_e0e0e0, Colors.hex_4ABD96],
   });
 
   return (
@@ -277,14 +279,14 @@ const styles = StyleSheet.create({
     marginTop: 12,
   },
   headerTitle: {
-    fontSize: 16,
+    fontSize: fontSize.font16,
     fontWeight: '500',
-    color: '#7A7A7A',
-    fontFamily: 'Manrope',
+    color: Colors.hex_7A7A7A,
+    fontFamily: fontType.Manrope,
     paddingLeft: 3,
   },
   card: {
-    backgroundColor: '#f5f5f5',
+    backgroundColor: Colors.f5,
     borderRadius: 20,
     paddingVertical: 10,
     paddingHorizontal: 16,
@@ -298,15 +300,15 @@ const styles = StyleSheet.create({
     height: 110,
   },
   label: {
-    fontSize: 16,
+    fontSize: fontSize.font16,
     fontWeight: '500',
-    color: '#555',
+    color: Colors.hex_555,
     marginHorizontal: 6,
   },
   colon: {
-    fontSize: 20,
+    fontSize: fontSize.font20,
     fontWeight: '700',
-    color: '#333',
+    color: Colors.hex_333,
     marginHorizontal: 2,
   },
   scrollPickerContainer: {
@@ -318,42 +320,42 @@ const styles = StyleSheet.create({
     // height handled dynamically
   },
   timeTextSelected: {
-    fontSize: 16,
+    fontSize: fontSize.font16,
     fontWeight: '600',
     textAlign: 'center',
-    color: '#3D3D3D',
-    backgroundColor: '#fff',
+    color: Colors.hex_3D3D3D,
+    backgroundColor: Colors.hex_fff,
     borderRadius: 6,
-    borderColor: '#EBEBEB',
+    borderColor: Colors.hex_EBEBEB,
     borderWidth: 1,
     paddingHorizontal: 4,
     paddingVertical: 2,
     width: 30,
   },
   timeTextFaded: {
-    fontSize: 12,
+    fontSize: fontSize.font12,
     fontWeight: '500',
     textAlign: 'center',
-    color: '#B0B0B0',
+    color: Colors.hex_B0B0B0,
   },
   statusTextSelected: {
-    fontSize: 14,
+    fontSize: fontSize.font14,
     fontWeight: '600',
     textAlign: 'center',
-    color: '#3D3D3D',
-    backgroundColor: '#fff',
+    color: Colors.hex_3D3D3D,
+    backgroundColor: Colors.hex_fff,
     borderRadius: 6,
-    borderColor: '#EBEBEB',
+    borderColor: Colors.hex_EBEBEB,
     borderWidth: 1,
     paddingHorizontal: 8,
     paddingVertical: 4,
     width: 100,
   },
   statusTextFaded: {
-    fontSize: 12,
+    fontSize: fontSize.font12,
     fontWeight: '500',
     textAlign: 'center',
-    color: '#B0B0B0',
+    color: Colors.hex_B0B0B0,
   },
   switchWrapper: {
     padding: 4,
@@ -369,23 +371,23 @@ const styles = StyleSheet.create({
     width: 22,
     height: 22,
     borderRadius: 11,
-    backgroundColor: '#fff',
+    backgroundColor: Colors.hex_fff,
     elevation: 2,
-    shadowColor: '#000',
+    shadowColor: Colors.hex_000,
     shadowOpacity: 0.2,
     shadowOffset: { width: 0, height: 1 },
   },
   saveButton: {
     marginTop: 10,
-    backgroundColor: '#000',
+    backgroundColor: Colors.hex_000,
     paddingVertical: 10,
     paddingHorizontal: 30,
     borderRadius: 20,
   },
   saveTitle: {
-    color: '#FFF',
-    fontSize: 14,
+    color: Colors.hex_fff,
+    fontSize: fontSize.font14,
     fontWeight: '600',
-    fontFamily: 'Manrope',
+    fontFamily: fontType.Manrope,
   },
 });

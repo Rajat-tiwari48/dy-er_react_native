@@ -14,6 +14,7 @@ import {colors, fontSize, fontType, Icons, matrics} from '../../../Theme';
 import {useSelector} from 'react-redux';
 import {BASE_URL} from '../../../Utils/ApiConfig';
 import moment from 'moment';
+import Colors from "../../../Theme/Colors";
 
 const ReviewsDetailScreen = () => {
   const navigation = useNavigation();
@@ -201,8 +202,8 @@ return (
                   {
                     tintColor:
                       i <= Math.round(dataRating.averageRating)
-                        ? '#FFC107'
-                        : '#E0E0E0',
+                        ? Colors.hex_FFC107
+                        : Colors.hex_e0e0e0,
                   },
                 ]}
               />
@@ -285,8 +286,8 @@ return (
                   {
                     tintColor:
                       i <= reviewer.rating
-                        ? '#FFC107'
-                        : '#E0E0E0',
+                        ? Colors.hex_FFC107
+                        : Colors.hex_e0e0e0,
                   },
                 ]}
               />
@@ -313,9 +314,9 @@ return (
 export default ReviewsDetailScreen;
 
 // const styles = StyleSheet.create({
-//   container: {flex: 1, backgroundColor: '#1E1E1E', alignItems: 'center'},
+//   container: {flex: 1, backgroundColor: Colors.hex_1E1E1E, alignItems: 'center'},
 //   errorContainer: {flex: 1, justifyContent: 'center', alignItems: 'center'},
-//   errorText: {color: 'red', fontSize: 16},
+//   errorText: {color: 'red', fontSize: fontSize.font16},
 //   header: {
 //     flexDirection: 'row',
 //     alignItems: 'center',
@@ -336,7 +337,7 @@ export default ReviewsDetailScreen;
 //   },
 //   subtitle: {
 //     fontSize: fontSize.font13,
-//     color: '#D3D3D3',
+//     color: Colors.lightGray,
 //     fontFamily: fontType.NunitoRegular,
 //   },
 //   card: {
@@ -378,7 +379,7 @@ export default ReviewsDetailScreen;
 //   progressBar: {
 //     flex: 1,
 //     height: 6,
-//     backgroundColor: '#f2f2f2',
+//     backgroundColor: Colors.hex_f2f2f2,
 //     borderRadius: 3,
 //     marginHorizontal: 10,
 //   },
@@ -408,7 +409,7 @@ export default ReviewsDetailScreen;
 //   },
 //   reviewText: {
 //     fontSize: fontSize.font16,
-//     color: '#777',
+//     color: Colors.hex_777,
 //     fontFamily: fontType.NunitoRegular,
 //   },
 //   reviewTime: {
@@ -416,14 +417,14 @@ export default ReviewsDetailScreen;
 //     fontFamily: fontType.NunitoRegular,
 //     marginHorizontal: '5%',
 //     textAlign: 'right',
-//     color: '#999',
+//     color: Colors.hex_999,
 //     marginTop: '3%',
 //   },
 //   noRatingText: {
 //     fontSize: fontSize.font16,
   
 //     fontFamily: fontType.NunitoRegular,
-//     color: '#d9d9d9',
+//     color: Colors.hex_d9d9d9,
 //     textAlign: 'center',
 //     marginTop: '100%',
 //   },
@@ -431,7 +432,7 @@ export default ReviewsDetailScreen;
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: Colors.white,
     paddingHorizontal: 16,
   },
 
@@ -443,34 +444,34 @@ const styles = StyleSheet.create({
   },
 
   headerTitle: {
-    fontSize: 18,
+    fontSize: fontSize.font18,
     fontFamily: fontType.NunitoBold,
-    color: '#1E1E1E',
+    color: Colors.hex_1E1E1E,
   },
   backIcon: {
     width: 22,
     height: 22,
-    tintColor: '#2E2E2E',
+    tintColor: Colors.hex_2E2E2E,
     marginRight: 14,
   },
 
   serviceName: {
-    fontSize: 18,
+    fontSize: fontSize.font18,
     fontFamily: fontType.NunitoBold,
-    color: '#2E2E2E',
+    color: Colors.hex_2E2E2E,
     marginRight: 14,
     alignItems: 'center',
   },
 
   subtitle: {
-    fontSize: 13,
-    color: '#999999',
+    fontSize: fontSize.font13,
+    color: Colors.hex_999999,
     marginTop: 2,
   },
 
   card: {
     flex: 1,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: Colors.white,
     borderTopLeftRadius: 30,
     borderTopRightRadius: 30,
     padding: 20,
@@ -488,9 +489,9 @@ const styles = StyleSheet.create({
   },
 
   avgRating: {
-    fontSize: 38,
+    fontSize: fontSize.font38,
     fontFamily: fontType.NunitoBold,
-    color: '#2E2E2E',
+    color: Colors.hex_2E2E2E,
     marginRight: 12,
   },
 
@@ -506,8 +507,8 @@ const styles = StyleSheet.create({
   },
 
   reviewCount: {
-    fontSize: 14,
-    color: '#6E6E6E',
+    fontSize: fontSize.font14,
+    color: Colors.hex_6E6E6E,
   },
 
   /* BARS */
@@ -523,27 +524,27 @@ const styles = StyleSheet.create({
 
   starLabel: {
     width: 14,
-    fontSize: 13,
-    color: '#2E2E2E',
+    fontSize: fontSize.font13,
+    color: Colors.hex_2E2E2E,
   },
 
   starSmall: {
     width: 12,
     height: 12,
-    tintColor: '#FFC107',
+    tintColor: Colors.hex_FFC107,
     marginHorizontal: 6,
   },
 
   barBackground: {
     flex: 1,
     height: 6,
-    backgroundColor: '#E6E6E6',
+    backgroundColor: Colors.hex_E6E6E6,
     borderRadius: 4,
   },
 
   barFill: {
     height: 6,
-    backgroundColor: '#2E2E2E',
+    backgroundColor: Colors.hex_2E2E2E,
     borderRadius: 4,
   },
 
@@ -552,14 +553,14 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     paddingVertical: 16,
     borderBottomWidth: 1,
-    borderBottomColor: '#F0F0F0',
+    borderBottomColor: Colors.hex_f0f0f0,
   },
 
   avatar: {
     width: 44,
     height: 44,
     borderRadius: 22,
-    backgroundColor: '#DDD',
+    backgroundColor: Colors.hex_ddd,
   },
 
   reviewContent: {
@@ -573,14 +574,14 @@ const styles = StyleSheet.create({
   },
 
   reviewerName: {
-    fontSize: 15,
+    fontSize: fontSize.font15,
     fontFamily: fontType.NunitoSemiBold,
-    color: '#1E1E1E',
+    color: Colors.hex_1E1E1E,
   },
 
   reviewDate: {
-    fontSize: 12,
-    color: '#9A9A9A',
+    fontSize: fontSize.font12,
+    color: Colors.hex_9A9A9A,
   },
 
   starRowSmall: {
@@ -595,8 +596,8 @@ const styles = StyleSheet.create({
   },
 
   reviewText: {
-    fontSize: 14,
-    color: '#6E6E6E',
+    fontSize: fontSize.font14,
+    color: Colors.hex_6E6E6E,
     marginTop: 4,
     lineHeight: 20,
   },

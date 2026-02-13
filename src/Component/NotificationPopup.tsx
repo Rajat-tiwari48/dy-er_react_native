@@ -1,6 +1,7 @@
 import React, { useContext } from 'react';
 import { View, Text, StyleSheet, Modal, TouchableOpacity } from 'react-native';
 import { NotificationContext } from './NotificationContext';
+import Colors from "../Theme/Colors";
 
 const NotificationPopup = () => {
   const { notificationVisible, notificationMessage, hideNotification } = useContext(NotificationContext);
@@ -29,7 +30,7 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: 'rgba(0, 0, 0, 0.5)',
+    backgroundColor: Colors.rgba_0_0_0_05,
   },
   notification: {
     width: 300,
@@ -43,7 +44,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   button: {
-    backgroundColor: '#2196F3',
+    backgroundColor: Colors.hex_2196F3,
     padding: 10,
     borderRadius: 5,
   },

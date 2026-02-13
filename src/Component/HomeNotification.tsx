@@ -6,6 +6,7 @@ import {Icons, colors, fontSize, fontType, matrics} from '../Theme';
 import CustomImage from './CustomImage';
 import FastImage from 'react-native-fast-image';
 import { Gifs } from '../Theme/Constants';
+import Colors from "../Theme/Colors";
 
 const {height} = Dimensions.get('window');
 const TOP_MARGIN = 30; // Adjust this value as needed
@@ -143,7 +144,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.pureBlack,
     padding: 20,
     borderRadius: 20,
-    shadowColor: '#000',
+    shadowColor: Colors.hex_000,
     shadowOffset: {
       width: 0,
       height: 2,
